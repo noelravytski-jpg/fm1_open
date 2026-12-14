@@ -70,7 +70,7 @@ test('the browser simulator decodes the same letters', () => {
 test('the Ukrainian screen source compiles and its glyphs are sound', t => {
   const cc = process.env.CC || 'cc';
   const flags = ['-std=c11', '-Wall', '-Wextra', '-Werror', '-Wno-unused-function', '-Wno-array-parameter',
-    '-DFM1_HOST_TEST', '-DFM1_OPEN_WEB', '-DFM1_LANG_UK=1',
+    '-DFM1_HOST_TEST', '-DFM1_OPEN_WEB', '-DFM1_LANG_UK=1', '-D_CRT_SECURE_NO_WARNINGS',
     ...['web/engine', 'web/synth', 'third_party/synth', 'sdk/include', 'app/synth', 'app'].flatMap(d => ['-I', path.join(root, d)])];
   const out = path.join(os.tmpdir(), 'fm1_screen_text_test' + (process.platform === 'win32' ? '.exe' : ''));
   try {
