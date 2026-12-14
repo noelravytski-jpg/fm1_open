@@ -82,6 +82,12 @@ jobs:
         shell: pwsh
         run: .\tools\Build-Web.ps1 -LocalPreview
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fm1-${{ matrix.lang }}-screen-preview
+          path: build/preview/index.html
+          if-no-files-found: error
+
       - name: Firmware and complete workbench
         shell: cmd
         env:
@@ -93,14 +99,16 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: fm1-${{ matrix.lang }}-screen-preview
-          path: build/preview/index.html
-          if-no-files-found: error
-
-      - uses: actions/upload-artifact@v4
-        with:
           name: fm1-${{ matrix.lang }}-screen-firmware
           path: |
             build/official-web/*.html
             build/dx7/generated/FM1_OFFICIAL_OPEN.fwsc
           if-no-files-found: error
+
+      # Flash is nearly full: keep the link map to see what takes the space.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fm1-${{ matrix.lang }}-link-map
+          path: build/dx7/sdk.map
+          if-no-files-found: ignore

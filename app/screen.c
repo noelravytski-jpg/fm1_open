@@ -1,10 +1,15 @@
 /* SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception */
+/* The Ukrainian-screen build (FM1_LANG_UK) compiles app/screen_uk.c instead:
+ * this file with the texts of tools/screen_uk.json, made by tools/gen-screen-uk.js. */
+#if !FM1_LANG_UK
 #include "instrument.h"
 #include "fm_patch.h"
 #include "version.h"
 #include "fm1_engine_control.h"
 #include <string.h>
+#if FM1_LANG_UK
 #include "text_uk.h"
+#endif
 enum {
     BACK = 0x0000,
     PANEL = 0x18e3,
@@ -85,33 +90,29 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
         y >= FM1_SCREEN_HEIGHT || 7U * scale > FM1_SCREEN_HEIGHT - y) return;
     unsigned w = 6U * scale, h = 7U * scale;
     if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + h <= paint_top)) return;
-#if FM1_LANG_UK
-    char translated[64];
-    s = screen_translate(s, translated);
-#endif
     if (!paint_rendering) {
-        unsigned n = utf8_length(s), available = (FM1_SCREEN_WIDTH - x) / w;
+        unsigned n = (unsigned)strlen(s), available = (FM1_SCREEN_WIDTH - x) / w;
         if (n > available) n = available;
         if (n) paint_mark(x, y, n * w, h);
         return;
     }
-    for (; *s && x + w <= FM1_SCREEN_WIDTH; x += w) {
-        unsigned code = utf8_next(&s);
+    for (; *s && x + w <= FM1_SCREEN_WIDTH; ++s, x += w) {
         if (x >= paint_end) break;
         if (x + w <= paint_x) continue;
-        unsigned letter = code >= 'a' && code <= 'z' ? code - 'a' + 'A' : code;
+        char letter = *s >= 'a' && *s <= 'z' ? (char)(*s - 'a' + 'A') : *s;
         static const uint8_t blank[5] = {0};
         const uint8_t *shape = blank;
-        if (code >= '0' && code <= '9')
-            shape = font[code - '0'];
+        if (*s >= '0' && *s <= '9')
+            shape = font[*s - '0'];
         else if (letter >= 'A' && letter <= 'Z')
             shape = font[10 + letter - 'A'];
-        else if (code >= 0x0400) {
-            const uint8_t *cyrillic = cyrillic_columns(code, font);
-            if (cyrillic) shape = cyrillic;
-        } else if (code != ' ')
+#if FM1_LANG_UK
+        else if ((uint8_t)*s >= UK_GLYPH_FIRST && (uint8_t)*s < UK_GLYPH_FIRST + UK_GLYPH_COUNT)
+            shape = uk_glyphs[(uint8_t)*s - UK_GLYPH_FIRST];
+#endif
+        else if (*s != ' ')
             for (unsigned i = 0; i < sizeof punctuation / sizeof punctuation[0]; ++i)
-                if (code == punctuation[i][0]) {
+                if ((uint8_t)*s == punctuation[i][0]) {
                     shape = punctuation[i] + 1;
                     break;
                 }
@@ -2981,3 +2982,4 @@ static void algorithm_draw(unsigned algorithm, unsigned muted)
         number(x + 8, y + 3, i + 1, 1, 1, muted & (1U << i) ? DIM : BACK, bg);
     }
 }
+#endif

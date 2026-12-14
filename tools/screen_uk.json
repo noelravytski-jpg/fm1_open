@@ -35,8 +35,8 @@
  },
  {
   "en": "808 KIT",
-  "uk": "808 НАБІР",
-  "max": 37
+  "uk": "808 НАБ",
+  "max": 7
  },
  {
   "en": "> CONNECT SELECTED",
@@ -51,12 +51,12 @@
  {
   "en": "> FORGET MIDI PAIRS",
   "uk": "> ЗАБУТИ MIDI-ПАРИ",
-  "max": 37
+  "max": 19
  },
  {
   "en": "> MIDI DEVICE LIST (HOST)",
-  "uk": "> СПИСОК MIDI-ПРИСТРОЇВ (HOST)",
-  "max": 37
+  "uk": "> СПИСОК MIDI (HOST)",
+  "max": 25
  },
  {
   "en": "> SCAN",
@@ -70,8 +70,8 @@
  },
  {
   "en": "ALGO / K2 CHOOSE  SAVE APPLY",
-  "uk": "ALGO / K2 ВИБІР  SAVE ЗАСТОСУВАТИ",
-  "max": 37
+  "uk": "ALGO / K2 ВИБІР  SAVE ЗАСТ.",
+  "max": 28
  },
  {
   "en": "ALGO PAGE",
@@ -161,7 +161,7 @@
  {
   "en": "CHORD / LOCK TABLE FULL",
   "uk": "АКОРДИ/LOCK ПЕРЕПОВНЕНІ",
-  "max": 23
+  "max": 37
  },
  {
   "en": "CHORD LIMIT - LAST NOTES KEPT",
@@ -339,12 +339,12 @@
  {
   "en": "DX7 STEPS",
   "uk": "DX7 КРОКИ",
-  "max": 37
+  "max": 9
  },
  {
   "en": "EDIT BACK  HOLD EDIT MORE",
-  "uk": "EDIT НАЗАД  ТРИМАЙ EDIT - БІЛЬШЕ",
-  "max": 37
+  "uk": "EDIT НАЗАД  ТРИМ. EDIT ЩЕ",
+  "max": 25
  },
  {
   "en": "EDITED",
@@ -353,8 +353,8 @@
  },
  {
   "en": "EMPTY SLOT - CHOOSE ANOTHER",
-  "uk": "КОМІРКА ПОРОЖНЯ - ОБЕРІТЬ ІНШУ",
-  "max": 37
+  "uk": "ПОРОЖНЬО - ОБЕРІТЬ ІНШУ",
+  "max": 27
  },
  {
   "en": "ENV BACK  SELECT TRACK",
@@ -450,11 +450,6 @@
   "max": 21
  },
  {
-  "en": "IDLE",
-  "uk": "ПРОСТІЙ",
-  "max": 37
- },
- {
   "en": "INVALID PROJECT",
   "uk": "ХИБНИЙ ПРОЄКТ",
   "max": 15
@@ -541,8 +536,8 @@
  },
  {
   "en": "LFO BACK  HOME TRACKS",
-  "uk": "LFO НАЗАД  HOME ДОРІЖКИ",
-  "max": 37
+  "uk": "LFO НАЗАД  HOME ДОР.",
+  "max": 21
  },
  {
   "en": "LFO MOD",
@@ -581,11 +576,6 @@
   "en": "LOOKING FOR MIDI DEVICES...",
   "uk": "ПОШУК MIDI-ПРИСТРОЇВ...",
   "max": 27
- },
- {
-  "en": "LOST",
-  "uk": "ВТРАЧ.",
-  "max": 37
  },
  {
   "en": "MIDI FULL - NOTES RESET",
@@ -639,8 +629,8 @@
  },
  {
   "en": "NO DEVICES - SELECT SCAN BELOW",
-  "uk": "НЕМАЄ ПРИСТРОЇВ - ОБЕРІТЬ ПОШУК",
-  "max": 37,
+  "uk": "НЕМАЄ ПРИСТРОЇВ - ОБЕР. ПОШУК",
+  "max": 30,
   "plain": [
    "SELECT"
   ]
@@ -739,7 +729,7 @@
  {
   "en": "PAGE COPIED - CHOOSE DESTINATION",
   "uk": "СТОР. СКОПІЙОВАНО - ОБЕРІТЬ КУДИ",
-  "max": 32
+  "max": 37
  },
  {
   "en": "PAGE PASTED - UNDO AVAILABLE",
@@ -897,11 +887,6 @@
   "en": "READ ERROR",
   "uk": "ЗБІЙ ЧИТ.",
   "max": 10
- },
- {
-  "en": "READY",
-  "uk": "ГОТОВО",
-  "max": 37
  },
  {
   "en": "RECORD STOPPED - MIDI QUEUE FULL",
@@ -1095,7 +1080,7 @@
  {
   "en": "STEP COPIED - CHOOSE DESTINATION",
   "uk": "КРОК СКОПІЙОВАНО - ОБЕРІТЬ КУДИ",
-  "max": 32
+  "max": 37
  },
  {
   "en": "STEP DETAILS",
@@ -1238,7 +1223,7 @@
  {
   "en": "UNAVAILABLE / INCOMPATIBLE",
   "uk": "НЕДОСТУПНО / НЕСУМІСНО",
-  "max": 26
+  "max": 37
  },
  {
   "en": "UNDO / REDO",
@@ -1301,11 +1286,6 @@
   "max": 14
  },
  {
-  "en": "WAIT",
-  "uk": "ЧЕКАЮ",
-  "max": 37
- },
- {
   "en": "WAIT MIDI CLOCK - SEQ SYNC: INT/MIDI",
   "uk": "ЧЕКАЮ MIDI CLOCK - SEQ SYNC:INT/MIDI",
   "max": 37
@@ -1313,7 +1293,7 @@
  {
   "en": "WAITING FOR DEVICE",
   "uk": "ЧЕКАЮ НА ПРИСТРІЙ",
-  "max": 37
+  "max": 18
  },
  {
   "en": "WEB IMPORT / EXPORT .SYX",

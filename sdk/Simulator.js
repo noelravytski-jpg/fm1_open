@@ -11,8 +11,10 @@
       for(let i=0;i<b.length;i++)if(a[i]!==b[i])return false;
       return true;
     };
+    // Ukrainian-screen build: bytes 0x80+ are the letters of app/text_uk.h, in its order.
+    const UK_LETTERS='ЄЇБГДЖЗИЙЛПУФЦЧШЩЬЮЯҐ';
     const label=bytes=>{
-      let text='';for(const byte of bytes){if(!byte)break;text+=String.fromCharCode(byte);}return text;
+      let text='';for(const byte of bytes){if(!byte)break;text+=byte>=0x80&&byte<0x80+UK_LETTERS.length?UK_LETTERS[byte-0x80]:String.fromCharCode(byte);}return text;
     };
     return class FM1Core {
       constructor(wasm, flash, snapshot) {
