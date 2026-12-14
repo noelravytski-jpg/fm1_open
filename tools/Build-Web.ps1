@@ -34,6 +34,8 @@ function Build-Simulator {
         @(Get-ChildItem -LiteralPath (Join-Path $root 'sdk/include') -Filter '*.h' | ForEach-Object { 'sdk/include/' + $_.Name })) {
         $inputs[$name] = Hash (Join-Path $root $name)
     }
+    # Screen language: FM1_LANG=uk builds the Ukrainian LCD texts.
+    $inputs['lang'] = $(if ($env:FM1_LANG -ceq 'uk') { 'uk' } else { 'en' })
     [string[]]$names = @($inputs.Keys)
     [Array]::Sort($names, [StringComparer]::Ordinal)
     $sourceHash = Digest @($names | ForEach-Object { $_ + ':' + $inputs[$_] })
@@ -79,8 +81,9 @@ function Build-Simulator {
         '-std=c11','-O2','-fwrapv','-fno-fast-math','-ffp-contract=off',
         '-DFM1_HOST_TEST','-DFM1_OPEN_WEB','-Wall','-Wextra','-Werror',
         '-Wno-unused-function','-Wno-array-parameter','-mexec-model=reactor')
+    if ($inputs['lang'] -ceq 'uk') { $options += '-DFM1_LANG_UK=1' }
     foreach ($name in @('web/engine','web/synth','third_party/synth','sdk/include','app/synth','app')) { $options += '-I' + (Join-Path $root $name) }
-    foreach ($name in $names) { if ($name.EndsWith('.c') -and !$name.StartsWith('sdk/')) { $options += Join-Path $root $name } }
+    foreach ($name in $names) { if ($name -ceq 'lang') { continue }; if ($name.EndsWith('.c') -and !$name.StartsWith('sdk/')) { $options += Join-Path $root $name } }
     $options += @('-Wl,--strip-all','-Wl,-z,stack-size=131072','-Wl,--initial-memory=4194304','-Wl,--max-memory=33554432','-o',$wasm)
     Write-Host 'Compile the browser application'
     try {

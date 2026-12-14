@@ -4,6 +4,7 @@
 #include "version.h"
 #include "fm1_engine_control.h"
 #include <string.h>
+#include "text_uk.h"
 enum {
     BACK = 0x0000,
     PANEL = 0x18e3,
@@ -84,25 +85,33 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
         y >= FM1_SCREEN_HEIGHT || 7U * scale > FM1_SCREEN_HEIGHT - y) return;
     unsigned w = 6U * scale, h = 7U * scale;
     if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + h <= paint_top)) return;
+#if FM1_LANG_UK
+    char translated[64];
+    s = screen_translate(s, translated);
+#endif
     if (!paint_rendering) {
-        unsigned n = (unsigned)strlen(s), available = (FM1_SCREEN_WIDTH - x) / w;
+        unsigned n = utf8_length(s), available = (FM1_SCREEN_WIDTH - x) / w;
         if (n > available) n = available;
         if (n) paint_mark(x, y, n * w, h);
         return;
     }
-    for (; *s && x + w <= FM1_SCREEN_WIDTH; ++s, x += w) {
+    for (; *s && x + w <= FM1_SCREEN_WIDTH; x += w) {
+        unsigned code = utf8_next(&s);
         if (x >= paint_end) break;
         if (x + w <= paint_x) continue;
-        char letter = *s >= 'a' && *s <= 'z' ? (char)(*s - 'a' + 'A') : *s;
+        unsigned letter = code >= 'a' && code <= 'z' ? code - 'a' + 'A' : code;
         static const uint8_t blank[5] = {0};
         const uint8_t *shape = blank;
-        if (*s >= '0' && *s <= '9')
-            shape = font[*s - '0'];
+        if (code >= '0' && code <= '9')
+            shape = font[code - '0'];
         else if (letter >= 'A' && letter <= 'Z')
             shape = font[10 + letter - 'A'];
-        else if (*s != ' ')
+        else if (code >= 0x0400) {
+            const uint8_t *cyrillic = cyrillic_columns(code, font);
+            if (cyrillic) shape = cyrillic;
+        } else if (code != ' ')
             for (unsigned i = 0; i < sizeof punctuation / sizeof punctuation[0]; ++i)
-                if ((uint8_t)*s == punctuation[i][0]) {
+                if (code == punctuation[i][0]) {
                     shape = punctuation[i] + 1;
                     break;
                 }

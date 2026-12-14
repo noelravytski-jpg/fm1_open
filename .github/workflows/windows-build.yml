@@ -18,14 +18,23 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Two firmwares: Ukrainian or English device screen (Noel, 14.12.2026).
+        lang: [uk, en]
     env:
+      FM1_LANG: ${{ matrix.lang }}
+      CC: clang
       JIELI_URL: https://jl-update.oss-cn-shenzhen.aliyuncs.com/2.5.3.exe
       CLANG_SHA256: d4bc97cf421c1ccc373dd8924ce88720ff7457b3f1478d15df4aeda6ae923bce
     steps:
       - uses: actions/checkout@v4
 
       - name: Test translations
-        run: node --test tests/i18n-uk.test.js
+        run: |
+          node tools/gen-screen-uk.js --check
+          node --test tests/i18n-uk.test.js tests/screen-uk.test.js
 
       - name: Cache JieLi toolchain
         id: jieli-cache
@@ -84,13 +93,13 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: fm1-uk-preview
+          name: fm1-${{ matrix.lang }}-screen-preview
           path: build/preview/index.html
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         with:
-          name: fm1-uk-firmware
+          name: fm1-${{ matrix.lang }}-screen-firmware
           path: |
             build/official-web/*.html
             build/dx7/generated/FM1_OFFICIAL_OPEN.fwsc
