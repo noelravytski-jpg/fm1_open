@@ -1,0 +1,4 @@
+// Lines 12-13 and 141 of sdk/Package.cs (FM1 Open V14), kept for tests/flash-budget.test.js.
+    const int Area = 0x4000, EntryPoint = 0x02000120, AppData = 0x120;
+    const int FlashLimit = 0xff000, UserSize = 536576, BtSize = 4096, MinimumVm = 32768;
+        if (app == null || app.Length == 0 || app.Length > FlashLimit-UserSize-BtSize-MinimumVm-Area-AppData-383-64 || userBytes != UserSize)

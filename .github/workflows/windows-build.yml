@@ -34,7 +34,7 @@ jobs:
       - name: Test translations
         run: |
           node tools/gen-screen-uk.js --check
-          node --test tests/i18n-uk.test.js tests/screen-uk.test.js
+          node --test tests/i18n-uk.test.js tests/screen-uk.test.js tests/flash-budget.test.js
 
       - name: Cache JieLi toolchain
         id: jieli-cache
@@ -89,6 +89,7 @@ jobs:
           if-no-files-found: error
 
       - name: Firmware and complete workbench
+        id: firmware
         shell: cmd
         env:
           # GPL: the package names the exact source it was built from.
@@ -96,6 +97,14 @@ jobs:
         run: |
           call build.bat --web || exit /b 1
           call build.bat --package || exit /b 1
+
+      # Measured flash budget: used and free bytes against the limit in
+      # sdk/Package.cs, in the job summary. Fails below 64 free bytes so a
+      # growing translation or SDK update is caught before the packager refuses
+      # the image. Also runs when packaging failed, to show by how much.
+      - name: Flash budget
+        if: ${{ !cancelled() && (steps.firmware.outcome == 'success' || hashFiles('build/dx7/sdk.map') != '') }}
+        run: node tools/flash-budget.js build/dx7/sdk.map sdk/Package.cs --lang ${{ matrix.lang }} --min-free 64 --report build/dx7/firmware-report.json
 
       - uses: actions/upload-artifact@v4
         with:

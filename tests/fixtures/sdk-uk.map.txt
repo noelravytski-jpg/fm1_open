@@ -1,0 +1,23 @@
+Archive member included to satisfy reference by file (symbol)
+
+
+.text           0x02000120    0x5b020
+                0x02000120                _text_rodata_begin = .
+                0x02000120                PROVIDE (text_rodata_begin, .)
+ *startup.S.o*(.text)
+
+.data           0x04000120        0x0
+                0x04000120                . = ALIGN (0x4)
+
+.bss            0x04000120        0x0
+                0x04000120                . = ALIGN (0x4)
+                0x01c00000                . = ORIGIN (ram0)
+
+.ram0_data      0x01c00000    0x13c48
+                0x01c00000                ram_text_rodata_begin = .
+ *(.vm)
+
+.cache_ram_data
+                0x01f28000       0x20
+                0x01f28000                app_begin = .
+ *(.app)
