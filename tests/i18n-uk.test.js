@@ -82,6 +82,14 @@ test('no bare plural fragments for steps and chapters', () => {
   for (const en of [' steps', ' chapters']) assert.equal(Object.hasOwn(I.uk, en), false, en);
 });
 
+// V14 gave 16 KiB of the sample bank to the DX7 library: 19.55 s / 436 KiB, not
+// the V12 figure 20.45 s / 456 KiB that the original dictionary still carried.
+test('sample capacity is only the V14 figure', () => {
+  const all = [...Object.entries(I.messages), ...Object.entries(I.uk)].flat().join('\n');
+  assert.doesNotMatch(all, /20[.,]45|456 KiB/);
+  assert.match(I.t('8 槽共享约 19.55 秒，可自由分配。项目与采样分别备份。', 'uk'), /19,55 с/);
+});
+
 test('Ukrainian decimals use a comma and keep their digits', () => {
   assert.match(I.t('音频 0.5 秒，已重采样到 32 kHz。调整起止时间，试听后替换选中槽位。', 'uk'), /^Аудіо: 0,5 с,/);
   assert.match(I.t('当前槽最多可放 19.55 秒；写入会自动导入当前选段。', 'uk'), /^У цю комірку вміститься до 19,55 с\./);
