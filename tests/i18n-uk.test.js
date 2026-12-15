@@ -64,6 +64,17 @@ test('a counted noun takes the Ukrainian form for its number', () => {
   assert.equal(I.t('找到 0 / 14 章', 'uk'), 'Знайдено 0 з 14 розділів');
 });
 
+// Terms chosen by Noel, 15.12.2026: "send" is «посил», "Workbench" is Майстерня
+// without quotes, and the M-VAVE build name stays Latin "Official Open".
+test('glossary terms are spelled one way', () => {
+  for (const en of english) {
+    const ua = I.uk[en];
+    assert.doesNotMatch(ua, /«Майстерн/, en);
+    if (/\bOfficial Open\b/.test(en)) assert.match(ua, /Official Open/, en);
+    if (/\bsends?\b/i.test(en) && /reverb|delay|effect|FX|K1/.test(en)) assert.match(ua, /[Пп]осил/, en);
+  }
+});
+
 // A glued " кроків" / " розділів" fragment cannot agree with its number
 // ("1 кроків"); counted steps and chapters go only through the templates above.
 test('no bare plural fragments for steps and chapters', () => {
