@@ -64,6 +64,13 @@ test('a counted noun takes the Ukrainian form for its number', () => {
   assert.equal(I.t('找到 0 / 14 章', 'uk'), 'Знайдено 0 з 14 розділів');
 });
 
+// A glued " кроків" / " розділів" fragment cannot agree with its number
+// ("1 кроків"); counted steps and chapters go only through the templates above.
+test('no bare plural fragments for steps and chapters', () => {
+  for (const zh of [' 步', ' 章']) assert.equal(Object.hasOwn(I.messages, zh), false, zh);
+  for (const en of [' steps', ' chapters']) assert.equal(Object.hasOwn(I.uk, en), false, en);
+});
+
 test('Ukrainian decimals use a comma and keep their digits', () => {
   assert.match(I.t('音频 0.5 秒，已重采样到 32 kHz。调整起止时间，试听后替换选中槽位。', 'uk'), /^Аудіо: 0,5 с,/);
   assert.match(I.t('当前槽最多可放 19.55 秒；写入会自动导入当前选段。', 'uk'), /^У цю комірку вміститься до 19,55 с\./);
