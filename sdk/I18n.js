@@ -847,7 +847,8 @@
     [/^固件内容校验失败：(.+)$/,m=>`Firmware content verification failed: ${m[1]}`],
     [/^设备不属于此固件包：(.+)$/,m=>`This firmware package does not match the device: ${m[1]}`],
     [/^DX7 参数越界：(\d+)$/,m=>`DX7 parameter out of range: ${m[1]}`],
-    [/^设备操作失败：(\d+)$/,m=>`Device operation failed: ${m[1]}`]
+    [/^设备操作失败：(\d+)$/,m=>`Device operation failed: ${m[1]}`],
+    [/^(\d+\.\d+) KiB$/,m=>m[0]]
   ];
   // Ukrainian: keyed by the English text, so one translation covers every
   // Chinese source that shares it. A missing entry falls back to English.
@@ -861,7 +862,7 @@
     "128 independent DX7 voices": "128 окремих звуків DX7",
     "Export this group as .syx": "Експортувати цю групу як .syx",
     "Replace this group with the selected 32-voice file": "Замінити цю групу вибраним файлом на 32 звуки",
-    "WAV: PCM 8/16/24/32-bit or 32-bit float, mono or stereo, 8–192 kHz; at most 32 MiB and 120 seconds. Share about 19.55 seconds across 8 slots. Each sample rounds up to 10 ms; replacing a slot reuses its space.": "WAV: PCM 8/16/24/32-bit або 32-bit float, моно чи стерео, 8–192 kHz; щонайбільше 32 MiB і 120 с. 8 комірок ділять між собою близько 19.55 с. Довжина кожного семпла округлюється вгору до 10 ms; заміна комірки повторно використовує її місце.",
+    "WAV: PCM 8/16/24/32-bit or 32-bit float, mono or stereo, 8–192 kHz; at most 32 MiB and 120 seconds. Share about 19.55 seconds across 8 slots. Each sample rounds up to 10 ms; replacing a slot reuses its space.": "WAV: PCM 8/16/24/32-bit або 32-bit float, моно чи стерео, 8–192 kHz; щонайбільше 32 MiB і 120 с. 8 комірок ділять між собою близько 19,55 с. Довжина кожного семпла округлюється вгору до 10 ms; заміна комірки повторно використовує її місце.",
     "All 32 voices in this group were read.": "Усі 32 звуки цієї групи зчитано.",
     "Voice saved to the independent library and verified.": "Звук збережено в окрему бібліотеку й перевірено.",
     "Invalid DX7 bank length or channel": "Неправильна довжина банку DX7 або неправильний канал",
@@ -878,7 +879,7 @@
     "Choose a preset and press Play. Read & save contains device reading and browser saves. Files & MIDI imports and exports projects and sounds.": "Виберіть пресет і натисніть Play. Розділ «Зчитати й зберегти» містить зчитування з пристрою та збереження в браузері. «Файли й MIDI» імпортує та експортує проєкти й звуки.",
     "Connect FM1, confirm your backup, then click Start update.": "Під'єднайте FM1, підтвердьте резервну копію й натисніть «Почати оновлення».",
     "Manage device projects, sounds and samples. Backup files stay on this computer.": "Керуйте проєктами, звуками й семплами пристрою. Файли резервних копій лишаються на цьому комп'ютері.",
-    "Share about 20.45 seconds freely across 8 slots. Back up projects and samples separately.": "8 комірок вільно ділять між собою близько 20.45 с. Робіть резервні копії проєктів і семплів окремо.",
+    "Share about 20.45 seconds freely across 8 slots. Back up projects and samples separately.": "8 комірок вільно ділять між собою близько 20,45 с. Робіть резервні копії проєктів і семплів окремо.",
     "Audio formats & capacity": "Аудіоформати й місткість",
     "Sample bank files": "Файли банку семплів",
     "Checking the included firmware. Connect the FM1 USB-MIDI port.": "Перевіряємо прошивку з комплекту. Під'єднайте порт USB-MIDI FM1.",
@@ -891,7 +892,7 @@
     "This preview uses demo samples. Project files do not contain sample audio.": "У цьому перегляді звучать демосемпли. Файли проєктів не містять аудіо семплів.",
     "Source + SDK": "Source + SDK",
     "Copyright and license notices": "Авторські права й ліцензії",
-    "Tap GLO (less than 0.6 seconds) to enter or leave the mixer. Hold for 0.6 seconds for a momentary mixer view; release to return. A progress bar appears at the top while holding GLO, EDIT, SEQ or ARP.": "Коротко натисніть GLO (менше 0.6 с), щоб відкрити або закрити мікшер. Утримуйте 0.6 с, щоб мікшер з'явився тимчасово; відпустіть, щоб повернутися. Поки ви утримуєте GLO, EDIT, SEQ або ARP, угорі видно смугу прогресу.",
+    "Tap GLO (less than 0.6 seconds) to enter or leave the mixer. Hold for 0.6 seconds for a momentary mixer view; release to return. A progress bar appears at the top while holding GLO, EDIT, SEQ or ARP.": "Коротко натисніть GLO (менше 0,6 с), щоб відкрити або закрити мікшер. Утримуйте 0,6 с, щоб мікшер з'явився тимчасово; відпустіть, щоб повернутися. Поки ви утримуєте GLO, EDIT, SEQ або ARP, угорі видно смугу прогресу.",
     "The top status bar distinguishes browser preview, device connection and browser edits not yet written. Connecting does not read or sync automatically. Read device project in the main controls replaces the browser workspace; HOME+SAVE can undo it. Written status requires matching read-back; saving in the browser does not write FM1. Read again after editing on the device.": "Верхній рядок стану розрізняє перегляд у браузері, під'єднання пристрою й зміни в браузері, ще не записані на пристрій. Під'єднання нічого не зчитує й не синхронізує автоматично. «Зчитати проєкт пристрою» серед головних кнопок замінює робочу область браузера; HOME+SAVE скасовує це. Стан «Записано» з'являється лише тоді, коли перевірка зчитуванням збіглася; збереження в браузері не записує FM1. Після змін на пристрої зчитайте ще раз.",
     "Count-in: 1. Recording starts on the next bar.": "Відлік: 1. Запис почнеться з наступного такту.",
     "Count-in: 4. Recording starts on the next bar.": "Відлік: 4. Запис почнеться з наступного такту.",
@@ -906,7 +907,7 @@
     "Click Restore original V15, connect, confirm your backup, then click Install original V15 and accept the warning. The page installs embedded V15, then restores 128 factory voices across four banks, replacing existing voices. A device already on V15 shows Restore factory voices and skips firmware installation. If interrupted, reconnect and retry. After completion, select a voice to play. Open projects and samples are incompatible with original firmware; it does not provide Open build-hash read-back or project-library functions. To return to Open, click Switch to Official Open firmware and follow the force-flash steps. External firmware files are not supported.": "Натисніть «Відновити заводську V15», під'єднайте пристрій, підтвердьте резервну копію, потім натисніть «Встановити заводську V15» і прийміть попередження. Сторінка встановлює вбудовану V15, а потім відновлює 128 заводських звуків у чотирьох банках, замінюючи наявні звуки. Якщо на пристрої вже V15, з'явиться «Відновити заводські звуки», а встановлення прошивки буде пропущено. Якщо процес перервався, під'єднайте пристрій знову й повторіть. Після завершення виберіть звук, щоб грати. Проєкти й семпли Open несумісні із заводською прошивкою; вона не підтримує зчитування хешу збірки Open і функції бібліотеки проєктів. Щоб повернутися на Open, натисніть «Перейти на прошивку Official Open» і виконайте кроки примусового запису. Зовнішні файли прошивки не підтримуються.",
     "808 / SAMPLER support rate, direction, Swing and Hold. Range and gate show “--”; drum parts are not transposed. ARP enable and all six settings are saved with the project; held or latched notes are not.": "808 / SAMPLER підтримують швидкість, напрям, Swing і Hold. Діапазон і gate показують «--»; партії ударних не транспонуються. Увімкнення ARP і всі шість налаштувань зберігаються з проєктом; утримувані чи зафіксовані ноти — ні.",
     "SEQ RHYTHM/REC: K1 Swing, K2 metronome (off / recording / on), K3 one-bar count-in, K4 loop length. Quantization is fixed to sixteenth notes. Hold SEQ for copy, paste and more; UNDO / REDO switches between the current and previous edit state. Turning sound or volume controls beyond their limits leaves the previous edit available to Undo.": "SEQ RHYTHM/REC: K1 — Swing, K2 — метроном (вимк. / під час запису / увімк.), K3 — відлік на один такт, K4 — довжина циклу. Квантування фіксоване — шістнадцяті ноти. Утримуйте SEQ для копіювання, вставлення та інших дій; UNDO / REDO перемикає між поточним і попереднім станом редагування. Якщо крутити ручки звуку чи гучності за їхні межі, попередній стан лишається доступним для UNDO.",
-    "Tap to toggle the current track arpeggiator / drum repeats; hold for about 0.6 seconds for settings. SELECT chooses a track; ALGORITHM switches between rate / direction / range / gate and Swing / Hold.": "Натисніть, щоб увімкнути чи вимкнути арпеджіатор / повтори ударних поточної доріжки; утримуйте приблизно 0.6 с, щоб відкрити налаштування. SELECT вибирає доріжку; ALGORITHM перемикає між швидкість / напрям / діапазон / gate і Swing / Hold.",
+    "Tap to toggle the current track arpeggiator / drum repeats; hold for about 0.6 seconds for settings. SELECT chooses a track; ALGORITHM switches between rate / direction / range / gate and Swing / Hold.": "Натисніть, щоб увімкнути чи вимкнути арпеджіатор / повтори ударних поточної доріжки; утримуйте приблизно 0,6 с, щоб відкрити налаштування. SELECT вибирає доріжку; ALGORITHM перемикає між швидкість / напрям / діапазон / gate і Swing / Hold.",
     "MIDI permission is allowed. Waiting for the browser to initialize device ports…": "Доступ до MIDI дозволено. Чекаємо, поки браузер підготує порти пристрою…",
     "The browser could not find both a MIDI input and output. Connect a powered-on FM1 through its USB-MIDI port, then reconnect.": "Браузер не знайшов водночас MIDI-вхід і MIDI-вихід. Під'єднайте увімкнений FM1 через його порт USB-MIDI і під'єднайтеся знову.",
     "MIDI ports were found, but the device did not reply with its identity. Close other MIDI apps and updater tabs, power-cycle the device and reconnect USB, then retry. Force flash also requires a responding device.": "MIDI-порти знайдено, але пристрій не повідомив свою ідентифікацію. Закрийте інші MIDI-програми й вкладки оновлення, вимкніть і ввімкніть пристрій, під'єднайте USB знову й повторіть спробу. Примусовий запис теж потребує, щоб пристрій відповідав.",
@@ -946,7 +947,7 @@
     "FM: K1 Attack, K2 Decay, K3 Sustain, K4 Release; editing enables the overlay. 303: K1 EnvMod, K2 Decay, K3 AccDec, K4 Cutoff; velocities of 100 or above use accented decay (AccDec). PSG: K1 Release. Pluck: K1 Decay, K2 Release, K3 Bright. Sampler: K1 Length, K2 Choke. 808: K1 Decay, K2 Attack, K3 Tone, K4 Tune; only parameters supported by the selected drum part appear.": "FM: K1 Attack, K2 Decay, K3 Sustain, K4 Release; редагування вмикає перевизначення. 303: K1 EnvMod, K2 Decay, K3 AccDec, K4 Cutoff; ноти з velocity 100 і вище мають акцентований спад (AccDec). PSG: K1 Release. Pluck: K1 Decay, K2 Release, K3 Bright. Sampler: K1 Length, K2 Choke. 808: K1 Decay, K2 Attack, K3 Tone, K4 Tune; видно лише параметри, які підтримує вибрана партія ударних.",
     "unused on this page": "не використовується на цій сторінці",
     "Arpeggiator settings": "Налаштування арпеджіатора",
-    "Hold SEQ about 0.6 seconds for the menu. Use SELECT to choose COPY STEP or COPY PAGE, then SAVE to copy; the matching PASTE command is selected automatically. Choose the target step with PRESETS or K2, or the target page with OCT− / OCT+, then press SAVE once to paste. The top row shows track, step, page and clipboard type. Whole-track paste, clear and repeat still require a second SAVE to confirm.": "Утримуйте SEQ приблизно 0.6 с, щоб відкрити меню. SELECT вибирає COPY STEP або COPY PAGE, SAVE копіює; відповідна команда PASTE вибирається автоматично. Виберіть цільовий крок через PRESETS або K2 чи цільову сторінку через OCT− / OCT+, потім один раз натисніть SAVE, щоб вставити. Верхній рядок показує доріжку, крок, сторінку й тип буфера обміну. Вставлення всієї доріжки, очищення й повтор, як і раніше, треба підтвердити другим натисканням SAVE.",
+    "Hold SEQ about 0.6 seconds for the menu. Use SELECT to choose COPY STEP or COPY PAGE, then SAVE to copy; the matching PASTE command is selected automatically. Choose the target step with PRESETS or K2, or the target page with OCT− / OCT+, then press SAVE once to paste. The top row shows track, step, page and clipboard type. Whole-track paste, clear and repeat still require a second SAVE to confirm.": "Утримуйте SEQ приблизно 0,6 с, щоб відкрити меню. SELECT вибирає COPY STEP або COPY PAGE, SAVE копіює; відповідна команда PASTE вибирається автоматично. Виберіть цільовий крок через PRESETS або K2 чи цільову сторінку через OCT− / OCT+, потім один раз натисніть SAVE, щоб вставити. Верхній рядок показує доріжку, крок, сторінку й тип буфера обміну. Вставлення всієї доріжки, очищення й повтор, як і раніше, треба підтвердити другим натисканням SAVE.",
     "Enable sound": "Увімкнути звук",
     "Silent editing": "Редагування без звуку",
     "Loading…": "Завантаження…",
@@ -988,7 +989,7 @@
     "What it does": "Що робить",
     "Return from editing to the eight-track overview. From the overview, open the preset list; press again to cancel.": "Повертає з редагування до огляду восьми доріжок. З огляду відкриває список пресетів; повторне натискання скасовує.",
     "HOME: level / engine / step / tempo. SEQ BASIC: level / step / pitch or drum part / tempo. On other pages, follow the bottom labels.": "HOME: рівень / рушій / крок / темп. SEQ BASIC: рівень / крок / висота чи партія ударних / темп. На інших сторінках дивіться нижні підписи.",
-    "Tap for steps; tap again for BASIC and playback follow. ALGORITHM changes parameter pages. Hold about 0.6 seconds for copy / paste, clear, repeat, undo and other actions.": "Натисніть, щоб перейти до кроків; ще раз — BASIC і стеження за відтворенням. ALGORITHM змінює сторінки параметрів. Утримуйте приблизно 0.6 с для копіювання / вставлення, очищення, повтору, скасування та інших дій.",
+    "Tap for steps; tap again for BASIC and playback follow. ALGORITHM changes parameter pages. Hold about 0.6 seconds for copy / paste, clear, repeat, undo and other actions.": "Натисніть, щоб перейти до кроків; ще раз — BASIC і стеження за відтворенням. ALGORITHM змінює сторінки параметрів. Утримуйте приблизно 0,6 с для копіювання / вставлення, очищення, повтору, скасування та інших дій.",
     "Change 16-step pages in the sequencer; transpose by octaves when playing.": "Перемикає 16-крокові сторінки в секвенсорі; під час гри транспонує на октави.",
     "16 white keys, 16 steps per page": "16 білих клавіш, 16 кроків на сторінці",
     " and takes effect at this track’s next loop start. Shortening a loop does not erase later notes; extend it to restore them. ": " і діє з наступного початку циклу цієї доріжки. Скорочення циклу не стирає пізніших нот; подовжте цикл, щоб їх повернути. ",
@@ -1110,7 +1111,7 @@
     "The device sample bank is not ready. Restore it with the built-in bank": "Банк семплів на пристрої не готовий. Відновіть його вбудованим банком",
     "Incomplete sample chunk": "Неповний фрагмент семпла",
     "Multiple tracks can be soloed; a track cannot be muted and soloed at the same time.": "Соло можна ввімкнути на кількох доріжках; доріжка не може бути водночас без звуку й на соло.",
-    "Edit audio in Projects & sounds → 8-slot sample bank. The slots share 456 KiB, about 20.45 seconds, with no fixed per-slot limit. Read the device bank first to keep existing samples.": "Редагуйте аудіо в «Проєкти й звуки» → «Банк семплів на 8 комірок». Комірки ділять 456 KiB, близько 20.45 с, без фіксованої межі на комірку. Щоб зберегти наявні семпли, спершу зчитайте банк із пристрою.",
+    "Edit audio in Projects & sounds → 8-slot sample bank. The slots share 456 KiB, about 20.45 seconds, with no fixed per-slot limit. Read the device bank first to keep existing samples.": "Редагуйте аудіо в «Проєкти й звуки» → «Банк семплів на 8 комірок». Комірки ділять 456 KiB, близько 20,45 с, без фіксованої межі на комірку. Щоб зберегти наявні семпли, спершу зчитайте банк із пристрою.",
     "Cancel connection": "Скасувати під'єднання",
     "Connection cancelled.": "Під'єднання скасовано.",
     "Connection timed out. Check USB and MIDI permissions, then retry.": "Час під'єднання вичерпано. Перевірте USB і дозволи MIDI, потім спробуйте ще раз.",
@@ -1203,7 +1204,7 @@
     "toggle the FM envelope": "увімкнути чи вимкнути обвідну FM",
     "select a drum / sample part": "вибрати ударну / семпл-партію",
     "ENV works with every engine and shows its supported parameters. SELECT chooses a track; for drums and samples, PRESETS or white keys select a part. Retrigger a note to hear envelope changes. Blank knobs mean that the engine has no corresponding parameter.": "ENV працює з кожним рушієм і показує параметри, які він підтримує. SELECT вибирає доріжку; для ударних і семплів партію вибирають PRESETS або білі клавіші. Щоб почути зміни обвідної, зіграйте ноту знову. Порожні ручки означають, що в рушія немає відповідного параметра.",
-    "For non-FM engines, press LFO: K1 rate 0.05–20 Hz, K2 depth 0–100%, K3 volume tremolo / stereo pan, K4 triangle / square / rising saw / falling saw. Depth 0 is off. Settings are saved with projects, track sounds and user slots. SELECT chooses a track; press LFO again to return.": "Для не-FM рушіїв натисніть LFO: K1 — швидкість 0.05–20 Hz, K2 — глибина 0–100%, K3 — тремоло гучності / стереопанорама, K4 — трикутник / меандр / висхідна пилка / спадна пилка. Глибина 0 — вимкнено. Налаштування зберігаються в проєктах, звуках доріжок і комірках користувача. SELECT вибирає доріжку; щоб повернутися, знову натисніть LFO.",
+    "For non-FM engines, press LFO: K1 rate 0.05–20 Hz, K2 depth 0–100%, K3 volume tremolo / stereo pan, K4 triangle / square / rising saw / falling saw. Depth 0 is off. Settings are saved with projects, track sounds and user slots. SELECT chooses a track; press LFO again to return.": "Для не-FM рушіїв натисніть LFO: K1 — швидкість 0,05–20 Hz, K2 — глибина 0–100%, K3 — тремоло гучності / стереопанорама, K4 — трикутник / меандр / висхідна пилка / спадна пилка. Глибина 0 — вимкнено. Налаштування зберігаються в проєктах, звуках доріжок і комірках користувача. SELECT вибирає доріжку; щоб повернутися, знову натисніть LFO.",
     "On SEQ BASIC, K2 selects a melodic step and K3 edits its existing note. On an empty step, K3 sets the pitch inserted by a white key. On drum tracks, K3 selects a part without moving hits. K1 controls track level and K4 tempo; MIDI clock sets tempo externally.": "На SEQ BASIC K2 вибирає мелодійний крок, а K3 змінює його наявну ноту. На порожньому кроці K3 задає висоту, яку вставить біла клавіша. На ударних доріжках K3 вибирає партію, не зсуваючи ударів. K1 керує рівнем доріжки, K4 — темпом; за синхронізації MIDI темп задається ззовні.",
     "Save and verify": "Зберегти й перевірити",
     "Projects & sounds": "Проєкти й звуки",
@@ -1245,7 +1246,7 @@
     "Save your work. ": "Збережіть роботу. ",
     "“Save to device” at the top writes a chosen device slot. “Save in this browser” stores a browser copy; “Export project file” makes a computer backup. Physical SAVE writes a device slot.": "«Зберегти на пристрій» угорі записує вибрану комірку пристрою. «Зберегти в цьому браузері» зберігає копію в браузері; «Експортувати файл проєкту» створює резервну копію на комп'ютері. Кнопка SAVE на панелі записує комірку пристрою.",
     "EDIT: tap / hold": "EDIT: натиснути / утримати",
-    "Tap to enter or leave common parameters. Hold for about 0.6 seconds for full editing. Non-FM common pages show the first parameter group; SELECT changes pages in full editing.": "Натисніть, щоб увійти в загальні параметри або вийти з них. Для повного редагування утримуйте приблизно 0.6 секунди. Загальні сторінки не-FM рушіїв показують першу групу параметрів; у повному редагуванні SELECT перемикає сторінки.",
+    "Tap to enter or leave common parameters. Hold for about 0.6 seconds for full editing. Non-FM common pages show the first parameter group; SELECT changes pages in full editing.": "Натисніть, щоб увійти в загальні параметри або вийти з них. Для повного редагування утримуйте приблизно 0,6 секунди. Загальні сторінки не-FM рушіїв показують першу групу параметрів; у повному редагуванні SELECT перемикає сторінки.",
     "Play / pause / resume; toggle note recording on musical pages. On the preset page, PLAY loads and plays. Preset changes do not ask for confirmation.": "Відтворення / пауза / продовження; на музичних сторінках вмикає й вимикає запис нот. На сторінці пресетів PLAY завантажує й відтворює. Зміна пресета не потребує підтвердження.",
     "A length change during playback shows ": "Під час відтворення зміна довжини показує ",
     " means the display follows playback. Editing manually shows ": " означає, що екран іде за відтворенням. Під час ручного редагування видно ",
@@ -1397,8 +1398,8 @@
     "Voice group": "Група звуків",
     "Read this group": "Зчитати цю групу",
     "Save selected DX7 track here": "Зберегти сюди вибрану доріжку DX7",
-    "Share about 19.55 seconds freely across 8 slots. Back up projects and samples separately.": "Вільно розподіляйте близько 19.55 с між 8 комірками. Резервні копії проєктів і семплів робіть окремо.",
-    "Edit audio in Projects & sounds > 8-slot sample bank. The slots share 436 KiB, about 19.55 seconds, with remaining capacity shown. Read the device bank first to retain existing samples.": "Аудіо редагуйте в «Проєкти й звуки» > «Банк семплів на 8 комірок». Комірки ділять 436 KiB, близько 19.55 с; вільний обсяг показано. Щоб зберегти наявні семпли, спершу зчитайте банк із пристрою.",
+    "Share about 19.55 seconds freely across 8 slots. Back up projects and samples separately.": "Вільно розподіляйте близько 19,55 с між 8 комірками. Резервні копії проєктів і семплів робіть окремо.",
+    "Edit audio in Projects & sounds > 8-slot sample bank. The slots share 436 KiB, about 19.55 seconds, with remaining capacity shown. Read the device bank first to retain existing samples.": "Аудіо редагуйте в «Проєкти й звуки» > «Банк семплів на 8 комірок». Комірки ділять 436 KiB, близько 19,55 с; вільний обсяг показано. Щоб зберегти наявні семпли, спершу зчитайте банк із пристрою.",
     "Replace independent library voice ": "Замінити звук окремої бібліотеки ",
     "Replace all 32 voices in this group? Export a backup first.": "Замінити всі 32 звуки в цій групі? Спершу експортуйте резервну копію.",
     "Before writing to older firmware, set delay to a supported FREE time of at most about 353 ms": "Перш ніж записувати на старішу прошивку, задайте для затримки підтримуваний час FREE — щонайбільше близько 353 ms",
@@ -1439,7 +1440,7 @@
     "The selection exceeds the shared sample-bank capacity. Shorten it": "Виділений фрагмент перевищує спільний обсяг банку семплів. Скоротіть його",
     "WAV contains invalid audio values": "WAV містить некоректні аудіозначення",
     "Sample bank written and device read-back matched. Retrigger the matching slot in the Sampler engine; 808 is a separate synthesis engine.": "Банк семплів записано, зчитане з пристрою збіглося. Зіграйте відповідну комірку знову в рушії Sampler; 808 — окремий рушій синтезу.",
-    "WAV: PCM 8/16/24/32-bit or 32-bit float, mono or stereo, 8–192 kHz. Source files: up to 32 MiB and 120 seconds. All 8 slots share about 20.45 seconds, divided freely. Each selection rounds up to 10 ms; replacing a slot reuses its space.": "WAV: PCM 8/16/24/32-bit або 32-bit float, моно чи стерео, 8–192 kHz. Вихідні файли: до 32 MiB і 120 с. Усі 8 комірок ділять близько 20.45 с, розподіл довільний. Кожен фрагмент округлюється вгору до 10 ms; заміна комірки повторно використовує її місце.",
+    "WAV: PCM 8/16/24/32-bit or 32-bit float, mono or stereo, 8–192 kHz. Source files: up to 32 MiB and 120 seconds. All 8 slots share about 20.45 seconds, divided freely. Each selection rounds up to 10 ms; replacing a slot reuses its space.": "WAV: PCM 8/16/24/32-bit або 32-bit float, моно чи стерео, 8–192 kHz. Вихідні файли: до 32 MiB і 120 с. Усі 8 комірок ділять близько 20,45 с, розподіл довільний. Кожен фрагмент округлюється вгору до 10 ms; заміна комірки повторно використовує її місце.",
     "Restoring four factory voice banks": "Відновлення чотирьох заводських банків звуків",
     "Original V15 connected. Ready to restore factory voices.": "Під'єднано заводську V15. Можна відновити заводські звуки.",
     "Restore original V15": "Відновити заводську V15",
@@ -1660,24 +1661,34 @@
     "This version is already installed. No update is needed.": "Цю версію вже встановлено. Оновлювати не потрібно.",
     "Encoding sample audio…": "Кодування аудіо семпла…"
   };
+  // Ukrainian numbers: decimal comma and the noun form after a count
+  // (1 розділ, 3 розділи, 5 розділів, 21 розділ), from the browser's own Intl.
+  const pluralUk=new Intl.PluralRules('uk');
+  const decimalUk=s=>{
+    const fraction=/^\d+\.(\d+)$/.exec(s);
+    if(!fraction)return s;
+    const digits=fraction[1].length;
+    return new Intl.NumberFormat('uk',{useGrouping:false,minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(s));
+  };
+  const countUk=(n,one,few,many)=>`${n} ${({one,few}[pluralUk.select(Number(n))]??many)}`;
   // Same order as patterns above: patternsUk[i] formats a match of patterns[i].
   const patternsUk=[
     m=>`Звук збережено в бібліотеку симулятора, позиція ${m[1]}.`,
     m=>`Завантажено: ${m[1]}.`,
-    m=>`У цю комірку вміститься до ${m[1]} с. Під час запису виділений фрагмент імпортується автоматично.`,
+    m=>`У цю комірку вміститься до ${decimalUk(m[1])} с. Під час запису виділений фрагмент імпортується автоматично.`,
     m=>`Комірку семпла ${m[1]} у браузері замінено. На пристрої нічого не змінилося.`,
     m=>`На пристрої інша прошивка. Щоб перейти на цю, увімкніть «Примусовий запис» і підтвердьте ризики: ${m[1]}`,
-    m=>`Знайдено розділів: ${m[1]} з ${m[2]}`,
-    m=>`Розділів: ${m[1]}`,
+    m=>`Знайдено ${m[1]} з ${m[2]} ${pluralUk.select(Number(m[2]))==='one'?'розділу':'розділів'}`,
+    m=>countUk(m[1],'розділ','розділи','розділів'),
     m=>`Збережено в комірку пристрою ${m[1]}, перевірка зчитуванням пройшла.`,
     (m,tr)=>`Не вдалося підтвердити збереження: ${tr(m[1])}`,
     m=>`Доріжка ${m[1]}`,
     (m,tr)=>`Доріжка ${m[1]} · ${tr(m[2])}`,
     m=>`Замінити рушій і звук доріжки ${m[1]}? Якщо змінити ударні на мелодію чи навпаки, кроки цієї доріжки зітруться.`,
     m=>`Замінити звук доріжки ${m[1]}? Ноти на цій доріжці зупиняться.`,
-    m=>`Перевірено звуків: ${m[1]}. Виберіть звук і доріжку DX7, куди його покласти.`,
+    m=>`Перевірено ${countUk(m[1],'звук','звуки','звуків')}. Виберіть звук і доріжку DX7, куди його покласти.`,
     (m,tr)=>`Ручка PRESETS на панелі: ${tr(m[1])}. Список «Заводські пресети» завжди змінює весь проєкт.`,
-    m=>`Доріжка ${m[1]} · кроків: ${m[2]}${m[3]?` · наступний цикл: ${m[3]}`:''}${m[4]?' · без звуку':''}${m[5]?' · соло':''}`,
+    m=>`Доріжка ${m[1]} · ${countUk(m[2],'крок','кроки','кроків')}${m[3]?` · наступний цикл: ${countUk(m[3],'крок','кроки','кроків')}`:''}${m[4]?' · без звуку':''}${m[5]?' · соло':''}`,
     m=>`${m[1]}: перетягніть, прокрутіть або клацніть, щоб змінити`,
     m=>`${m[1]}: зменшити`,
     m=>`${m[1]}: збільшити`,
@@ -1687,15 +1698,16 @@
     m=>`Завантажено: ${m[1]}. Відтворення не зупинилося. EDIT змінює звук доріжки; щоб зміни лишилися, збережіть проєкт.`,
     (m,tr)=>`Замінити ${tr(m[1])} у робочій області браузера і продовжити?`,
     m=>`Комірка семпла ${m[1]} недійсна`,
-    m=>`${m[1]} · ${m[2]==='空槽'?'Порожня комірка':m[2]} · ${m[3]} с`,
-    m=>`Зайнято ${m[1]} / ${m[2]} KiB; лишилося ${m[3]} с (оцінка для SEA5).`,
-    m=>`Аудіо: ${m[1]} с, перетворено на 32 kHz. Налаштуйте початок і кінець, прослухайте, а тоді замініть вибрану комірку.`,
+    m=>`${m[1]} · ${m[2]==='空槽'?'Порожня комірка':m[2]} · ${decimalUk(m[3])} с`,
+    m=>`Зайнято ${decimalUk(m[1])} / ${decimalUk(m[2])} KiB; лишилося ${decimalUk(m[3])} с (оцінка для SEA5).`,
+    m=>`Аудіо: ${decimalUk(m[1])} с, перетворено на 32 kHz. Налаштуйте початок і кінець, прослухайте, а тоді замініть вибрану комірку.`,
     m=>`Комірку семпла ${m[1]} у браузері замінено. Надішліть її в симулятор або запишіть на пристрій.`,
     m=>`Очистити комірку семпла ${m[1]} у браузері? Пристрій не зміниться, доки ви не запишете банк.`,
     m=>`Перевірка вмісту прошивки не пройшла: ${m[1]}`,
     m=>`Цей пакет прошивки не підходить до пристрою: ${m[1]}`,
     m=>`Параметр DX7 поза допустимими межами: ${m[1]}`,
-    m=>`Операція на пристрої не вдалася: ${m[1]}`
+    m=>`Операція на пристрої не вдалася: ${m[1]}`,
+    m=>`${decimalUk(m[1])} KiB`
   ];
   const LANGUAGES=['en','zh-CN','uk'];
   const pick=value=>LANGUAGES.includes(value)?value:'en';

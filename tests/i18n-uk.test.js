@@ -48,12 +48,37 @@ test('no Russian letters', () => {
 test('every number pattern has a Ukrainian formatter', () => {
   assert.equal(I.patternsUk.length, I.patterns.length);
   assert.equal(I.t('轨道 3', 'uk'), 'Доріжка 3');
-  assert.equal(I.t('找到 2 / 10 章', 'uk'), 'Знайдено розділів: 2 з 10');
-  assert.equal(I.t('轨道 2 · 16 步 · 下轮 32 步 · 静音', 'uk'), 'Доріжка 2 · кроків: 16 · наступний цикл: 32 · без звуку');
+  assert.equal(I.t('找到 2 / 10 章', 'uk'), 'Знайдено 2 з 10 розділів');
+  assert.equal(I.t('轨道 2 · 16 步 · 下轮 32 步 · 静音', 'uk'), 'Доріжка 2 · 16 кроків · наступний цикл: 32 кроки · без звуку');
   assert.equal(I.t('设备操作失败：7', 'uk'), 'Операція на пристрої не вдалася: 7');
 });
 
+// Boundaries of the Ukrainian plural rule (card «Аналіз граничних значень», 06 Brookshear, p. 421).
+test('a counted noun takes the Ukrainian form for its number', () => {
+  const forms = { 0: 'розділів', 1: 'розділ', 2: 'розділи', 4: 'розділи', 5: 'розділів',
+    11: 'розділів', 14: 'розділів', 21: 'розділ', 22: 'розділи' };
+  for (const [n, word] of Object.entries(forms)) assert.equal(I.t(`共 ${n} 章`, 'uk'), `${n} ${word}`);
+  assert.equal(I.t('轨道 1 · 1 步 · 下轮 22 步', 'uk'), 'Доріжка 1 · 1 крок · наступний цикл: 22 кроки');
+  assert.equal(I.t('已校验 21 个音色，请选择音色与目标 DX7 轨道。', 'uk'), 'Перевірено 21 звук. Виберіть звук і доріжку DX7, куди його покласти.');
+  assert.equal(I.t('找到 1 / 21 章', 'uk'), 'Знайдено 1 з 21 розділу');
+  assert.equal(I.t('找到 0 / 14 章', 'uk'), 'Знайдено 0 з 14 розділів');
+});
+
+test('Ukrainian decimals use a comma and keep their digits', () => {
+  assert.match(I.t('音频 0.5 秒，已重采样到 32 kHz。调整起止时间，试听后替换选中槽位。', 'uk'), /^Аудіо: 0,5 с,/);
+  assert.match(I.t('当前槽最多可放 19.55 秒；写入会自动导入当前选段。', 'uk'), /^У цю комірку вміститься до 19,55 с\./);
+  assert.equal(I.t('3 · 空槽 · 0.60 秒', 'uk'), '3 · Порожня комірка · 0,60 с');
+  assert.equal(I.t('已用 12.0 / 436.0 KiB；余 19.55 秒（按 SEA5 估算）。', 'uk'), 'Зайнято 12,0 / 436,0 KiB; лишилося 19,55 с (оцінка для SEA5).');
+  assert.equal(I.t('123.4 KiB', 'uk'), '123,4 KiB');
+  assert.equal(I.t('3 · 空槽 · 5 秒', 'uk'), '3 · Порожня комірка · 5 с');
+  for (const en of english) assert.doesNotMatch(I.uk[en], /\d\.\d/, en);
+});
+
 test('other languages are unchanged', () => {
+  assert.match(I.t('音频 0.5 秒，已重采样到 32 kHz。调整起止时间，试听后替换选中槽位。', 'en'), /^Audio: 0\.5 seconds,/);
+  assert.equal(I.t('共 3 章', 'en'), '3 chapters');
+  assert.equal(I.t('123.4 KiB', 'en'), '123.4 KiB');
+  assert.equal(I.t('123.4 KiB', 'zh-CN'), '123.4 KiB');
   const [zh, en] = Object.entries(I.messages)[0];
   assert.equal(I.t(zh, 'zh-CN'), zh);
   assert.equal(I.t(zh, 'en'), en);
