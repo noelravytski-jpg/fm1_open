@@ -29,7 +29,7 @@ jobs:
       JIELI_URL: https://jl-update.oss-cn-shenzhen.aliyuncs.com/2.5.3.exe
       CLANG_SHA256: d4bc97cf421c1ccc373dd8924ce88720ff7457b3f1478d15df4aeda6ae923bce
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Test translations
         run: |
@@ -38,7 +38,7 @@ jobs:
 
       - name: Cache JieLi toolchain
         id: jieli-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}\jieli\pi32
           key: jieli-2.5.3-${{ env.CLANG_SHA256 }}
@@ -73,7 +73,7 @@ jobs:
           "FM1_PI32_TOOLCHAIN=$pi32" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       - name: Cache WASI SDK
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/tools
           key: wasi-sdk-27-${{ hashFiles('tools/Build-Web.ps1') }}
@@ -82,7 +82,7 @@ jobs:
         shell: pwsh
         run: .\tools\Build-Web.ps1 -LocalPreview
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fm1-${{ matrix.lang }}-screen-preview
           path: build/preview/index.html
@@ -106,7 +106,7 @@ jobs:
         if: ${{ !cancelled() && (steps.firmware.outcome == 'success' || hashFiles('build/dx7/sdk.map') != '') }}
         run: node tools/flash-budget.js build/dx7/sdk.map sdk/Package.cs --lang ${{ matrix.lang }} --min-free 64 --report build/dx7/firmware-report.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fm1-${{ matrix.lang }}-screen-firmware
           path: |
@@ -115,7 +115,7 @@ jobs:
           if-no-files-found: error
 
       # Flash is nearly full: keep the link map to see what takes the space.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fm1-${{ matrix.lang }}-link-map
