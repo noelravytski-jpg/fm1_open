@@ -133,3 +133,27 @@ test('sdk/manifest.json pins the current bytes of every SDK file', () => {
     assert.equal(actual, pinned, `update sdk/manifest.json for ${file}`);
   }
 });
+
+// The Ukrainian manual names a screen label in English and then, in brackets,
+// as the Ukrainian firmware draws it: "SYNC / LOOP (СИНХ / ЦИКЛ)". Every such
+// Ukrainian name must be a real screen text from tools/screen_uk.json, so the
+// manual never points at a label the device does not show.
+test('Ukrainian screen names in the manual are real Ukrainian screen texts', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const page = fs.readFileSync(path.join(root, 'sdk/Update.html.in'), 'utf8');
+  const start = page.indexOf('<section id="tab-manual"');
+  const manual = page.slice(start, page.indexOf('</section>', start));
+  const parts = [...new Set(manual.split(/<[^>]+>/).map(s => s.trim()).filter(s => /[一-鿿]/.test(s)))];
+  const screen = JSON.parse(fs.readFileSync(path.join(root, 'tools/screen_uk.json'), 'utf8')).map(e => e.uk);
+  const names = [];
+  for (const zh of parts) {
+    const uk = I.uk[I.messages[zh]] || '';
+    for (const [, inside] of uk.matchAll(/\(([^()]*)\)/g))
+      for (const run of inside.match(/[А-ЯІЇЄҐ][А-ЯІЇЄҐA-Z0-9'. ]*/g) || [])
+        for (const piece of run.split('/').map(s => s.trim()).filter(Boolean)) names.push(piece);
+  }
+  assert.ok(names.length >= 30, `only ${names.length} Ukrainian screen names in the manual`);
+  assert.deepEqual(names.filter(n => !screen.some(s => s.includes(n))), []);
+});
