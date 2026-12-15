@@ -118,3 +118,38 @@ test('a Ukrainian text longer than max is refused', () => {
   assert.throws(() => render([{ en: 'SAVE', uk: 'БАГБАГ', max: 4 }], SCREEN, tiny), /6 > 4: БАГБАГ/);
   assert.throws(() => render([{ en: 'SAVE', uk: 'БАГ' }], SCREEN, tiny), /3 > undefined: БАГ/);
 });
+
+// Hard rule: one byte per letter, never UTF-8. A UTF-8 Cyrillic letter is 2 bytes
+// (card «UTF-8: будова байтів», 05 Petzold Code, p. 224–227), so a raw UTF-8 string would
+// overflow the LCD byte buffers and the 153 free bytes of flash.
+const literals = src => [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1]);
+// Bytes a C string literal body puts in the binary (without the closing NUL).
+const cBytes = body => {
+  let n = 0;
+  for (let i = 0; i < body.length; ) {
+    if (body[i] !== '\\') { n += Buffer.byteLength(body[i]); i += 1; continue; }
+    const rest = body.slice(i + 1);
+    const esc = rest.match(/^[0-7]{1,3}/) || rest.match(/^x[0-9a-fA-F]+/) || [rest[0]];
+    n += 1; i += 1 + esc[0].length;
+  }
+  return n;
+};
+const utf8Literals = src => literals(src).filter(body => /[^\x00-\x7f]/.test(body));
+
+test('no string literal in app/screen_uk.c holds raw UTF-8 (multi-byte) letters', () => {
+  assert.deepEqual(utf8Literals(read('app/screen_uk.c')), []);
+});
+
+test('each Ukrainian text is exactly one byte per letter', () => {
+  for (const e of entries) {
+    const literal = encode(e.uk, order);
+    assert.equal(cBytes(literal.slice(1, -1)), [...e.uk].length, `${e.uk} -> ${literal}`);
+  }
+});
+
+test('fixture: the one-byte checks catch raw UTF-8 and count escapes as one byte', () => {
+  assert.deepEqual(utf8Literals('a = "\\200A\\201"; b = "БАГ"; /* Ж */'), ['БАГ']);
+  assert.equal(cBytes('\\200A\\201'), 3);
+  assert.equal(cBytes('БАГ'), 6);
+  assert.equal(cBytes('\\"\\\\x\\x41'), 4);
+});
