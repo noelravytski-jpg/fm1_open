@@ -5,14 +5,52 @@
   "max": 20
  },
  {
+  "en": "1/8 BASIC",
+  "uk": "1/8 БАЗА",
+  "max": 9
+ },
+ {
   "en": "2/2 SWING / HOLD  ALGO PAGE",
   "uk": "2/2 SWING / HOLD  ALGO ДАЛІ",
   "max": 27
  },
  {
+  "en": "2/8 STEP DETAILS",
+  "uk": "2/8 ДЕТАЛІ КРОКУ",
+  "max": 16
+ },
+ {
+  "en": "3/8 RHYTHM/REC",
+  "uk": "3/8 РИТМ/ЗАПИС",
+  "max": 14,
+  "plain": [
+   "REC"
+  ]
+ },
+ {
   "en": "303 STEPS",
   "uk": "303 КРОКИ",
   "max": 9
+ },
+ {
+  "en": "4/8 LOCKS",
+  "uk": "4/8 ФІКСИ",
+  "max": 9
+ },
+ {
+  "en": "5/8 SYNC / LOOP",
+  "uk": "5/8 СИНХ / ЦИКЛ",
+  "max": 15
+ },
+ {
+  "en": "6/8 MIDI TRACK",
+  "uk": "6/8 MIDI ДОР.",
+  "max": 14
+ },
+ {
+  "en": "7/8 MIDI ROUTING",
+  "uk": "7/8 MIDI МАРШРУТ",
+  "max": 16
  },
  {
   "en": "8 VOICES  KARPLUS STRONG",
@@ -32,6 +70,11 @@
    "SELECT",
    "PLAY"
   ]
+ },
+ {
+  "en": "8/8 TRACK ROLE",
+  "uk": "8/8 РОЛЬ ДОР.",
+  "max": 14
  },
  {
   "en": "808 KIT",
@@ -84,6 +127,11 @@
   "max": 3
  },
  {
+  "en": "AM SENS",
+  "uk": "AM ЧУТЛ",
+  "max": 7
+ },
+ {
   "en": "AMP ENV",
   "uk": "ENV ГУЧ",
   "max": 7
@@ -101,22 +149,32 @@
  {
   "en": "ARP OFF / LIVE KEYS",
   "uk": "ARP OFF / ЖИВІ КЛАВІШІ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "ARP ON / HOLD ARP FOR SETTINGS",
-  "uk": "ARP ON / ТРИМАЙ ARP - НАЛАШТУВАННЯ",
-  "max": 37
+  "uk": "ARP ON / ТРИМАЙ ARP - НАЛАШТ.",
+  "max": 32
  },
  {
   "en": "ARP ON/OFF   HOME BACK",
   "uk": "ARP ON/OFF   HOME НАЗАД",
-  "max": 37
+  "max": 32
+ },
+ {
+  "en": "ARP PAGE",
+  "uk": "СТОР.ARP",
+  "max": 8
  },
  {
   "en": "ARPEGGIATOR",
   "uk": "АРПЕДЖІАТОР",
   "max": 11
+ },
+ {
+  "en": "ATTACK",
+  "uk": "АТАКА",
+  "max": 6
  },
  {
   "en": "AUDIO CONNECTED",
@@ -130,8 +188,8 @@
  },
  {
   "en": "AUDIO OVERLOAD - REDUCE VOICES",
-  "uk": "ЗВУК ПЕРЕВАНТАЖЕНО - МЕНШЕ ГОЛОСІВ",
-  "max": 37
+  "uk": "ПЕРЕВАНТАЖЕННЯ - МЕНШЕ ГОЛОСІВ",
+  "max": 32
  },
  {
   "en": "AUDIO PLAYING",
@@ -139,14 +197,39 @@
   "max": 13
  },
  {
+  "en": "AUDIO WAITING FOR CONNECTION",
+  "uk": "ЗВУК ЧЕКАЄ НА З'ЄДНАННЯ",
+  "max": 28
+ },
+ {
   "en": "AUTO",
   "uk": "АВТО",
   "max": 4
  },
  {
+  "en": "Attack",
+  "uk": "АТАКА",
+  "max": 6
+ },
+ {
+  "en": "BASS 303",
+  "uk": "БАС 303",
+  "max": 8
+ },
+ {
+  "en": "BLACK OP  SELECT PAGE  EDIT BACK",
+  "uk": "ЧОРН. ОП  SELECT СТОР. EDIT НАЗ.",
+  "max": 32
+ },
+ {
   "en": "BLUETOOTH / CLOCK",
   "uk": "BLUETOOTH / ТАКТ",
   "max": 17
+ },
+ {
+  "en": "BREAKPT",
+  "uk": "ТОЧКА",
+  "max": 7
  },
  {
   "en": "BUSY - RETRY",
@@ -161,12 +244,12 @@
  {
   "en": "CHORD / LOCK TABLE FULL",
   "uk": "АКОРДИ/LOCK ПЕРЕПОВНЕНІ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "CHORD LIMIT - LAST NOTES KEPT",
-  "uk": "ЛІМІТ АКОРДУ - ЗАЛИШЕНО ОСТАННІ НОТИ",
-  "max": 37
+  "uk": "ЛІМІТ АКОРДУ - ЛИШ ОСТАННІ НОТИ",
+  "max": 32
  },
  {
   "en": "CLEAR PAGE",
@@ -209,6 +292,16 @@
   "max": 10
  },
  {
+  "en": "CLOCK",
+  "uk": "ТАКТ",
+  "max": 5
+ },
+ {
+  "en": "COARSE",
+  "uk": "ГРУБО",
+  "max": 6
+ },
+ {
   "en": "COMMAND UNAVAILABLE",
   "uk": "КОМАНДА НЕДОСТУПНА",
   "max": 19
@@ -230,8 +323,8 @@
  },
  {
   "en": "COPY MATCHING STEP / PAGE / TRACK FIRST",
-  "uk": "СПЕРШУ КОПІЮЙТЕ ВІДП. КРОК/СТОР./ДОР.",
-  "max": 39
+  "uk": "СПЕРШУ СКОПІЮЙТЕ КРОК/СТОР./ДОР.",
+  "max": 32
  },
  {
   "en": "COPY PAGE",
@@ -260,18 +353,23 @@
  },
  {
   "en": "COUNT IN - RECORD ON NEXT BAR",
-  "uk": "ВІДЛІК - ЗАПИС З НАСТУПНОГО ТАКТУ",
-  "max": 37
+  "uk": "ВІДЛІК - ЗАПИС З НАСТ. ТАКТУ",
+  "max": 32
  },
  {
   "en": "CPU GUARD - VOICES ADAPTED",
   "uk": "ЗАХИСТ CPU - ГОЛОСИ АДАПТОВАНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "CURVES",
   "uk": "КРИВІ",
   "max": 6
+ },
+ {
+  "en": "DECAY",
+  "uk": "СПАД",
+  "max": 5
  },
  {
   "en": "DELAY",
@@ -294,6 +392,16 @@
   "max": 13
  },
  {
+  "en": "DETUNE",
+  "uk": "РОЗСТР",
+  "max": 6
+ },
+ {
+  "en": "DEVICE",
+  "uk": "ПРИСТР",
+  "max": 6
+ },
+ {
   "en": "DIRECTION",
   "uk": "НАПРЯМОК",
   "max": 9
@@ -309,9 +417,29 @@
   "max": 8
  },
  {
+  "en": "DLY SEND",
+  "uk": "ЗАТР.ПОС",
+  "max": 8
+ },
+ {
+  "en": "DLY TIME",
+  "uk": "ЗАТР.ЧАС",
+  "max": 8
+ },
+ {
   "en": "DONE",
   "uk": "ОК",
   "max": 4
+ },
+ {
+  "en": "DOWN",
+  "uk": "ВНИЗ",
+  "max": 4
+ },
+ {
+  "en": "DRIVE / SLIDE",
+  "uk": "ПЕРЕГР./SLIDE",
+  "max": 13
  },
  {
   "en": "DRUM / PITCH CHANGE CLEARS STEPS",
@@ -342,6 +470,11 @@
   "max": 9
  },
  {
+  "en": "Decay",
+  "uk": "СПАД",
+  "max": 5
+ },
+ {
   "en": "EDIT BACK  HOLD EDIT MORE",
   "uk": "EDIT НАЗАД  ТРИМ. EDIT ЩЕ",
   "max": 25
@@ -359,7 +492,12 @@
  {
   "en": "ENV BACK  SELECT TRACK",
   "uk": "ENV НАЗАД  SELECT ДОРІЖКА",
-  "max": 37
+  "max": 32
+ },
+ {
+  "en": "ENV ENVELOPE    LFO MODULATION",
+  "uk": "ENV ОБВІДНА    LFO МОДУЛЯЦІЯ",
+  "max": 30
  },
  {
   "en": "ENV OVERLAY",
@@ -373,13 +511,13 @@
  },
  {
   "en": "EXT CLOCK - CHANGE BPM AT SOURCE",
-  "uk": "EXT CLOCK - ЗМІНІТЬ BPM НА ДЖЕРЕЛІ",
-  "max": 37
+  "uk": "EXT CLOCK - BPM НА ДЖЕРЕЛІ",
+  "max": 32
  },
  {
   "en": "EXTERNAL CLOCK - USE INT FOR BPM",
-  "uk": "ЗОВНІШНІЙ CLOCK - ДЛЯ BPM ОБЕРІТЬ INT",
-  "max": 37
+  "uk": "ЗОВН. CLOCK - ДЛЯ BPM ТРЕБА INT",
+  "max": 32
  },
  {
   "en": "FACTORY PRESETS",
@@ -390,6 +528,16 @@
   ]
  },
  {
+  "en": "FDBACK",
+  "uk": "ЗВ.ЗВ.",
+  "max": 6
+ },
+ {
+  "en": "FEEDBACK",
+  "uk": "ЗВОР.ЗВ.",
+  "max": 8
+ },
+ {
   "en": "FILTER",
   "uk": "ФІЛЬТР",
   "max": 6
@@ -398,6 +546,16 @@
   "en": "FINDING MIDI",
   "uk": "ПОШУК MIDI",
   "max": 12
+ },
+ {
+  "en": "FINE",
+  "uk": "ТОЧН",
+  "max": 4
+ },
+ {
+  "en": "FIXED",
+  "uk": "ФІКС.",
+  "max": 5
  },
  {
   "en": "FLASH BUSY - RETRY",
@@ -421,8 +579,13 @@
  },
  {
   "en": "FORGET MIDI PAIRS? SAVE YES / HOME NO",
-  "uk": "ЗАБУТИ MIDI-ПАРИ? SAVE ТАК / HOME НІ",
-  "max": 37
+  "uk": "ЗАБУТИ MIDI? SAVE ТАК / HOME НІ",
+  "max": 32
+ },
+ {
+  "en": "FX PAGE",
+  "uk": "СТОР.FX",
+  "max": 7
  },
  {
   "en": "GATT FAILED",
@@ -433,6 +596,16 @@
   "en": "HIGH RATE = FAST   L3 HOLDS",
   "uk": "RATE ВИЩЕ=ШВИДШЕ   L3 ТРИМ.",
   "max": 27
+ },
+ {
+  "en": "HOLD EDIT MORE  SELECT TRACK",
+  "uk": "ТРИМ. EDIT ЩЕ  SELECT ДОР.",
+  "max": 28
+ },
+ {
+  "en": "HOLD EDIT OPERATOR PARAMETERS",
+  "uk": "ТРИМ. EDIT: ПАРАМЕТРИ ОП.",
+  "max": 29
  },
  {
   "en": "HOME BACK   HOME+SAVE UNDO",
@@ -448,6 +621,11 @@
   "en": "HOME EXIT  EDIT SOUND",
   "uk": "HOME ВИХІД  EDIT ЗВУК",
   "max": 21
+ },
+ {
+  "en": "IN CH",
+  "uk": "ВХ.КН",
+  "max": 5
  },
  {
   "en": "INVALID PROJECT",
@@ -490,14 +668,34 @@
   "max": 8
  },
  {
+  "en": "KEY OUT",
+  "uk": "КЛ.ВИХ.",
+  "max": 7
+ },
+ {
+  "en": "KEY SYNC",
+  "uk": "СИНХ.КЛ.",
+  "max": 8
+ },
+ {
+  "en": "KEY SYNC OFF",
+  "uk": "СИНХ.КЛ. OFF",
+  "max": 12
+ },
+ {
+  "en": "KEY SYNC ON",
+  "uk": "СИНХ.КЛ. ON",
+  "max": 11
+ },
+ {
   "en": "KEYS 1-8 MUTE  9-16 SOLO",
   "uk": "КЛ. 1-8 ВИМК.  9-16 СОЛО",
   "max": 24
  },
  {
   "en": "KEYS MUTE/SOLO  GLO / HOME BACK",
-  "uk": "КЛАВ. ВИМК./СОЛО  GLO / HOME НАЗАД",
-  "max": 37
+  "uk": "КЛ. ВИМК./СОЛО  GLO/HOME НАЗАД",
+  "max": 32
  },
  {
   "en": "KEYS PLAY  KNOBS EDIT",
@@ -530,9 +728,49 @@
   "max": 12
  },
  {
+  "en": "L CURVE",
+  "uk": "КРИВА Л",
+  "max": 7
+ },
+ {
+  "en": "L DEPTH",
+  "uk": "ГЛИБ. Л",
+  "max": 7
+ },
+ {
+  "en": "LEN ",
+  "uk": "ДОВ ",
+  "max": 4
+ },
+ {
   "en": "LENGTH",
   "uk": "ДОВЖ.",
   "max": 6
+ },
+ {
+  "en": "LEVEL",
+  "uk": "РІВН.",
+  "max": 5
+ },
+ {
+  "en": "LEVEL 1",
+  "uk": "РІВН. 1",
+  "max": 7
+ },
+ {
+  "en": "LEVEL 2",
+  "uk": "РІВН. 2",
+  "max": 7
+ },
+ {
+  "en": "LEVEL 3",
+  "uk": "РІВН. 3",
+  "max": 7
+ },
+ {
+  "en": "LEVEL 4",
+  "uk": "РІВН. 4",
+  "max": 7
  },
  {
   "en": "LFO BACK  HOME TRACKS",
@@ -543,6 +781,16 @@
   "en": "LFO MOD",
   "uk": "LFO МОД",
   "max": 7
+ },
+ {
+  "en": "LFO SYNC",
+  "uk": "LFO СИНХ",
+  "max": 8
+ },
+ {
+  "en": "LFO WAVE",
+  "uk": "LFO ФОРМ",
+  "max": 8
  },
  {
   "en": "LINK LOST",
@@ -556,8 +804,8 @@
  },
  {
   "en": "LIVE REC - PLAY KEYS  REC TO FINISH",
-  "uk": "ЖИВИЙ ЗАПИС - ГРАЙТЕ  REC ЗАВЕРШИТИ",
-  "max": 37,
+  "uk": "ЖИВИЙ ЗАПИС: ГРАЙТЕ  REC КІНЕЦЬ",
+  "max": 32,
   "plain": [
    "PLAY"
   ]
@@ -566,6 +814,11 @@
   "en": "LOAD FAILED - CURRENT KEPT",
   "uk": "НЕ ВІДКР. - ПОТОЧНИЙ ЦІЛИЙ",
   "max": 26
+ },
+ {
+  "en": "LOCAL",
+  "uk": "ЛОКАЛ",
+  "max": 5
  },
  {
   "en": "LOCK",
@@ -578,14 +831,24 @@
   "max": 27
  },
  {
+  "en": "LOOP LENGTH",
+  "uk": "ДОВЖ. ЦИКЛУ",
+  "max": 11
+ },
+ {
+  "en": "MASTER MUTED",
+  "uk": "MASTER ВИМК.",
+  "max": 12
+ },
+ {
   "en": "MIDI FULL - NOTES RESET",
   "uk": "MIDI ПЕРЕПОВНЕНО - НОТИ СКИНУТО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "MIDI OUT FULL - NOTES RESET",
-  "uk": "MIDI OUT ПЕРЕПОВНЕНО - НОТИ СКИНУТО",
-  "max": 37
+  "uk": "MIDI OUT ПОВНИЙ - НОТИ СКИНУТО",
+  "max": 32
  },
  {
   "en": "MIDI READY",
@@ -595,7 +858,7 @@
  {
   "en": "MIDI SETTING - NOTES RELEASED",
   "uk": "НАЛАШТ. MIDI - НОТИ ВІДПУЩЕНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "MIX  8 TRACKS",
@@ -621,6 +884,11 @@
   "en": "MUTE",
   "uk": "ВИМК",
   "max": 4
+ },
+ {
+  "en": "NEW SOURCE RESETS ITS TIMBRE",
+  "uk": "НОВЕ ДЖЕРЕЛО СКИДАЄ ЗВУК",
+  "max": 28
  },
  {
   "en": "NEXT",
@@ -664,9 +932,14 @@
   "max": 4
  },
  {
+  "en": "NOTES",
+  "uk": "НОТИ",
+  "max": 5
+ },
+ {
   "en": "NOTHING TO UNDO / STOP REC FIRST",
-  "uk": "НІЧОГО СКАСУВАТИ / СПЕРШУ СТОП REC",
-  "max": 37
+  "uk": "НІЧОГО СКАСУВ. / СПЕРШУ СТОП REC",
+  "max": 32
  },
  {
   "en": "OFF - TAP ARP TO ENABLE",
@@ -702,9 +975,34 @@
   "max": 8
  },
  {
+  "en": "OSC SYNC",
+  "uk": "СИНХ.ОСЦ",
+  "max": 8
+ },
+ {
   "en": "OSCILLATOR / LEVEL",
   "uk": "ОСЦИЛЯТОР / РІВЕНЬ",
   "max": 18
+ },
+ {
+  "en": "OUT",
+  "uk": "ВИХ",
+  "max": 3
+ },
+ {
+  "en": "OUT CH",
+  "uk": "ВИХ.КН",
+  "max": 6
+ },
+ {
+  "en": "OUT LVL",
+  "uk": "РІВ.ВИХ",
+  "max": 7
+ },
+ {
+  "en": "OUT PORT",
+  "uk": "ВИХ.ПОРТ",
+  "max": 8
  },
  {
   "en": "OVERWRITE SELECTED SLOT?",
@@ -715,6 +1013,11 @@
   "en": "P MUT",
   "uk": "P ВИМ",
   "max": 5
+ },
+ {
+  "en": "P SENS",
+  "uk": "ЧУТЛ.P",
+  "max": 6
  },
  {
   "en": "P SOLO",
@@ -729,7 +1032,7 @@
  {
   "en": "PAGE COPIED - CHOOSE DESTINATION",
   "uk": "СТОР. СКОПІЙОВАНО - ОБЕРІТЬ КУДИ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "PAGE PASTED - UNDO AVAILABLE",
@@ -738,8 +1041,13 @@
  },
  {
   "en": "PAIR AGAIN; FORGET FM1 ON PEER TOO",
-  "uk": "СПАРУЙТЕ ЗНОВУ; ВИДАЛІТЬ FM1 І ТАМ",
-  "max": 34
+  "uk": "СПАРУЙТЕ ЩЕ; ВИДАЛІТЬ FM1 І ТАМ",
+  "max": 32
+ },
+ {
+  "en": "PARAMETER PAGE",
+  "uk": "СТОР.ПАРАМЕТР.",
+  "max": 14
  },
  {
   "en": "PASTE PAGE",
@@ -794,12 +1102,17 @@
  {
   "en": "PRESET LOADED - PLAY TO START",
   "uk": "ПРЕСЕТ ЗАВАНТАЖЕНО - PLAY: СТАРТ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "PRESET LOADED - PLAYING",
   "uk": "ПРЕСЕТ ЗАВАНТАЖЕНО - ГРАЄ",
-  "max": 37
+  "max": 32
+ },
+ {
+  "en": "PRESETS ACTION  SAVE OK  HOME EXIT",
+  "uk": "PRESETS ДІЯ  SAVE ОК  HOME ВИХІД",
+  "max": 32
  },
  {
   "en": "PRESETS DRUM  KEYS PLAY",
@@ -820,7 +1133,7 @@
  {
   "en": "PRESETS ENV ON/OFF  HOME TRACKS",
   "uk": "PRESETS ENV ON/OFF  HOME ДОРІЖКИ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "PRESETS PART  KEYS PLAY",
@@ -831,12 +1144,32 @@
   ]
  },
  {
+  "en": "PRESETS PRESET  ALGO ENGINE",
+  "uk": "PRESETS ПРЕСЕТ  ALGO РУШІЙ",
+  "max": 27
+ },
+ {
   "en": "PRESETS SELECT VOICE",
   "uk": "PRESETS ОБРАТИ ЗВУК",
   "max": 20,
   "plain": [
    "SELECT"
   ]
+ },
+ {
+  "en": "PRESETS SOURCE  EDIT PARAMETERS",
+  "uk": "PRESETS ДЖЕРЕЛО  EDIT ПАРАМЕТРИ",
+  "max": 31
+ },
+ {
+  "en": "PRESETS STEP  OCT PAGE  HOLD SEQ MORE",
+  "uk": "PRESETS КРОК OCT СТР HOLD SEQ ЩЕ",
+  "max": 32
+ },
+ {
+  "en": "PRESETS STEP  OCT PAGE  SAVE DO",
+  "uk": "PRESETS КРОК  OCT СТР.  SAVE ОК",
+  "max": 31
  },
  {
   "en": "PRESETS: TRACK / SHARED / DELAY",
@@ -849,9 +1182,14 @@
   "max": 18
  },
  {
+  "en": "PROB",
+  "uk": "ЙМОВ",
+  "max": 4
+ },
+ {
   "en": "PROJECT SAVED",
   "uk": "ПРОЄКТ ЗБЕРЕЖЕНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "PSG STEPS",
@@ -859,9 +1197,24 @@
   "max": 9
  },
  {
+  "en": "R CURVE",
+  "uk": "КРИВА П",
+  "max": 7
+ },
+ {
+  "en": "R DEPTH",
+  "uk": "ГЛИБ. П",
+  "max": 7
+ },
+ {
   "en": "RADIO AVAILABLE ON DEVICE",
   "uk": "РАДІО ПРАЦЮЄ НА ПРИСТРОЇ",
   "max": 25
+ },
+ {
+  "en": "RANDOM",
+  "uk": "ВИПАДК",
+  "max": 6
  },
  {
   "en": "RANGE",
@@ -870,8 +1223,13 @@
  },
  {
   "en": "RANGE / GATE FOR MELODIC TRACKS",
-  "uk": "ДІАПАЗОН / GATE - ДЛЯ МЕЛОД. ДОРІЖОК",
-  "max": 37
+  "uk": "ДІАП./GATE - ЛИШЕ МЕЛОД. ДОРІЖКИ",
+  "max": 32
+ },
+ {
+  "en": "RATE",
+  "uk": "ШВИД",
+  "max": 4
  },
  {
   "en": "RATE / LEVEL PREVIEW",
@@ -879,9 +1237,44 @@
   "max": 20
  },
  {
+  "en": "RATE 1",
+  "uk": "ШВИД 1",
+  "max": 6
+ },
+ {
+  "en": "RATE 2",
+  "uk": "ШВИД 2",
+  "max": 6
+ },
+ {
+  "en": "RATE 3",
+  "uk": "ШВИД 3",
+  "max": 6
+ },
+ {
+  "en": "RATE 4",
+  "uk": "ШВИД 4",
+  "max": 6
+ },
+ {
   "en": "RATE FOLLOWS BPM / MIDI CLOCK",
   "uk": "RATE ЙДЕ ЗА BPM / MIDI CLOCK",
   "max": 29
+ },
+ {
+  "en": "RATE Hz",
+  "uk": "ШВИД HZ",
+  "max": 7
+ },
+ {
+  "en": "RATE SC",
+  "uk": "МАСШ.ШВ",
+  "max": 7
+ },
+ {
+  "en": "RATIO",
+  "uk": "ВІДН.",
+  "max": 5
  },
  {
   "en": "READ ERROR",
@@ -890,13 +1283,23 @@
  },
  {
   "en": "RECORD STOPPED - MIDI QUEUE FULL",
-  "uk": "ЗАПИС ЗУПИНЕНО - ЧЕРГА MIDI ПОВНА",
-  "max": 37
+  "uk": "ЗАПИС СТОП - ЧЕРГА MIDI ПОВНА",
+  "max": 32
  },
  {
   "en": "REDUCE SAMPLE BANK",
   "uk": "ЗМЕНШІТЬ СЕМПЛИ",
   "max": 18
+ },
+ {
+  "en": "RELEASE",
+  "uk": "ЗАТУХ.",
+  "max": 7
+ },
+ {
+  "en": "RELEASE ALL KEYS FOR A NEW CHORD",
+  "uk": "ВІДПУСТІТЬ КЛАВІШІ ДЛЯ АКОРДУ",
+  "max": 32
  },
  {
   "en": "REPEAT TO 32",
@@ -919,6 +1322,21 @@
   "max": 21
  },
  {
+  "en": "RETURN",
+  "uk": "ПОВЕРН",
+  "max": 6
+ },
+ {
+  "en": "REV SEND",
+  "uk": "РЕВ.ПОС.",
+  "max": 8
+ },
+ {
+  "en": "REV TIME",
+  "uk": "РЕВ.ЧАС",
+  "max": 8
+ },
+ {
   "en": "RHYTHM / RECORD",
   "uk": "РИТМ / ЗАПИС",
   "max": 15
@@ -932,6 +1350,11 @@
   "en": "SAVE APPLY  HOME CANCEL",
   "uk": "SAVE ЗАСТОС.  HOME НІ",
   "max": 23
+ },
+ {
+  "en": "SAVE CONFIRM   HOME CANCEL",
+  "uk": "SAVE ТАК   HOME СКАСУВАТИ",
+  "max": 26
  },
  {
   "en": "SAVE CONFIRM  HOME CANCEL",
@@ -979,7 +1402,7 @@
  {
   "en": "SEL PAGE  HOME TRACKS",
   "uk": "SEL СТОРІНКА  HOME ДОРІЖКИ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "SEL SCALING     KEYS PLAY",
@@ -1000,6 +1423,11 @@
   "max": 21
  },
  {
+  "en": "SELECT ACTION  SAVE EXECUTE",
+  "uk": "SELECT ДІЯ  SAVE ВИКОНАТИ",
+  "max": 27
+ },
+ {
   "en": "SELECT CURSOR  K1 LETTER",
   "uk": "SELECT КУРСОР  K1 ЛІТЕРА",
   "max": 24
@@ -1018,14 +1446,34 @@
   "max": 26
  },
  {
+  "en": "SELECT TRACK  PRESETS PAGE",
+  "uk": "SELECT ДОР.  PRESETS СТОР.",
+  "max": 26
+ },
+ {
   "en": "SENS/OSC",
   "uk": "ЧУТЛ/ОСЦ",
+  "max": 8
+ },
+ {
+  "en": "SEQ PAGE",
+  "uk": "СТОР.SEQ",
   "max": 8
  },
  {
   "en": "SETTINGS NOT SAVED - RETRY",
   "uk": "НАЛАШТ. НЕ ЗБЕРЕЖ.-ЩЕ РАЗ",
   "max": 26
+ },
+ {
+  "en": "SETTINGS SAVED WITH PROJECT",
+  "uk": "НАЛАШТ. ЗБЕРЕЖ. З ПРОЄКТОМ",
+  "max": 27
+ },
+ {
+  "en": "SHARED",
+  "uk": "СПІЛЬН",
+  "max": 6
  },
  {
   "en": "SHARED FX / ALL TRACKS",
@@ -1055,7 +1503,7 @@
  {
   "en": "SOURCE MEMORY FULL - RETRY",
   "uk": "ПАМ'ЯТЬ ДЖЕРЕЛ ПОВНА - ЩЕ РАЗ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "SPEED",
@@ -1080,7 +1528,7 @@
  {
   "en": "STEP COPIED - CHOOSE DESTINATION",
   "uk": "КРОК СКОПІЙОВАНО - ОБЕРІТЬ КУДИ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "STEP DETAILS",
@@ -1094,8 +1542,8 @@
  },
  {
   "en": "STEP REC - PLAY KEYS  REC TO FINISH",
-  "uk": "ПОКРОК. ЗАПИС - ГРАЙТЕ  REC ЗАВЕРШИТИ",
-  "max": 37,
+  "uk": "ПО КРОКАХ: ГРАЙТЕ  REC КІНЕЦЬ",
+  "max": 32,
   "plain": [
    "PLAY"
   ]
@@ -1116,24 +1564,59 @@
   "max": 17
  },
  {
+  "en": "SUSTAIN",
+  "uk": "УТРИМ.",
+  "max": 7
+ },
+ {
+  "en": "SWING",
+  "uk": "СВІНГ",
+  "max": 5
+ },
+ {
+  "en": "SWING / HOLD",
+  "uk": "СВІНГ / HOLD",
+  "max": 12
+ },
+ {
+  "en": "SYNC",
+  "uk": "СИНХ",
+  "max": 4
+ },
+ {
+  "en": "T1 LEVEL",
+  "uk": "T1 РІВН.",
+  "max": 8
+ },
+ {
+  "en": "T1 MUTE",
+  "uk": "T1 ВИМК",
+  "max": 7
+ },
+ {
   "en": "TAP AGAIN / HOME+SEQ",
   "uk": "НАТИСНІТЬ ЩЕ / HOME+SEQ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "TAP TEMPO APPLIED",
   "uk": "ТАП-ТЕМП ЗАСТОСОВАНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "TAP: EXTERNAL MIDI CLOCK",
   "uk": "ТАП: ЗОВНІШНІЙ MIDI CLOCK",
-  "max": 37
+  "max": 32
  },
  {
   "en": "TARGET",
   "uk": "ЦІЛЬ",
   "max": 6
+ },
+ {
+  "en": "TIME MS",
+  "uk": "ЧАС MS",
+  "max": 7
  },
  {
   "en": "TIMED OUT",
@@ -1188,7 +1671,7 @@
  {
   "en": "TRACK COPIED - CHOOSE DESTINATION",
   "uk": "ДОР. СКОПІЙОВАНО - ОБЕРІТЬ КУДИ",
-  "max": 33
+  "max": 32
  },
  {
   "en": "TRACK LFO",
@@ -1198,12 +1681,12 @@
  {
   "en": "TRACK SETTING - NOTES RELEASED",
   "uk": "НАЛАШТ. ДОРІЖКИ - НОТИ ВІДПУЩЕНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "TRACK SETTING FAILED",
   "uk": "ПОМИЛКА НАЛАШТУВАННЯ ДОРІЖКИ",
-  "max": 37
+  "max": 32
  },
  {
   "en": "TRANS",
@@ -1216,14 +1699,34 @@
   "max": 9
  },
  {
+  "en": "TRK VOL",
+  "uk": "ГУЧ.ДОР",
+  "max": 7
+ },
+ {
+  "en": "TUNE/LVL",
+  "uk": "НАСТ/РІВ",
+  "max": 8
+ },
+ {
+  "en": "Tone",
+  "uk": "ТОН",
+  "max": 4
+ },
+ {
+  "en": "Tune",
+  "uk": "СТР.",
+  "max": 4
+ },
+ {
   "en": "UNAVAILABLE / CHORD OR LOCK FULL",
-  "uk": "НЕДОСТУПНО / АКОРД АБО ФІКС ПОВНІ",
-  "max": 37
+  "uk": "НЕДОСТУПНО / АКОРД ЧИ ФІКС ПОВНІ",
+  "max": 32
  },
  {
   "en": "UNAVAILABLE / INCOMPATIBLE",
   "uk": "НЕДОСТУПНО / НЕСУМІСНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "UNDO / REDO",
@@ -1233,7 +1736,7 @@
  {
   "en": "UNDO / REDO APPLIED",
   "uk": "СКАСОВАНО / ПОВЕРНЕНО",
-  "max": 37
+  "max": 32
  },
  {
   "en": "UNDO IN HOLD SEQ MENU",
@@ -1249,6 +1752,11 @@
   "en": "UNNAMED MIDI DEVICE",
   "uk": "MIDI БЕЗ НАЗВИ",
   "max": 19
+ },
+ {
+  "en": "UP / DOWN / UP-DOWN / RANDOM",
+  "uk": "ВГОРУ/ВНИЗ/ВГ-ВН/ВИПАДК.",
+  "max": 28
  },
  {
   "en": "USER",
@@ -1276,6 +1784,11 @@
   "max": 8
  },
  {
+  "en": "VOICE MODE",
+  "uk": "РЕЖ.ГОЛОСУ",
+  "max": 10
+ },
+ {
   "en": "VOLUME",
   "uk": "ГУЧН.",
   "max": 6
@@ -1287,8 +1800,8 @@
  },
  {
   "en": "WAIT MIDI CLOCK - SEQ SYNC: INT/MIDI",
-  "uk": "ЧЕКАЮ MIDI CLOCK - SEQ SYNC:INT/MIDI",
-  "max": 37
+  "uk": "ЧЕКАЮ MIDI CLOCK - SEQ:INT/MIDI",
+  "max": 32
  },
  {
   "en": "WAITING FOR DEVICE",

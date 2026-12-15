@@ -10,6 +10,14 @@
 #if FM1_LANG_UK
 #include "text_uk.h"
 #endif
+/* Small text (scale 1): a 5x7 letter in a 6x7 cell. The Ukrainian screen draws
+ * it a little larger, 6x8 in a 7x8 cell, by repeating its middle column and
+ * middle row (Noel, 15.12.2026); the English build keeps the original size. */
+#if FM1_LANG_UK
+enum { CELL_W = 7, CELL_H = 8, LINE_W = 232 };
+#else
+enum { CELL_W = 6, CELL_H = 7, LINE_W = 224 };
+#endif
 enum {
     BACK = 0x0000,
     PANEL = 0x18e3,
@@ -88,7 +96,11 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
 {
     if (!s || !scale || scale > 4 || x >= FM1_SCREEN_WIDTH ||
         y >= FM1_SCREEN_HEIGHT || 7U * scale > FM1_SCREEN_HEIGHT - y) return;
+#if FM1_LANG_UK
+    unsigned w = scale == 1 ? CELL_W : 6U * scale, h = scale == 1 ? CELL_H : 7U * scale;
+#else
     unsigned w = 6U * scale, h = 7U * scale;
+#endif
     if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + h <= paint_top)) return;
     if (!paint_rendering) {
         unsigned n = (unsigned)strlen(s), available = (FM1_SCREEN_WIDTH - x) / w;
@@ -122,10 +134,17 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
         unsigned end_col = x + w < paint_end ? x + w : paint_end;
         unsigned stride = paint_end - paint_x;
         for (unsigned row = first_row; row < end_row; ++row) {
-            unsigned mask = 1U << ((row - y) / scale);
+            unsigned glyph_row = (row - y) / scale;
+#if FM1_LANG_UK
+            glyph_row -= scale == 1 && glyph_row > 3;
+#endif
+            unsigned mask = 1U << glyph_row;
             uint16_t *pixel = paint_pixels + (row - paint_top) * stride + first_col - paint_x;
             for (unsigned col = first_col; col < end_col; ++col) {
                 unsigned column = (col - x) / scale;
+#if FM1_LANG_UK
+                column -= scale == 1 && column > 2;
+#endif
                 *pixel++ = column < 5U && (shape[column] & mask) ? color : background;
             }
         }
@@ -442,7 +461,7 @@ static void knob(unsigned col, const char *label, const char *value, uint16_t co
         return;
     cache->foot_cache[col] = sig;
     unsigned x = 6 + 59 * col;
-    paint_fill(x, 195, 54, 32, BACK);
+    paint_fill(x, 195, 54 + 2 * (CELL_W - 6), 32, BACK);
     paint_fill(x, 195, 54, 2, color);
     text(x, 200, label, 1, TEXT, BACK);
     text(x, 212, value, strlen(value) <= 4 ? 2 : 1, color, BACK);
@@ -479,7 +498,7 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             number(8, 8, v->tempo, 3, 2, TEXT, BACK);
     }
     if (first || (changed & (7U << 18))) {
-        paint_fill(45, 15, 32, 7, BACK);
+        paint_fill(45, 15, 32, CELL_H, BACK);
         text(45, 15, !v->clock_mode ? "BPM" : v->clock_state == GROOVE_CLOCK_LOST
             ? "LOST" : v->clock_state == GROOVE_CLOCK_LOCKED ? (groove_midi_setting(track,6) == 1 ? "USB" : groove_midi_setting(track,6) == 2 ? "BLE" : groove_midi_setting(track,6) == 3 ? "DIN" : "EXT") : "WAIT",
             1, v->clock_state == GROOVE_CLOCK_LOST ? AMBER : DIM, BACK);
@@ -910,7 +929,7 @@ static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE
             char label[12];
             tone_label(parameter, value, p, label);
             text(8, y, p->name, 1, DIM, BACK);
-            paint_fill(56, y, 36, 7, BACK);
+            paint_fill(56, y, 36 + 6 * (CELL_W - 6), CELL_H, BACK);
             text(56, y, label, 1, TEXT, BACK);
             paint_fill(100, y, 132, 8, PANEL);
             unsigned width = value * 132U / p->max;
@@ -961,7 +980,7 @@ static void radio_line(unsigned slot, unsigned y, const char *value, uint16_t co
     uint32_t sig = signature(color, value, (unsigned)strlen(value));
     if (cache->tile_cache[slot] == sig) return;
     cache->tile_cache[slot] = sig;
-    paint_fill(8, y, 224, 7, BACK);
+    paint_fill(8, y, LINE_W, CELL_H, BACK);
     text(8, y, value, 1, color, BACK);
 }
 static __attribute__((noinline)) void draw_ble(const struct fm1_ble_status *status)
@@ -1057,7 +1076,7 @@ static __attribute__((noinline)) void project_draw(void)
     sig = signature(sig, &project_stored_result, sizeof project_stored_result);
     if (cache->title_cache != sig) {
         cache->title_cache = sig;
-        paint_fill(8, 40, 224, 7, BACK);
+        paint_fill(8, 40, LINE_W, CELL_H, BACK);
         text(8, 40, "USER", 1, DIM, BACK);
         number(38, 40, project_slot + 1, 2, 1, ACCENT, BACK);
         text(52, 40, "/16", 1, DIM, BACK);
@@ -1096,7 +1115,7 @@ static __attribute__((noinline)) void project_draw(void)
                          : project_operation == 1                   ? "SAVED"
                          : project_operation == 3                   ? "SAVING"
                                                                     : "READY";
-    paint_fill(8, 180, 224, 7, BACK);
+    paint_fill(8, 180, LINE_W, CELL_H, BACK);
     text(8, 180, status, 1, project_result ? AMBER : GREEN, BACK);
 }
 static __attribute__((noinline)) void preset_draw(void)
@@ -1579,7 +1598,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
     uint32_t hint_sig = signature(0, hint, (unsigned)strlen(hint));
     if (hint_sig != cache->hint_cache) {
         cache->hint_cache = hint_sig;
-        paint_fill(6, 231, 228, 7, BACK);
+        paint_fill(6, 231, LINE_W + 2, CELL_H, BACK);
         text(6, 231, hint, 1, DIM, BACK);
     }
 }

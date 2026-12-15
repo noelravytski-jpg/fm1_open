@@ -35,11 +35,32 @@ test('each English text is unique and is a literal in screen.c', () => {
   for (const e of entries) assert.ok(screen.includes(JSON.stringify(e.en)), `not in screen.c: ${e.en}`);
 });
 
+// The Ukrainian screen draws small letters in 7-pixel cells (app/screen.c,
+// CELL_W), so a line from x = 8 holds 32 of them; longer texts are cut at the edge.
+const LINE = 32;
 test('Ukrainian fits the room on the LCD', () => {
   for (const e of entries) {
-    assert.ok(e.max >= e.en.length, `max below English length: ${e.en}`);
+    assert.ok(e.max >= Math.min(e.en.length, LINE), `max below English length: ${e.en}`);
+    assert.ok(e.max <= LINE, `max above one line of ${LINE}: ${e.en}`);
     assert.ok([...e.uk].length <= e.max, `${[...e.uk].length} > ${e.max}: ${e.uk}`);
   }
+});
+
+// Kept English texts count too: at 7-pixel cells, anything over 33 letters
+// from x = 8 runs past the right edge. The name alphabet is data, not a line.
+test('every text of the Ukrainian screen fits one line', () => {
+  const uk = read('app/screen_uk.c');
+  for (const [, body] of uk.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)) {
+    const n = body.replace(/\\[0-7]{3}|\\./g, 'x').length;
+    if (/[A-Za-z]/.test(body) && !body.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZ'))
+      assert.ok(n <= LINE + 1, `${n} letters: ${body}`);
+  }
+});
+
+test('the Ukrainian screen draws small letters a little larger, the English one does not', () => {
+  assert.match(screen, /#if FM1_LANG_UK\nenum \{ CELL_W = 7, CELL_H = 8, LINE_W = 232 \};\n#else\nenum \{ CELL_W = 6, CELL_H = 7, LINE_W = 224 \};/);
+  // No clear next to small text keeps the old 7-pixel height.
+  assert.doesNotMatch(screen, /paint_fill\([^;]*, 7, BACK\)/);
 });
 
 test('every character can be drawn by the LCD font', () => {
