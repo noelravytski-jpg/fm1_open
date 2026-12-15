@@ -82,3 +82,39 @@ test('the Ukrainian screen source compiles and its glyphs are sound', t => {
   }
   assert.match(execFileSync(out, { encoding: 'utf8' }), /^ok 21 glyphs/);
 });
+
+// Failure paths of the generator, on small inline fixtures instead of the real files.
+const { encode } = require('../tools/gen-screen-uk.js');
+const HEADER = 'static const uint8_t uk_glyphs[][5] = {\n    {0, 0, 0, 0, 0}, /* Б */\n    {0, 0, 0, 0, 0}, /* Г */\n};\n';
+const SCREEN = '/* screen */\n#if !FM1_LANG_UK\nstatic const char *a = "SAVE";\nstatic const char *b = "NOTES";\n#endif\n';
+const tiny = glyphOrder(HEADER);
+
+test('fixture: the glyph table is read in order and a good entry renders', () => {
+  assert.equal(tiny, 'БГ');
+  assert.equal(encode('БАГ', tiny), '"\\200A\\201"');
+  const out = render([{ en: 'SAVE', uk: 'БАГ', max: 4 }], SCREEN, tiny);
+  assert.match(out, /#if FM1_LANG_UK\n/);
+  assert.match(out, /a = "\\200A\\201";/);
+});
+
+test('a letter the font cannot draw is refused, naming the letter', () => {
+  assert.throws(() => encode('ДІМ', tiny), /cannot encode "Д" in: ДІМ/);
+  assert.throws(() => render([{ en: 'SAVE', uk: 'ЖАБ', max: 4 }], SCREEN, tiny), /cannot encode "Ж"/);
+});
+
+test('an English text that is no longer in screen.c is refused', () => {
+  assert.throws(() => render([{ en: 'STORE', uk: 'БАГ', max: 5 }], SCREEN, tiny), /not in app\/screen\.c: STORE/);
+  // Part of a literal is not the literal.
+  assert.throws(() => render([{ en: 'NOTE', uk: 'БАГ', max: 4 }], SCREEN, tiny), /not in app\/screen\.c: NOTE/);
+});
+
+test('the guard line must be there exactly once', () => {
+  const entry = [{ en: 'SAVE', uk: 'БАГ', max: 4 }];
+  assert.throws(() => render(entry, SCREEN.replace('#if !FM1_LANG_UK\n', '#if 1\n'), tiny), /guard line not found once/);
+  assert.throws(() => render(entry, SCREEN + '#if !FM1_LANG_UK\n#endif\n', tiny), /guard line not found once/);
+});
+
+test('a Ukrainian text longer than max is refused', () => {
+  assert.throws(() => render([{ en: 'SAVE', uk: 'БАГБАГ', max: 4 }], SCREEN, tiny), /6 > 4: БАГБАГ/);
+  assert.throws(() => render([{ en: 'SAVE', uk: 'БАГ' }], SCREEN, tiny), /3 > undefined: БАГ/);
+});
