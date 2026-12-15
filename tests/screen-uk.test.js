@@ -58,7 +58,9 @@ test('every text of the Ukrainian screen fits one line', () => {
 });
 
 test('the Ukrainian screen draws small letters a little larger, the English one does not', () => {
-  assert.match(screen, /#if FM1_LANG_UK\nenum \{ CELL_W = 7, CELL_H = 8, LINE_W = 232 \};\n#else\nenum \{ CELL_W = 6, CELL_H = 7, LINE_W = 224 \};/);
+  const uk = screen.slice(screen.indexOf('#if FM1_LANG_UK\nenum { CELL_W'), screen.indexOf('#endif', screen.indexOf('enum { CELL_W')));
+  assert.match(uk, /CELL_W = 7, CELL_H = 8, LINE_W = 232/);
+  assert.match(uk, /#else\nenum \{ CELL_W = 6, CELL_H = 7, LINE_W = 224 \};/);
   // No clear next to small text keeps the old 7-pixel height.
   assert.doesNotMatch(screen, /paint_fill\([^;]*, 7, BACK\)/);
 });

@@ -16,8 +16,13 @@
  * middle row (Noel, 15.12.2026); the English build keeps the original size. */
 #if FM1_LANG_UK
 enum { CELL_W = 7, CELL_H = 8, LINE_W = 232 };
+/* Header fields shift so that wider letters do not overlap. */
+enum { HEAD_STATE = 78, HEAD_STEP = 113, HEAD_SLASH = 127, HEAD_LENGTH = 134, HEAD_FOLLOW = 149 };
+#define HEAD_EDIT "EDIT"
 #else
 enum { CELL_W = 6, CELL_H = 7, LINE_W = 224 };
+enum { HEAD_STATE = 80, HEAD_STEP = 110, HEAD_SLASH = 122, HEAD_LENGTH = 128, HEAD_FOLLOW = 142 };
+#define HEAD_EDIT "EDIT  "
 #endif
 enum {
     BACK = 0x0000,
@@ -173,9 +178,9 @@ static const struct fm_page {
     {"KP\207BI", {"KP\207BA \211", "KP\207BA \212", "MAC\217.\217B", ""}, {11, 12, 13, 255}, 1},
     {"B\207C. \217B\207\204.", {"\217B\207\204 1", "\217B\207\204 2", "\217B\207\204 3", "\217B\207\204 4"}, {126, 127, 128, 129}, 0},
     {"B\207C. PIBHI", {"PIBH. 1", "PIBH. 2", "PIBH. 3", "PIBH. 4"}, {130, 131, 132, 133}, 0},
-    {"\206A\203A\211.", {"ALG", "\206B.\206B.", "C\207HX.OC\215", "TPAHC"}, {134, 135, 136, 144}, 0},
+    {"\206A\203A\211.", {"ALG", "\206B.\206B.", "C\207HX.OC", "TPAHC"}, {134, 135, 136, 144}, 0},
     {"LFO", {"WAVE", "\217B\207\204.", "PMD", "AMD"}, {142, 137, 139, 140}, 0},
-    {"LFO MO\204", {"\206ATP.", "\216\213T\211.P", "LFO C\207HX", "C\207HX.OC\215"}, {138, 143, 141, 136}, 0}};
+    {"LFO MO\204", {"\206ATP.", "\216\213T\211.P", "LFO C\207H", "C\207HX.OC"}, {138, 143, 141, 136}, 0}};
 static const char *const source_names[] = {"DX7 FM", "\202AC 303", "DRUM 808", "PSG", "PLUCK", "SAMPLER"};
 static const char *const actions[] = {"\204ETA\211I KPOK\213", "P\207TM / \206A\212\207C", "KO\212. KPOK", "KO\212.CTOP.", "KO\212. \204OP.",
     "BCT. KPOK", "BCT. CTOP.", "BCT. \204OP.", "O\216\207C. KPOK", "O\216\207C.CTOP.", "O\216\207C. \204OP.",
@@ -484,12 +489,12 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
     cache->header_cache = sig;
     if (first) {
         paint_fill(0, 0, 240, 30, BACK);
-        text(122, 7, "/", 1, DIM, BACK);
+        text(HEAD_SLASH, 7, "/", 1, DIM, BACK);
     }
     if (first || (changed & (1U << 27)))
         text(165, 19, groove_project_dirty() ? "*" : " ", 1, AMBER, BACK);
     if (first || (changed & (7U << 24)))
-        number(128, 7, v->sequence_length, 2, 1, DIM, BACK);
+        number(HEAD_LENGTH, 7, v->sequence_length, 2, 1, DIM, BACK);
     /* Fixed-width glyphs replace their own background; a moving playhead
      * only updates its two digits and, at a page boundary, two indicators. */
     if (first || (changed & 1023U)) {
@@ -505,10 +510,10 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             1, v->clock_state == GROOVE_CLOCK_LOST ? AMBER : DIM, BACK);
     }
     if (first || (changed & ((1U << 16) | (1U << 28))))
-        text(80, 7, v->playing ? "PLAY " : paused ? "\212A\213\206A" : "CTO\212 ", 1,
+        text(HEAD_STATE, 7, v->playing ? "PLAY " : paused ? "\212A\213\206A" : "CTO\212 ", 1,
              v->playing ? GREEN : paused ? AMBER : DIM, BACK);
     if (first || (changed & (63U << 10)))
-        number(110, 7, v->play_step + 1, 2, 1, TEXT, BACK);
+        number(HEAD_STEP, 7, v->play_step + 1, 2, 1, TEXT, BACK);
     for (unsigned i = 0; i < 4; ++i) {
         unsigned active = v->playing && i == v->play_step / 16;
         unsigned was_active = (previous & (1U << 16)) && i == ((previous >> 14) & 3U);
@@ -516,7 +521,7 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             paint_fill(80 + i * 16, 20, 12, 3, active ? GREEN : i * 16 < v->sequence_length ? PANEL : BACK);
     }
     if (first || (changed & (1U << 22)))
-        text(142, 7, step_follow ? "CTE\205." : "EDIT  ", 1, step_follow ? GREEN : AMBER, BACK);
+        text(HEAD_FOLLOW, 7, step_follow ? "CTE\205" : HEAD_EDIT, 1, step_follow ? GREEN : AMBER, BACK);
     if (first || (changed & ((1U << 16) | (1U << 17) | (1U << 23) | (7U << 29)))) {
         uint16_t color = writing ? AMBER : PANEL;
         paint_fill(181, 7, 51, 16, color);
@@ -539,13 +544,13 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
         text(86, 35, "OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
         text(146, 35, step_follow ? "CTP." : "KPOK", 1, DIM, BACK);
         number(178, 35, step_follow ? first + 1 : cursor + 1, 2, 1, TEXT, BACK);
-        text(190, 35, step_follow ? "-" : "/", 1, DIM, BACK);
-        number(196, 35, step_follow ? first + 16 : v[track].sequence_length, 2, 1, TEXT, BACK);
+        text(190 + 2 * (CELL_W - 6), 35, step_follow ? "-" : "/", 1, DIM, BACK);
+        number(196 + 3 * (CELL_W - 6), 35, step_follow ? first + 16 : v[track].sequence_length, 2, 1, TEXT, BACK);
     }
     static const char *const chip_names[] = {"PSG YM", "PSG AY", "PSG NOIS", "PSG MIX"};
     for (unsigned t = 0; t < 8; ++t) {
         unsigned y = 48 + 18 * t;
-        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 16 <= paint_top)) continue;
+        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 16 + 2 * (CELL_H - 7) <= paint_top)) continue;
         uint32_t meta = v[t].program | ((uint32_t)v[t].volume << 7) | ((t == track) << 14) |
                         ((uint32_t)v[t].modified << 15) | ((uint32_t)v[t].muted << 16) |
                         ((uint32_t)v[t].solo << 17) | ((uint32_t)v[t].ready << 18) |
@@ -553,7 +558,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
                         ((uint32_t)groove_track_role(t) << 23);
         if (meta != cache->row_cache[t]) {
             cache->row_cache[t] = meta;
-            paint_fill(5, y, 71, 16, BACK);
+            paint_fill(5, y, 71 + 10 * (CELL_W - 6), 16 + 2 * (CELL_H - 7), BACK);
             uint16_t bg = t == track ? colors[t] : PANEL;
             paint_fill(6, y, 18, 16, bg);
             number(12, y + 5, t + 1, 1, 1, t == track ? BACK : colors[t], bg);
@@ -569,7 +574,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
                  : v[t].type == GROOVE_SAMPLE ? "SAMPLER"
                                               : "808 HA\202",
                  1, colors[t], BACK);
-            text(29, y + 9,
+            text(29, y + 2 + CELL_H,
                  groove_track_role(t) == GROOVE_TRACK_OFF ? "OFF"
                  : groove_track_role(t) == GROOVE_TRACK_PLAY ? (v[t].muted ? "P B\207M" : v[t].solo ? "P CO\211O" : "PLAY")
                  : v[t].muted      ? "B\207MK"
@@ -1177,9 +1182,9 @@ static __attribute__((noinline)) void effects_draw(void)
         }
         text(8, 64, "PRESETS: \204OP./C\212I\211\221HI/\206ATP\207MKA", 1, DIM, BACK);
     }
-    static const char *const shared[4] = {"PEB.\216AC", "\206ATP.\216AC", "\206BOP.\206B.", "\212OBEPH"};
-    static const char *const local[4] = {"PEB.\212OC.", "\206ATP.\212OC", "\203\213\216.\204OP", "ALL RET"};
-    static const char *const delay[4] = {"C\207HX", "\216AC MS", "BPM", "\206BOP.\206B."};
+    static const char *const shared[4] = {"PEB.\216AC", "\206AT.\216AC", "\206B.\206B.", "\212OBEPH"};
+    static const char *const local[4] = {"PEB.\212OC", "\206AT.\212OC", "\203\213\216.\204OP", "ALL RET"};
+    static const char *const delay[4] = {"C\207HX", "\216AC MS", "BPM", "\206B.\206B."};
     static const char *const division[] = {"1/32T", "1/32", "1/16T", "1/16", "1/8T", "1/16D", "1/8", "1/8D", "1/4"};
     const char *const *labels = effects_page == 2 ? delay : effects_page ? shared : local;
     for (unsigned i = 0; i < 4; ++i) {
@@ -1338,7 +1343,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         decimal(gate, (groove_arp_setting(track, 3) + 1) * 25, 1); strcat(gate, "%");
         if (!arp_page) {
             knob(0, "\217B\207\204", rates[groove_arp_setting(track, 0)], colors[0]);
-            knob(1, "HA\212P\223MOK", modes[groove_arp_setting(track, 1)], colors[1]);
+            knob(1, "HA\212P\223M", modes[groove_arp_setting(track, 1)], colors[1]);
             knob(2, "\204IA\212.", groove_pad_count(track) ? "--" : range, colors[2]);
             knob(3, "GATE", groove_pad_count(track) ? "--" : gate, colors[3]);
         } else {
@@ -1359,7 +1364,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         text(8, 126, "TP\207M. EDIT: \212APAMETP\207 O\212.", 1, DIM, BACK);
         text(8, 148, "ENV O\202BI\204HA    LFO MO\204\213\211\223\215I\223", 1, DIM, BACK);
         text(8, 170, "SEL MAC\217TA\202.   K\211AB. \203PA", 1, DIM, BACK);
-        static const char *const labels[] = {"ALGORITHM", "\206BOP.\206B.", "TPAHC\212O\206.", "PIBH."};
+        static const char *const labels[] = {"ALGO", "\206B.\206B.", "TPAHC\212.", "PIBH."};
         int values[] = {frame_patch[134] + 1, frame_patch[135], (int)frame_patch[144] - 24, frame_views[track].volume};
         for (unsigned i = 0; i < 4; ++i) { char value[12]; decimal(value, values[i], 1); knob(i, labels[i], value, colors[i]); }
         text(8, 231, "EDIT HA\206A\204  TP\207M. EDIT \220E", 1, DIM, BACK);
@@ -1495,7 +1500,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             else value[0] = 0;
         } else if (visible == STEPS && seq_page >= 5) {
             static const uint8_t parameters[2][4] = {{0,1,2,4},{3,5,7,8}};
-            static const char *const labels[2][4] = {{"SEQ/ARP", "B\207X.KH", "B\207X.\212OPT", "K\211.B\207X."}, {"\211OKA\211", "CLK OUT", "THRU IN", "THRU OUT"}};
+            static const char *const labels[2][4] = {{"SEQ/ARP", "B\207X.KH", "B\207X.\212OP", "K\211.B\207X."}, {"\211OKA\211", "CLK OUT", "THRU IN", "THRU OUT"}};
             static const char *const modes[] = {"\211OKA\211", "BOTH", "MIDI"};
             static const char *const ports[] = {"OFF", "DIN", "USB", "DIN+USB", "BLE", "DIN+BLE", "USB+BLE", "BCI"};
             static const char *const sources[] = {"DIN", "USB", "BLE"};
@@ -2821,7 +2826,7 @@ const void *groove_screen_web_targets(void)
     if (page == OVERVIEW) {
         for (unsigned t = 0; t < 8; ++t) {
             struct groove_view row; groove_get_view(t, cursor, &row);
-            char label[16] = "T1 PIBH."; label[1] += t;
+            char label[16] = "T1 PIBH"; label[1] += t;
             web_target(210, 48 + t * 18, 27, 16, 2, 0, t, label, row.volume, NULL);
         }
     } else if (page == STEPS) {
@@ -2832,8 +2837,8 @@ const void *groove_screen_web_targets(void)
     } else if (page == FM_EDIT || ((page == FM_ENV || page == FM_LFO) && type == GROOVE_DX7)) {
         uint8_t patch[156]; struct groove_fm_controls controls;
         groove_fm_copy(track, patch, &controls);
-        web_target(6, 178, 47, 15, 3, 134, track, "ALGORITHM", patch[134] + 1, NULL);
-        web_target(58, 178, 37, 15, 3, 135, track, "\206BOP.\206B.", patch[135], NULL);
+        web_target(6, 178, 47, 15, 3, 134, track, "ALGO", patch[134] + 1, NULL);
+        web_target(58, 178, 37, 15, 3, 135, track, "\206B.\206B.", patch[135], NULL);
         web_target(101, 178, 56, 15, 4, 0, track, "PE\205.\203O\211OC\213", controls.mono, controls.mono ? "MONO" : "POLY");
         if (page == FM_EDIT && op < 7)
             web_target(198, 31, 34, 17, 6, 0, track, "CTOP.\212APAMETP.", operator_page[track][op] + 1, NULL);
@@ -2842,7 +2847,7 @@ const void *groove_screen_web_targets(void)
         if (page == FM_LFO) {
             static const char *const waves[] = {"TRI", "SAW DOWN", "SAW UP", "SQUARE", "SINE", "S/HOLD"};
             web_target(6, 106, 180, 22, 3, 142, track, "LFO \214OPM", patch[142], waves[patch[142] % 6]);
-            web_target(6, 142, 112, 17, 3, 141, track, "C\207HX.K\211.", patch[141], patch[141] ? "ON" : "OFF");
+            web_target(6, 142, 112, 17, 3, 141, track, "C\207HX.K\211", patch[141], patch[141] ? "ON" : "OFF");
             web_target(122, 142, 67, 17, 3, 143, track, "PM SENS", patch[143], NULL);
         }
     } else if (page == TONE_EDIT || (page == FM_ENV && type != GROOVE_DX7)) {

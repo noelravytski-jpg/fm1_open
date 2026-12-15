@@ -15,8 +15,13 @@
  * middle row (Noel, 15.12.2026); the English build keeps the original size. */
 #if FM1_LANG_UK
 enum { CELL_W = 7, CELL_H = 8, LINE_W = 232 };
+/* Header fields shift so that wider letters do not overlap. */
+enum { HEAD_STATE = 78, HEAD_STEP = 113, HEAD_SLASH = 127, HEAD_LENGTH = 134, HEAD_FOLLOW = 149 };
+#define HEAD_EDIT "EDIT"
 #else
 enum { CELL_W = 6, CELL_H = 7, LINE_W = 224 };
+enum { HEAD_STATE = 80, HEAD_STEP = 110, HEAD_SLASH = 122, HEAD_LENGTH = 128, HEAD_FOLLOW = 142 };
+#define HEAD_EDIT "EDIT  "
 #endif
 enum {
     BACK = 0x0000,
@@ -483,12 +488,12 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
     cache->header_cache = sig;
     if (first) {
         paint_fill(0, 0, 240, 30, BACK);
-        text(122, 7, "/", 1, DIM, BACK);
+        text(HEAD_SLASH, 7, "/", 1, DIM, BACK);
     }
     if (first || (changed & (1U << 27)))
         text(165, 19, groove_project_dirty() ? "*" : " ", 1, AMBER, BACK);
     if (first || (changed & (7U << 24)))
-        number(128, 7, v->sequence_length, 2, 1, DIM, BACK);
+        number(HEAD_LENGTH, 7, v->sequence_length, 2, 1, DIM, BACK);
     /* Fixed-width glyphs replace their own background; a moving playhead
      * only updates its two digits and, at a page boundary, two indicators. */
     if (first || (changed & 1023U)) {
@@ -504,10 +509,10 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             1, v->clock_state == GROOVE_CLOCK_LOST ? AMBER : DIM, BACK);
     }
     if (first || (changed & ((1U << 16) | (1U << 28))))
-        text(80, 7, v->playing ? "PLAY " : paused ? "PAUSE" : "STOP ", 1,
+        text(HEAD_STATE, 7, v->playing ? "PLAY " : paused ? "PAUSE" : "STOP ", 1,
              v->playing ? GREEN : paused ? AMBER : DIM, BACK);
     if (first || (changed & (63U << 10)))
-        number(110, 7, v->play_step + 1, 2, 1, TEXT, BACK);
+        number(HEAD_STEP, 7, v->play_step + 1, 2, 1, TEXT, BACK);
     for (unsigned i = 0; i < 4; ++i) {
         unsigned active = v->playing && i == v->play_step / 16;
         unsigned was_active = (previous & (1U << 16)) && i == ((previous >> 14) & 3U);
@@ -515,7 +520,7 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             paint_fill(80 + i * 16, 20, 12, 3, active ? GREEN : i * 16 < v->sequence_length ? PANEL : BACK);
     }
     if (first || (changed & (1U << 22)))
-        text(142, 7, step_follow ? "FOLLOW" : "EDIT  ", 1, step_follow ? GREEN : AMBER, BACK);
+        text(HEAD_FOLLOW, 7, step_follow ? "FOLLOW" : HEAD_EDIT, 1, step_follow ? GREEN : AMBER, BACK);
     if (first || (changed & ((1U << 16) | (1U << 17) | (1U << 23) | (7U << 29)))) {
         uint16_t color = writing ? AMBER : PANEL;
         paint_fill(181, 7, 51, 16, color);
@@ -538,13 +543,13 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
         text(86, 35, "OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
         text(146, 35, step_follow ? "PAGE" : "STEP", 1, DIM, BACK);
         number(178, 35, step_follow ? first + 1 : cursor + 1, 2, 1, TEXT, BACK);
-        text(190, 35, step_follow ? "-" : "/", 1, DIM, BACK);
-        number(196, 35, step_follow ? first + 16 : v[track].sequence_length, 2, 1, TEXT, BACK);
+        text(190 + 2 * (CELL_W - 6), 35, step_follow ? "-" : "/", 1, DIM, BACK);
+        number(196 + 3 * (CELL_W - 6), 35, step_follow ? first + 16 : v[track].sequence_length, 2, 1, TEXT, BACK);
     }
     static const char *const chip_names[] = {"PSG YM", "PSG AY", "PSG NOIS", "PSG MIX"};
     for (unsigned t = 0; t < 8; ++t) {
         unsigned y = 48 + 18 * t;
-        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 16 <= paint_top)) continue;
+        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 16 + 2 * (CELL_H - 7) <= paint_top)) continue;
         uint32_t meta = v[t].program | ((uint32_t)v[t].volume << 7) | ((t == track) << 14) |
                         ((uint32_t)v[t].modified << 15) | ((uint32_t)v[t].muted << 16) |
                         ((uint32_t)v[t].solo << 17) | ((uint32_t)v[t].ready << 18) |
@@ -552,7 +557,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
                         ((uint32_t)groove_track_role(t) << 23);
         if (meta != cache->row_cache[t]) {
             cache->row_cache[t] = meta;
-            paint_fill(5, y, 71, 16, BACK);
+            paint_fill(5, y, 71 + 10 * (CELL_W - 6), 16 + 2 * (CELL_H - 7), BACK);
             uint16_t bg = t == track ? colors[t] : PANEL;
             paint_fill(6, y, 18, 16, bg);
             number(12, y + 5, t + 1, 1, 1, t == track ? BACK : colors[t], bg);
@@ -568,7 +573,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
                  : v[t].type == GROOVE_SAMPLE ? "SAMPLER"
                                               : "808 KIT",
                  1, colors[t], BACK);
-            text(29, y + 9,
+            text(29, y + 2 + CELL_H,
                  groove_track_role(t) == GROOVE_TRACK_OFF ? "OFF"
                  : groove_track_role(t) == GROOVE_TRACK_PLAY ? (v[t].muted ? "P MUT" : v[t].solo ? "P SOLO" : "PLAY")
                  : v[t].muted      ? "MUTE"
