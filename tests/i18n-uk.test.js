@@ -93,3 +93,17 @@ test('an unknown language falls back to English', () => {
   assert.equal(I.language, 'uk');
   I.setLanguage('en');
 });
+
+// sdk/Build.ps1 refuses to build when an SDK file differs from its SHA-256 in
+// sdk/manifest.json, so a translation change must update the pinned hash too.
+test('sdk/manifest.json pins the current bytes of every SDK file', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const crypto = require('node:crypto');
+  const root = path.join(__dirname, '..');
+  const { files } = JSON.parse(fs.readFileSync(path.join(root, 'sdk/manifest.json'), 'utf8'));
+  for (const [file, pinned] of Object.entries(files)) {
+    const actual = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex');
+    assert.equal(actual, pinned, `update sdk/manifest.json for ${file}`);
+  }
+});
