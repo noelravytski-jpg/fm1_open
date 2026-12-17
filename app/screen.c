@@ -20,11 +20,16 @@ enum { HEAD_STATE = 78, HEAD_STEP = 113, HEAD_SLASH = 127, HEAD_LENGTH = 134, HE
 #define HEAD_EDIT "EDIT"
 /* The track name has room for 7 wider letters before the step cells at x = 80. */
 #define PSG_NOISE "PSG NOI"
+/* HOME title: only the version after a 12-letter project name, one letter apart (Noel, 17.12.2026). */
+#define HOME_RELEASE FM1_RELEASE_VERSION
+enum { HOME_RELEASE_X = 99 };
 #else
 enum { CELL_W = 6, CELL_H = 7, LINE_W = 224 };
 enum { HEAD_STATE = 80, HEAD_STEP = 110, HEAD_SLASH = 122, HEAD_LENGTH = 128, HEAD_FOLLOW = 142 };
 #define HEAD_EDIT "EDIT  "
 #define PSG_NOISE "PSG NOIS"
+#define HOME_RELEASE "OPEN " FM1_RELEASE_VERSION
+enum { HOME_RELEASE_X = 86 };
 #endif
 enum {
     BACK = 0x0000,
@@ -543,7 +548,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
         cache->title_cache = title;
         paint_fill(0, 32, 240, 13, BACK);
         text(8, 35, project_name, 1, ACCENT, BACK);
-        text(86 + 6 * (CELL_W - 6), 35, "OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
+        text(HOME_RELEASE_X, 35, HOME_RELEASE, 1, DIM, BACK);
         text(146 + 2 * (CELL_W - 6), 35, step_follow ? "PAGE" : "STEP", 1, DIM, BACK);
         number(178, 35, step_follow ? first + 1 : cursor + 1, 2, 1, TEXT, BACK);
         text(190 + 2 * (CELL_W - 6), 35, step_follow ? "-" : "/", 1, DIM, BACK);

@@ -142,9 +142,14 @@ test('track names and the project name fit before the next item', () => {
   const names = [...row.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map(l => l[1]);
   names.push(UK.match(/#define PSG_NOISE "([^"]*)"/)[1]);
   for (const name of names) assert.ok(29 + letterCount(name) * c.CELL_W - 80 <= 1, `track row: ${name}`);
-  // HOME title: a 12-letter project name at x = 8, then "OPEN V..".
-  const open = Number(UK.match(/text\((\d+) \+ 6 \* \(CELL_W - 6\), 35, "OPEN "/)[1]) + 6 * (c.CELL_W - 6);
-  assert.ok(8 + 12 * c.CELL_W - open <= 1, `project name runs into OPEN at ${open}`);
+  // HOME title: a 12-letter project name at x = 8, one letter of space, the version
+  // (only "V14" in uk, Noel 17.12.2026), space again, then PAGE/STEP.
+  assert.match(UK, /text\(HOME_RELEASE_X, 35, HOME_RELEASE, 1, DIM, BACK\);/);
+  assert.match(UK, /#define HOME_RELEASE FM1_RELEASE_VERSION\n/);
+  const version = read('app/version.h').match(/FM1_RELEASE_VERSION "([^"]*)"/)[1];
+  const page = Number(UK.match(/text\((\d+) \+ 2 \* \(CELL_W - 6\), 35, step_follow \? /)[1]) + 2 * (c.CELL_W - 6);
+  assert.ok(8 + 13 * c.CELL_W <= c.HOME_RELEASE_X, `project name runs into the version at ${c.HOME_RELEASE_X}`);
+  assert.ok(c.HOME_RELEASE_X + (version.length + 1) * c.CELL_W <= page, `version runs into PAGE at ${page}`);
   // FX page: a delay of up to 4 digits (2040 ms) at x = 164, then "MS" and "%".
   for (const m of UK.matchAll(/text\(190 \+ 4 \* \(CELL_W - 6\), 91 \+ i \* 22, "(MS|%)"/g)) assert.ok(m, m[1]);
   assert.equal([...UK.matchAll(/text\(190 \+ 4 \* \(CELL_W - 6\), 91 \+ i \* 22,/g)].length, 2, 'FX units moved');
