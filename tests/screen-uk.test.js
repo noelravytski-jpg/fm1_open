@@ -72,14 +72,25 @@ test('every character can be drawn by the LCD font', () => {
 
 test('numbers, spaces at the ends and panel names are kept', () => {
   for (const e of entries) {
-    assert.deepEqual(e.uk.match(/\d+/g) || [], e.en.match(/\d+/g) || [], e.en);
+    // Knob names K1-K4 are panel names, not numbers of the text.
+    const digits = s => s.replace(/\bK[1-4]\b/g, '').match(/\d+/g) || [];
+    assert.deepEqual(digits(e.uk), digits(e.en), e.en);
     assert.equal(e.uk.match(/^\s*/)[0], e.en.match(/^\s*/)[0], e.en);
-    assert.equal(e.uk.match(/\s*$/)[0], e.en.match(/\s*$/)[0], e.en);
+    // A trailing space only pads to the room; a text that fills the room may drop it.
+    if ([...e.uk].length < e.max) assert.equal(e.uk.match(/\s*$/)[0], e.en.match(/\s*$/)[0], e.en);
     // `plain` lists words used in their ordinary sense here, not as a panel name.
     for (const name of PANEL)
       if (words(e.en).has(name) && !(e.plain || []).includes(name))
         assert.ok(words(e.uk).has(name), `${name} lost in: ${e.uk}`);
   }
+});
+
+// tone_parameter() finds the 808 envelope knobs by the engine's English names,
+// so translating these literals would leave the ENV page of DRUM 808 blank.
+test('the 808 ENV lookup names stay English in the Ukrainian screen', () => {
+  for (const name of ['Decay', 'Attack', 'Tone', 'Tune'])
+    assert.ok(!entries.some(e => e.en === name), `${name} must not be translated`);
+  assert.match(read('app/screen_uk.c'), /"Decay" : col == 1 \? "Attack" : col == 2 \? "Tone" : "Tune"/);
 });
 
 test('no Russian letters', () => {
