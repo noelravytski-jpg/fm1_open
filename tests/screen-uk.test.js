@@ -40,7 +40,9 @@ test('each English text is unique and is a literal in screen.c', () => {
 const LINE = 32;
 test('Ukrainian fits the room on the LCD', () => {
   for (const e of entries) {
-    assert.ok(e.max >= Math.min(e.en.length, LINE), `max below English length: ${e.en}`);
+    // max may be below the English length: wider letters leave less room. Whether the
+    // text really fits in pixels is checked below ('no text runs into the next item').
+    assert.ok(e.max >= 1, `max missing: ${e.en}`);
     assert.ok(e.max <= LINE, `max above one line of ${LINE}: ${e.en}`);
     assert.ok([...e.uk].length <= e.max, `${[...e.uk].length} > ${e.max}: ${e.uk}`);
   }
@@ -54,6 +56,115 @@ test('every text of the Ukrainian screen fits one line', () => {
     const n = body.replace(/\\[0-7]{3}|\\./g, 'x').length;
     if (/[A-Za-z]/.test(body) && !body.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZ'))
       assert.ok(n <= LINE + 1, `${n} letters: ${body}`);
+  }
+});
+
+// Draw calls of app/screen_uk.c with a constant x: text(), number() and paint_fill().
+// The uk cell is 7 px wide and its last column is blank, so a 1-px overlap is harmless;
+// 2 px or more cut the next letter (audit 17.12.2026, «OP1» read as «OF1»).
+const UK = read('app/screen_uk.c');
+const ukConstants = () => {
+  const block = UK.slice(UK.indexOf('#if FM1_LANG_UK\nenum { CELL_W'), UK.indexOf('#else', UK.indexOf('enum { CELL_W')));
+  const c = {};
+  for (const [, k, v] of block.matchAll(/\b([A-Z_]+) = (\d+)/g)) c[k] = Number(v);
+  return c;
+};
+const callArgs = (src, at) => {
+  const out = []; let depth = 0, cur = '', str = false;
+  for (let i = at; i < src.length; i++) {
+    const ch = src[i];
+    if (str) { cur += ch; if (ch === '\\') cur += src[++i]; else if (ch === '"') str = false; continue; }
+    if (ch === '"') { str = true; cur += ch; continue; }
+    if (ch === '(') { if (++depth === 1) continue; }
+    else if (ch === ')') { if (--depth === 0) { out.push(cur.trim()); return out; } }
+    if (ch === ',' && depth === 1) { out.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  return out;
+};
+const letterCount = body => body.replace(/\\[0-7]{1,3}|\\./g, 'x').length;
+function drawCalls(src = UK, c = ukConstants()) {
+  const value = e => {
+    // Loop indexes i and p only repeat a group of items at a fixed pitch: check the first one.
+    const t = e.replace(/\b[ip]\b/g, '0').replace(/\b[A-Z_][A-Z0-9_]*\b/g, m => (m in c ? c[m] : '@'));
+    return /^[\d\s+\-*()]+$/.test(t) ? Function(`return (${t})`)() : null;
+  };
+  const calls = [];
+  for (const m of src.matchAll(/\b(text|number|paint_fill)\(/g)) {
+    const a = callArgs(src, m.index + m[1].length), x = value(a[0]);
+    if (x === null) continue;
+    const line = src.slice(0, m.index).split('\n').length;
+    if (m[1] === 'paint_fill') {
+      const y = value(a[1]), h = value(a[3]), w = value(a[2]);
+      if (y !== null && h !== null && w !== null) calls.push({ line, kind: 'fill', x, y: a[1], top: y, bottom: y + h, end: x + w });
+      continue;
+    }
+    const lits = [...a[2].matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map(l => letterCount(l[1]));
+    const n = m[1] === 'number' ? Number(a[3]) : lits.length ? Math.max(...lits) : null;
+    const scale = Number(m[1] === 'number' ? a[4] : a[3]);
+    const w = scale === 1 ? c.CELL_W : 6 * scale, h = scale === 1 ? c.CELL_H : 7 * scale;
+    const top = value(a[1]);
+    calls.push({ line, kind: m[1], x, y: a[1], top, bottom: top === null ? null : top + h, n, end: n === null ? null : x + n * w, what: a[2].slice(0, 30) });
+  }
+  return calls;
+}
+// Pairs that are never drawn together: the alternative branches of one if/else.
+const ALTERNATIVES = [/^"\\206AMIH/, /^effects_page == 2/, /^status->state == FM1_BLE_SCAN/];
+function overlaps(calls) {
+  const found = [];
+  for (const a of calls) {
+    if (a.kind === 'fill' || a.end === null || ALTERNATIVES.some(r => r.test(a.what))) continue;
+    for (const b of calls) {
+      if (b === a || b.x <= a.x || Math.abs(b.line - a.line) > 8) continue;
+      const sameRow = b.kind === 'fill' ? a.top !== null && b.line > a.line && a.top < b.bottom && b.top < a.bottom : b.y === a.y;
+      if (sameRow && a.end - b.x > 1) found.push(`line ${a.line}: ${a.what} ends at ${a.end}, line ${b.line} starts at ${b.x}`);
+    }
+  }
+  return found;
+}
+
+test('no text of the Ukrainian screen runs into the next item', () => {
+  assert.deepEqual(overlaps(drawCalls()), []);
+});
+
+test('fixture: the overlap check catches a 2-px overlap and a box drawn over text', () => {
+  const c = { CELL_W: 7, CELL_H: 8 };
+  assert.deepEqual(overlaps(drawCalls('text(13, 56, "OP", 1, A, B);\nnumber(26, 56, i, 1, 1, A, B);\n', c)), []);
+  assert.equal(overlaps(drawCalls('text(13, 56, "OP", 1, A, B);\nnumber(25, 56, i, 1, 1, A, B);\n', c)).length, 1);
+  assert.equal(overlaps(drawCalls('text(149, 7, "ABCDEF", 1, A, B);\npaint_fill(181, 7, 51, 16, C);\n', c)).length, 1);
+});
+
+// Names whose x or text is not a constant: the room is checked by hand here.
+test('track names and the project name fit before the next item', () => {
+  const c = ukConstants();
+  // HOME track row: name and role at x = 29, step cells from x = 80.
+  const row = UK.slice(UK.indexOf('chip_names[] = {'), UK.indexOf('unsigned x = 80 + i * 8;'));
+  const names = [...row.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map(l => l[1]);
+  names.push(UK.match(/#define PSG_NOISE "([^"]*)"/)[1]);
+  for (const name of names) assert.ok(29 + letterCount(name) * c.CELL_W - 80 <= 1, `track row: ${name}`);
+  // HOME title: a 12-letter project name at x = 8, then "OPEN V..".
+  const open = Number(UK.match(/text\((\d+) \+ 6 \* \(CELL_W - 6\), 35, "OPEN "/)[1]) + 6 * (c.CELL_W - 6);
+  assert.ok(8 + 12 * c.CELL_W - open <= 1, `project name runs into OPEN at ${open}`);
+  // FX page: a delay of up to 4 digits (2040 ms) at x = 164, then "MS" and "%".
+  for (const m of UK.matchAll(/text\(190 \+ 4 \* \(CELL_W - 6\), 91 \+ i \* 22, "(MS|%)"/g)) assert.ok(m, m[1]);
+  assert.equal([...UK.matchAll(/text\(190 \+ 4 \* \(CELL_W - 6\), 91 \+ i \* 22,/g)].length, 2, 'FX units moved');
+  assert.ok(164 + 4 * c.CELL_W - (190 + 4 * (c.CELL_W - 6)) <= 1, 'FX value runs into MS');
+});
+
+// text() refuses a line that would end below the screen; the uk letter is 8 rows high.
+test('the bottom-edge guard of text() uses the real letter height', () => {
+  assert.match(UK, /\(scale == 1 \? \(unsigned\)CELL_H : 7U \* scale\) > FM1_SCREEN_HEIGHT - y\) return;/);
+});
+
+// A text copied with strcpy/strcat must fit the char buffer it is copied into.
+test('texts copied into a char buffer fit the buffer', () => {
+  for (const m of UK.matchAll(/\b(strcpy|strcat)\((\w+)(?: \+ \w+)?, /g)) {
+    const a = callArgs(UK, m.index + m[1].length);
+    const before = UK.slice(0, m.index);
+    const decl = [...before.matchAll(new RegExp(`char ${m[2]}\\[(\\d+)\\]`, 'g'))].pop();
+    if (!decl) continue;
+    for (const [, body] of a[1].matchAll(/"((?:[^"\\\n]|\\.)*)"/g))
+      assert.ok(letterCount(body) < Number(decl[1]), `${m[1]}(${m[2]}[${decl[1]}], "${body}")`);
   }
 });
 

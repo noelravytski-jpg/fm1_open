@@ -19,10 +19,13 @@ enum { CELL_W = 7, CELL_H = 8, LINE_W = 232 };
 /* Header fields shift so that wider letters do not overlap. */
 enum { HEAD_STATE = 78, HEAD_STEP = 113, HEAD_SLASH = 127, HEAD_LENGTH = 134, HEAD_FOLLOW = 149 };
 #define HEAD_EDIT "EDIT"
+/* The track name has room for 7 wider letters before the step cells at x = 80. */
+#define PSG_NOISE "PSG NOI"
 #else
 enum { CELL_W = 6, CELL_H = 7, LINE_W = 224 };
 enum { HEAD_STATE = 80, HEAD_STEP = 110, HEAD_SLASH = 122, HEAD_LENGTH = 128, HEAD_FOLLOW = 142 };
 #define HEAD_EDIT "EDIT  "
+#define PSG_NOISE "PSG NOIS"
 #endif
 enum {
     BACK = 0x0000,
@@ -101,7 +104,7 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
                  uint16_t background)
 {
     if (!s || !scale || scale > 4 || x >= FM1_SCREEN_WIDTH ||
-        y >= FM1_SCREEN_HEIGHT || 7U * scale > FM1_SCREEN_HEIGHT - y) return;
+        y >= FM1_SCREEN_HEIGHT || (scale == 1 ? (unsigned)CELL_H : 7U * scale) > FM1_SCREEN_HEIGHT - y) return;
 #if FM1_LANG_UK
     unsigned w = scale == 1 ? CELL_W : 6U * scale, h = scale == 1 ? CELL_H : 7U * scale;
 #else
@@ -521,7 +524,7 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             paint_fill(80 + i * 16, 20, 12, 3, active ? GREEN : i * 16 < v->sequence_length ? PANEL : BACK);
     }
     if (first || (changed & (1U << 22)))
-        text(HEAD_FOLLOW, 7, step_follow ? "C\211I\204OM" : HEAD_EDIT, 1, step_follow ? GREEN : AMBER, BACK);
+        text(HEAD_FOLLOW, 7, step_follow ? "C\211I\204" : HEAD_EDIT, 1, step_follow ? GREEN : AMBER, BACK);
     if (first || (changed & ((1U << 16) | (1U << 17) | (1U << 23) | (7U << 29)))) {
         uint16_t color = writing ? AMBER : PANEL;
         paint_fill(181, 7, 51, 16, color);
@@ -541,13 +544,13 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
         cache->title_cache = title;
         paint_fill(0, 32, 240, 13, BACK);
         text(8, 35, project_name, 1, ACCENT, BACK);
-        text(86, 35, "OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
-        text(146, 35, step_follow ? "CTP" : "KPOK", 1, DIM, BACK);
+        text(86 + 6 * (CELL_W - 6), 35, "OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
+        text(146 + 2 * (CELL_W - 6), 35, step_follow ? "CTP" : "KPOK", 1, DIM, BACK);
         number(178, 35, step_follow ? first + 1 : cursor + 1, 2, 1, TEXT, BACK);
         text(190 + 2 * (CELL_W - 6), 35, step_follow ? "-" : "/", 1, DIM, BACK);
         number(196 + 3 * (CELL_W - 6), 35, step_follow ? first + 16 : v[track].sequence_length, 2, 1, TEXT, BACK);
     }
-    static const char *const chip_names[] = {"PSG YM", "PSG AY", "PSG NOIS", "PSG MIX"};
+    static const char *const chip_names[] = {"PSG YM", "PSG AY", PSG_NOISE, "PSG MIX"};
     for (unsigned t = 0; t < 8; ++t) {
         unsigned y = 48 + 18 * t;
         if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 16 + 2 * (CELL_H - 7) <= paint_top)) continue;
@@ -672,8 +675,8 @@ static __attribute__((noinline)) void steps(const struct groove_view *v)
             uint16_t bg = p == first / 16 ? colors[track] : p * 16 < v->sequence_length ? PANEL : BACK;
             paint_fill(8 + p * 57, 50, 53, 14, bg);
             number(19 + p * 57, 54, p * 16 + 1, 2, 1, p == first / 16 ? BACK : DIM, bg);
-            text(31 + p * 57, 54, "-", 1, p == first / 16 ? BACK : DIM, bg);
-            number(37 + p * 57, 54, p * 16 + 16, 2, 1, p == first / 16 ? BACK : DIM, bg);
+            text(31 + 2 * (CELL_W - 6) + p * 57, 54, "-", 1, p == first / 16 ? BACK : DIM, bg);
+            number(37 + 3 * (CELL_W - 6) + p * 57, 54, p * 16 + 16, 2, 1, p == first / 16 ? BACK : DIM, bg);
         }
     }
     uint64_t lane = groove_pad_count(track) != 0 ? groove_drum_steps(track, drum) : v->active_steps;
@@ -745,7 +748,7 @@ static __attribute__((noinline, cold, minsize)) void fm_draw(const uint8_t patch
             paint_fill(8 + i * 38, 51, 34, 16, bg);
             uint16_t fg = bg == colors[track] ? BACK : TEXT;
             text(13 + i * 38, 56, controls->operators & (1U << i) ? "X " : "OP", 1, fg, bg);
-            number(25 + i * 38, 56, i + 1, 1, 1, fg, bg);
+            number(25 + 2 * (CELL_W - 6) + i * 38, 56, i + 1, 1, 1, fg, bg);
         }
     }
     uint32_t context = track | (fm_group << 3) | (page << 7) | ((op == 6U) << 11);
@@ -1207,8 +1210,8 @@ static __attribute__((noinline)) void effects_draw(void)
             paint_fill(8, 88 + i * 22, 224, 18, BACK);
             text(8, 91 + i * 22, label, 1, TEXT, BACK);
             text(164, 91 + i * 22, display, 1, ACCENT, BACK);
-            if (effects_page && i == 1 && !synced) text(190, 91 + i * 22, "MS", 1, DIM, BACK);
-            if (!effects_page && i < 2) text(190, 91 + i * 22, "%", 1, DIM, BACK);
+            if (effects_page && i == 1 && !synced) text(190 + 4 * (CELL_W - 6), 91 + i * 22, "MS", 1, DIM, BACK);
+            if (!effects_page && i < 2) text(190 + 4 * (CELL_W - 6), 91 + i * 22, "%", 1, DIM, BACK);
         }
         knob(i, label, display, colors[i]);
     }
@@ -1357,8 +1360,8 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         text(8, 40, "DX7 \212PABKA", 2, ACCENT, BACK);
         char name[11]; memcpy(name, frame_patch + 145, 10); name[10] = 0;
         number(8, 76, frame_views[track].program + 1, 3, 1, ACCENT, BACK);
-        text(26, 76, "/128", 1, DIM, BACK);
-        text(56, 76, frame_views[track].modified ? "*" : " ", 1, AMBER, BACK);
+        text(26 + 3 * (CELL_W - 6), 76, "/128", 1, DIM, BACK);
+        text(56 + 7 * (CELL_W - 6), 76, frame_views[track].modified ? "*" : " ", 1, AMBER, BACK);
         text(70, 72, name, 2, TEXT, BACK);
         text(8, 102, "PRESETS O\202PAT\207 \206B\213K", 1, TEXT, BACK);
         text(8, 126, "TP\207M EDIT: \212APAM O\212EPATOPA", 1, DIM, BACK);
