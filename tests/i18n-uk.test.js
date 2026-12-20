@@ -86,10 +86,10 @@ const SAMPLES = [
   ['采样槽 9 无效', 'Комірка семпла 9 недійсна'],
   ['2 · KICK · 0.75 秒', '2 · KICK · 0,75 с'],
   ['已用 100.5 / 436.0 KiB；余 15.25 秒（按 SEA5 估算）。', 'Зайнято 100,5 / 436,0 KiB; лишилося 15,25 с (оцінка для SEA5).'],
-  ['音频 2.5 秒，已重采样到 32 kHz。调整起止时间，试听后替换选中槽位。', 'Аудіо: 2,5 с, перетворено на 32 kHz. Налаштуйте початок і кінець, прослухайте, а тоді замініть вибрану комірку.'],
+  ['音频 2.5 秒，已重采样到 32 kHz。调整起止时间，试听后替换选中槽位。', 'Аудіо: 2,5 с, перетворено на 32 кГц. Налаштуйте початок і кінець, прослухайте, а тоді замініть вибрану комірку.'],
   ['已替换网页采样库中的槽 6。可送入仿真试听，或写入设备。', 'Комірку семпла 6 у браузері замінено. Надішліть її в симулятор або запишіть на пристрій.'],
   ['清空网页采样库槽 4？写入设备前仍不会修改实机。', 'Очистити комірку семпла 4 у браузері? Пристрій не зміниться, доки ви не запишете банк.'],
-  ['固件内容校验失败：CRC', 'Перевірка вмісту прошивки не пройшла: CRC'],
+  ['固件内容校验失败：CRC', 'Перевірка вмісту прошивки не вдалася: CRC'],
   ['设备不属于此固件包：FM-1', 'Цей пакет прошивки не підходить до пристрою: FM-1'],
   ['DX7 参数越界：140', 'Параметр DX7 поза допустимими межами: 140'],
   ['设备操作失败：3', 'Операція на пристрої не вдалася: 3'],
@@ -217,4 +217,35 @@ test('Ukrainian screen names in the manual are real Ukrainian screen texts', () 
   }
   assert.ok(names.length >= 30, `only ${names.length} Ukrainian screen names in the manual`);
   assert.deepEqual(names.filter(n => !screen.some(s => s.includes(n))), []);
+});
+
+// Audit of 20.12.2026 (Написи_Майстерні_аудит.md): the help must name the buttons as the page labels them,
+// and each idea keeps one word, so a reader never looks for a control or term that is not there.
+test('the help names Workbench buttons by their Ukrainian labels', () => {
+  const all = Object.values(I.uk).join('\n');
+  assert.match(all, new RegExp(`«${I.uk['More editing']}»`));
+  assert.doesNotMatch(all, /Більше редагування/);
+  assert.doesNotMatch(all, /(?:[Нн]атисніть(?: клавішу)?(?: або)?|Кнопка) Play\b/);
+  assert.match(all, new RegExp(`Кнопка «${I.uk.Play}»`));
+  assert.doesNotMatch(all, /Відкриті проєкти/);
+  assert.doesNotMatch(all, /гучності Monitor/);
+});
+
+test('one word for one idea, Ukrainian units, no Chinese left', () => {
+  for (const ua of Object.values(I.uk)) {
+    assert.doesNotMatch(ua, /[Нн]екоректн|за замовчуванням|барабан|[Вв]еб-|засіб оновлення|не пройшла|мелодійн|очищає|очистьте|семплу\b/, ua);
+    assert.doesNotMatch(ua, /\d\s?(?:ms|kHz|Hz)(?![A-Za-z])/, ua);
+    assert.doesNotMatch(ua, /[一-鿿：]/, ua);
+  }
+  assert.equal(I.t('INT：', 'uk'), 'INT:');
+  assert.equal(I.t('MIDI：', 'en'), 'MIDI:');
+  assert.equal(I.t('源码与 SDK (local preview)', 'uk'), 'Код і SDK (локальна копія)');
+  assert.equal(I.t('源码与 SDK (local preview)', 'en'), 'Source + SDK (local preview)');
+});
+
+// scan() binds only text it recognises as Chinese; "INT：" has no Chinese letter, just the full-width colon.
+test('page text with only a full-width colon is still translated', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../sdk/I18n.js'), 'utf8');
+  const re = new RegExp(src.match(/if\(\/(\[[^\]]+\])\/\.test\(node\.data\)\)bind/)[1]);
+  assert.ok(re.test('INT：') && re.test('MIDI：') && re.test('音色') && !re.test('INT:'));
 });

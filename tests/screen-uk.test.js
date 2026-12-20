@@ -541,3 +541,29 @@ int main(void) {
   });
   for (let i = names.length; i < names.length + 3; ++i) assert.ok(lines[i].startsWith('0 '), 'an unknown name was changed');
 });
+
+// The simulator shows LCD labels as text (tooltips, screen readers, the value editor). Twin capitals arrive
+// as Latin bytes, so "РІВН" came out as "PIBH". Its word list must be exactly the Ukrainian screen words
+// made only of twins whose Latin spelling is not also a Latin word on the screen (so "ОК"/"OK" stays out).
+test('the simulator turns Latin-twin bytes back into Ukrainian words', () => {
+  const sim = read('sdk/Simulator.js');
+  const twins = Object.fromEntries(Object.entries(LATIN_TWINS).map(([uk, lat]) => [lat, uk]));
+  const latin = new Set(), all = new Set();
+  for (const e of entries) {
+    for (const w of e.en.toUpperCase().match(/[A-Z]+/g) || []) latin.add(w);
+    for (const w of e.uk.match(/[A-ZА-ЯІЇЄҐ']+/g) || []) {
+      if (/^[A-Z]+$/.test(w)) latin.add(w);
+      else if (w.length > 1 && [...w].every(ch => LATIN_TWINS[ch])) all.add([...w].map(ch => LATIN_TWINS[ch]).join(''));
+    }
+  }
+  const expected = [...all].filter(w => !latin.has(w)).sort();
+  const listed = sim.match(/const UK_TWIN_WORDS=new Set\('([^']*)'/)[1].split(' ');
+  assert.deepEqual(listed, expected);
+  assert.deepEqual(Object.fromEntries(Object.entries(eval(`(${sim.match(/const UK_TWINS=(\{[^}]*\})/)[1]})`))), twins);
+  const ukWords = new Function(sim.match(/const UK_TWINS=[^\n]*\n[^\n]*UK_TWIN_WORDS[^\n]*\n[^\n]*ukWords[^\n]*\n[^\n]*\n/)[0] + 'return ukWords;')();
+  assert.equal(ukWords('PIBH'), 'РІВН');
+  assert.equal(ukWords('KPOK 01'), 'КРОК 01');
+  assert.equal(ukWords('ПETЛЯ'), 'ПЕТЛЯ');
+  assert.equal(ukWords("IM'Я"), "ІМ'Я");
+  for (const kept of ['BPM', 'SEQ', 'MIX', 'OK', 'T1', 'HOME', 'A', 'B']) assert.equal(ukWords(kept), kept);
+});

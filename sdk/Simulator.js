@@ -13,8 +13,16 @@
     };
     // Ukrainian-screen build: bytes 0x80+ are the letters of app/text_uk.h, in its order.
     const UK_LETTERS='ЄЇБГДЖЗИЙЛПУФЦЧШЩЬЮЯҐ';
+    // Twelve Ukrainian capitals are stored as their Latin twins (tools/gen-screen-uk.js LATIN_TWINS), so
+    // РІВН arrives as "PIBH". A word gets its Cyrillic back if it already holds a Cyrillic letter, or if
+    // it is one of the Ukrainian screen words made only of twins (from tools/screen_uk.json; tests keep
+    // the list in step). Other Latin words (BPM, SEQ, MIX) stay as they are.
+    const UK_TWINS={A:'А',B:'В',E:'Е',I:'І',K:'К',M:'М',H:'Н',O:'О',P:'Р',C:'С',T:'Т',X:'Х'};
+    const UK_TWIN_WORDS=new Set('ABTO ATAKA BAPIAHT BCE BCI BCTAB BH BX CAM CTAPT CTOPIHKA CTP HA HE HEMA HI HOT HOTA KPOK KPOKAX MC MIKC MOHO OCHOBA OCHOBHE OCTAHHI PEB PETPO PIBH PIBHI TAK TAKT TAM TOH TPAHC TPEK TPEKIB'.split(' '));
+    const ukWords=text=>text.replace(/[A-ZЄЇБГДЖЗИЙЛПУФЦЧШЩЬЮЯҐ']+/g,word=>
+      /[^\x00-\x7f]/.test(word)||UK_TWIN_WORDS.has(word)?word.replace(/[ABEIKMHOPCTX]/g,ch=>UK_TWINS[ch]):word);
     const label=bytes=>{
-      let text='';for(const byte of bytes){if(!byte)break;text+=byte>=0x80&&byte<0x80+UK_LETTERS.length?UK_LETTERS[byte-0x80]:String.fromCharCode(byte);}return text;
+      let text='';for(const byte of bytes){if(!byte)break;text+=byte>=0x80&&byte<0x80+UK_LETTERS.length?UK_LETTERS[byte-0x80]:String.fromCharCode(byte);}return ukWords(text);
     };
     return class FM1Core {
       constructor(wasm, flash, snapshot) {
