@@ -1793,13 +1793,13 @@
  },
  {
   "en": "SEL SCALING     KEYS PLAY",
-  "uk": "SELECT МАСШТАБ  КЛАВ ГРА",
+  "uk": "SEL МАСШТАБ  КЛАВ ГРА",
   "max": 25,
   "plain": [
    "PLAY"
   ],
   "keys": [
-   "SELECT",
+   "SEL",
    "КЛАВ"
   ]
  },

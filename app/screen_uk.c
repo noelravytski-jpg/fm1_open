@@ -1893,7 +1893,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         text(8, 102, "presets O\202PAT\207 \206B\213K", 1, HINT_TEXT, BACK);
         text(8, 126, "TP\207M edit: \212APAM O\212EPATOPA", 1, HINT, BACK);
         text(8, 148, "env O\202BI\204HA    lfo MO\204\213\211\223\215I\223", 1, HINT, BACK);
-        text(8, 170, "select MAC\217TA\202  k\211ab \203PA", 1, HINT, BACK);
+        text(8, 170, "sel MAC\217TA\202  k\211ab \203PA", 1, HINT, BACK);
         static const char *const labels[] = {"ALGO", "\206BOPOT", "TPAHC", "\203\213\216H"};
         int values[] = {frame_patch[PATCH_ALGORITHM] + 1, frame_patch[PATCH_FEEDBACK],
                         (int)frame_patch[PATCH_TRANSPOSE] - 24, frame_views[track].volume};
