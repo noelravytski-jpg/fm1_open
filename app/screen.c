@@ -60,7 +60,14 @@ static const uint8_t font[36][5] = {
 /* Compose the final pixels before touching the LCD. Sixteen rows cost 7,680
  * bytes; unchanged bands and unchanged horizontal margins are not transferred.
  * A page change never exposes the temporary background clear on the panel. */
+#if FM1_LANG_UK
+/* One band goes out per 10 ms control pass. At 12 MHz 16 rows take 5 ms and
+ * the LCD then idles; 24 rows take 7.7 ms, so a page needs 10 passes, not 15,
+ * for 3,840 more bytes of RAM. 32 rows would not fit a pass. (Noel, 20.12.2026) */
+enum { PAINT_ROWS = 24, PAINT_BANDS = FM1_SCREEN_HEIGHT / PAINT_ROWS };
+#else
 enum { PAINT_ROWS = 16, PAINT_BANDS = FM1_SCREEN_HEIGHT / PAINT_ROWS };
+#endif
 _Static_assert(FM1_SCREEN_WIDTH * PAINT_ROWS <= FM1_SCREEN_DMA_PIXELS, "LCD band capacity");
 static uint16_t paint_pixels[FM1_SCREEN_WIDTH * PAINT_ROWS];
 static uint8_t paint_left[PAINT_BANDS], paint_right[PAINT_BANDS];
@@ -1782,6 +1789,12 @@ static void paint_flush(void)
     cache = &band_cache;
     for (unsigned visited = 0; visited < PAINT_BANDS; ++visited) {
         int pending = fm1_screen_pending();
+#if FM1_LANG_UK
+        /* Under load the last band may end just after this pass begins. Wait
+         * briefly for it instead of losing the whole pass. */
+        while (pending > 0 && !visited && fm1_millis() - started < 3U)
+            pending = fm1_screen_pending();
+#endif
         if (pending) {
             if (pending < 0) saved_cache.shown_page = ~0U;
             break;

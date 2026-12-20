@@ -128,7 +128,11 @@ void fm1_screen_fill(unsigned x, unsigned y, unsigned w, unsigned h, uint16_t rg
  * Rectangle must be inside 240x240; count is the number of available pixels. */
 int fm1_screen_blit(unsigned x, unsigned y, unsigned w, unsigned h,
                     const uint16_t *pixels, size_t count);
+#if FM1_LANG_UK
+#define FM1_SCREEN_DMA_PIXELS (240U * 24U) /* taller bands, see PAINT_ROWS */
+#else
 #define FM1_SCREEN_DMA_PIXELS (240U * 16U)
+#endif
 /* Nonblocking band transfer, at most FM1_SCREEN_DMA_PIXELS. On success (0), the RAM
  * buffer is byte-swapped in place and borrowed until pending returns 0.
  * Do not read/write it while pending. Return 1 means busy (buffer unchanged),
