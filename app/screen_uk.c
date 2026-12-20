@@ -220,8 +220,10 @@ enum { OVERVIEW, STEPS, FM_EDIT, FM_ENV, FM_LFO, TONE_EDIT, MIX, BLE, PROJECT, N
  * STEPS pages, so `page` never holds them. The Ukrainian build drops the checks. */
 #if FM1_LANG_UK
 #define ON_OLD_PAGE(current, old) 0
+#define OFF_OLD_PAGE(current, old) 1
 #else
 #define ON_OLD_PAGE(current, old) current == old
+#define OFF_OLD_PAGE(current, old) current != old /* PI32 clang codes !(a == b) larger */
 #endif
 enum { OCT_DOWN, OCT_UP, FX, SCL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC };
 #define BUTTON(b) (1U << (b))
@@ -2779,7 +2781,7 @@ void groove_screen_control(void)
     struct groove_view transport = {0};
     groove_get_view(track, cursor, &transport);
     cursor %= transport.sequence_length;
-    if (transport.playing && !transport_seen && !(page == STEPS && seq_page) && !(ON_OLD_PAGE(page, STEP_EDIT)) && page != ACTIONS) step_follow = 1;
+    if (transport.playing && !transport_seen && !(page == STEPS && seq_page) && OFF_OLD_PAGE(page, STEP_EDIT) && page != ACTIONS) step_follow = 1;
     if (!transport.playing && transport_seen && step_follow && !writing)
         cursor = transport.play_step;
     transport_seen = transport.playing;
