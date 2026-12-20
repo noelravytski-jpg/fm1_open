@@ -415,7 +415,7 @@
  },
  {
   "en": "DEVICE",
-  "uk": "DEVICE",
+  "uk": "ПРИЛАД",
   "max": 6
  },
  {
@@ -465,8 +465,8 @@
  },
  {
   "en": "DRUMS: RANGE / GATE UNAVAILABLE",
-  "uk": "УДАРНІ: ДІАПАЗОН/GATE НЕМАЄ",
-  "max": 31
+  "uk": "УДАРНІ: ДІАПАЗОН/ДОВЖ НЕМАЄ",
+  "max": 32
  },
  {
   "en": "DX7 PATCH NAME",
@@ -611,6 +611,11 @@
  {
   "en": "FX PAGE",
   "uk": "FX СТР",
+  "max": 7
+ },
+ {
+  "en": "GATE",
+  "uk": "ДОВЖ",
   "max": 7
  },
  {
@@ -828,8 +833,8 @@
  },
  {
   "en": "LEVEL",
-  "uk": "LEVEL",
-  "max": 5
+  "uk": "ГУЧН",
+  "max": 7
  },
  {
   "en": "LEVEL 1",
@@ -922,6 +927,11 @@
   "max": 11
  },
  {
+  "en": "LOST",
+  "uk": "ЗНИК",
+  "max": 5
+ },
+ {
   "en": "MASTER MUTED",
   "uk": "MASTER ВИМК",
   "max": 12
@@ -953,8 +963,8 @@
  },
  {
   "en": "MODE",
-  "uk": "MODE",
-  "max": 4
+  "uk": "РЕЖИМ",
+  "max": 7
  },
  {
   "en": "MODULATION ON",
@@ -1029,21 +1039,21 @@
  },
  {
   "en": "OFF - TAP ARP TO ENABLE",
-  "uk": "OFF - НАТИСНІТЬ ARP",
-  "max": 23
+  "uk": "ВИМКНЕНО: НАТИСНИ ARP",
+  "max": 32
  },
  {
   "en": "ON - HOLD KEYS TO PLAY",
-  "uk": "ON - ТРИМАЙТЕ КЛАВІШІ",
-  "max": 22,
+  "uk": "УВІМКНЕНО: ЗАТИСНИ КІЛЬКА КЛАВІШ",
+  "max": 32,
   "plain": [
    "PLAY"
   ]
  },
  {
   "en": "ON - HOLD LATCHES YOUR CHORD",
-  "uk": "ON - HOLD ФІКСУЄ АКОРД",
-  "max": 28
+  "uk": "УВІМКНЕНО: АКОРД ГРАЄ САМ",
+  "max": 32
  },
  {
   "en": "OP",
@@ -1361,13 +1371,13 @@
  },
  {
   "en": "RANGE / GATE FOR MELODIC TRACKS",
-  "uk": "ДІАПАЗОН/GATE ЛИШЕ МЕЛОДІЙНИМ",
+  "uk": "ДІАПАЗОН/ДОВЖ ЛИШЕ МЕЛОДІЙНИМ",
   "max": 32
  },
  {
   "en": "RATE",
-  "uk": "RATE",
-  "max": 4
+  "uk": "ШВИДК",
+  "max": 7
  },
  {
   "en": "RATE / LEVEL PREVIEW",
@@ -1396,8 +1406,8 @@
  },
  {
   "en": "RATE FOLLOWS BPM / MIDI CLOCK",
-  "uk": "RATE ЙДЕ ЗА BPM / MIDI CLOCK",
-  "max": 29
+  "uk": "ШВИДКІСТЬ - ВІД BPM / MIDI CLOCK",
+  "max": 32
  },
  {
   "en": "RATE Hz",
@@ -1691,8 +1701,8 @@
  },
  {
   "en": "SPEED",
-  "uk": "SPEED",
-  "max": 5
+  "uk": "ШВИДК",
+  "max": 7
  },
  {
   "en": "STACK BUSY",
@@ -1940,8 +1950,8 @@
  },
  {
   "en": "UP / DOWN / UP-DOWN / RANDOM",
-  "uk": "ВГОРУ/ВНИЗ/ВГ-ВН/ВИПАДК",
-  "max": 28
+  "uk": "ВГ-ВН = ВГОРУ Й НАЗАД",
+  "max": 32
  },
  {
   "en": "USER",
@@ -1982,6 +1992,11 @@
   "en": "VOLUME TREMOLO",
   "uk": "ТРЕМОЛО",
   "max": 14
+ },
+ {
+  "en": "WAIT",
+  "uk": "ЧЕКАЮ",
+  "max": 5
  },
  {
   "en": "WAIT MIDI CLOCK - SEQ SYNC: INT/MIDI",

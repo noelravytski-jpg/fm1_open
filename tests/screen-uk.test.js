@@ -434,3 +434,15 @@ int main(void) {
   for (const call of ['shown_name(project_name), 1', 'shown_name(project_stored), 1', 'shown_name(project_stored), 2'])
     assert.ok(UK.includes(call), `${call} is not drawn through shown_name`);
 });
+
+// ЧЕКАЮ is one letter longer than WAIT: the next word must wipe all of it (Noel, 20.12.2026).
+test('the clock word in the header fits the area that is cleared for it', () => {
+  const clear = UK.match(/paint_fill\(45, 15, 32 \+ 3 \* \(CELL_W - 6\), CELL_H, BACK\)/);
+  assert.ok(clear, 'clear area of the clock word not found');
+  const cell = Number(UK.match(/enum \{ CELL_W = (\d+), CELL_H = \d+, LINE_W = 232 \}/)[1]);
+  const entries = JSON.parse(fs.readFileSync(path.join(root, 'tools/screen_uk.json'), 'utf8'));
+  for (const en of ['WAIT', 'LOST']) {
+    const { uk } = entries.find(e => e.en === en);
+    assert.ok([...uk].length * cell <= 32 + 3 * (cell - 6), `${uk} is wider than the cleared area`);
+  }
+});

@@ -570,7 +570,7 @@ static __attribute__((noinline)) void header(const struct groove_view *v)
             number(8, 8, v->tempo, 3, 2, TEXT, BACK);
     }
     if (first || (changed & (7U << 18))) {
-        paint_fill(45, 15, 32, CELL_H, BACK);
+        paint_fill(45, 15, 32 + 3 * (CELL_W - 6), CELL_H, BACK);
         text(45, 15, !v->clock_mode ? "BPM" : v->clock_state == GROOVE_CLOCK_LOST
             ? "LOST" : v->clock_state == GROOVE_CLOCK_LOCKED ? (groove_midi_setting(track,6) == 1 ? "USB" : groove_midi_setting(track,6) == 2 ? "BLE" : groove_midi_setting(track,6) == 3 ? "DIN" : "EXT") : "WAIT",
             1, v->clock_state == GROOVE_CLOCK_LOST ? AMBER : DIM, BACK);
