@@ -215,6 +215,13 @@ static __attribute__((noinline)) void small_text(unsigned x, unsigned y, const c
 /* Eight tracks stay visible on HOME. SEQ maps the sixteen white keys to one
  * quarter of the 64-step pattern. All drawing and edits run on app_control. */
 enum { OVERVIEW, STEPS, FM_EDIT, FM_ENV, FM_LFO, TONE_EDIT, MIX, BLE, PROJECT, NAME, EFFECTS, SOURCE, ACTIONS, STEP_EDIT, RHYTHM, FM_QUICK, PRESET_BROWSER, ARP_EDIT, STARTUP };
+/* STEP_EDIT and RHYTHM are only names the web shortcuts ask for: they open as
+ * STEPS pages, so `page` never holds them. The Ukrainian build drops the checks. */
+#if FM1_LANG_UK
+#define ON_OLD_PAGE(current, old) 0
+#else
+#define ON_OLD_PAGE(current, old) current == old
+#endif
 enum { OCT_DOWN, OCT_UP, FX, SCL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC };
 #define BUTTON(b) (1U << (b))
 static const uint16_t colors[8] = {0x3c9f, 0x07bf, 0x4eae, 0x06d4, 0xac9f, 0xed18, 0xff06, 0xfba5};
@@ -1363,10 +1370,10 @@ static void leds(const struct groove_view *v, unsigned visible)
         | ((visible == OVERVIEW) << HOME) | ((visible == EFFECTS) << FX)
         | ((groove_arp_enabled(track) != 0) << ARP)
         | ((visible == FM_EDIT && (fm_group == 4 || fm_group == 5)) << SCL)
-        | ((visible == STEPS || visible == ACTIONS || visible == STEP_EDIT || visible == RHYTHM) << SEQ)
+        | ((visible == STEPS || visible == ACTIONS || ON_OLD_PAGE(visible, STEP_EDIT) || ON_OLD_PAGE(visible, RHYTHM)) << SEQ)
         | ((writing != 0) << REC)
         | ((v->playing != 0) << PLAY) | ((visible == MIX) << GLO)
-        | ((visible == FM_EDIT || visible == TONE_EDIT || visible == FM_QUICK || visible == STEP_EDIT) << EDIT)
+        | ((visible == FM_EDIT || visible == TONE_EDIT || visible == FM_QUICK || ON_OLD_PAGE(visible, STEP_EDIT)) << EDIT)
         | ((visible == FM_ENV) << ENV) | ((visible == FM_LFO) << LFO)
         | ((visible == PROJECT || visible == SOURCE || (visible == ACTIONS && action_confirm)) << SAVE);
     changed = bits ^ button_led_cache;
@@ -2454,6 +2461,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
                             notice = "RANGE / GATE FOR MELODIC TRACKS"; notice_until = now + 2000U;
                         } else groove_arp_edit(track, i, controls->encoders[2 + i]);
                     }
+#if !FM1_LANG_UK /* Never reached: NAME is handled above. */
                 } else if (page == NAME) {
                     name_cursor = (unsigned)clamp((int)name_cursor + controls->encoders[0], 0, 9);
                     if (controls->encoders[2]) {
@@ -2462,6 +2470,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
                             groove_fm_name_edit(track, name_cursor,
                                 edit_character((char)name_patch[145 + name_cursor], controls->encoders[2]));
                     }
+#endif
                 } else if (page == FM_QUICK) {
                     static const uint8_t parameters[] = {134, 135, 144};
                     for (unsigned i = 0; i < 3; ++i) groove_fm_edit(track, parameters[i], controls->encoders[2 + i]);
@@ -2637,7 +2646,7 @@ controls_done:
     if (page != old_page && page != ARP_EDIT) arp_down = arp_long = 0;
     /* Manual selection must not be overwritten by the recording cursor on
      * the next poll. Entering sequence editing finishes the recording take. */
-    if (page == ACTIONS || page == STEP_EDIT || (page == STEPS && (seq_page == 1 || seq_page == 3))) writing = 0;
+    if (page == ACTIONS || ON_OLD_PAGE(page, STEP_EDIT) || (page == STEPS && (seq_page == 1 || seq_page == 3))) writing = 0;
     groove_edit_record(writing, track, cursor);
     if ((pressed & BUTTON(PLAY)) && !play_handled) {
         struct groove_view view = {0};
@@ -2769,7 +2778,7 @@ void groove_screen_control(void)
     struct groove_view transport = {0};
     groove_get_view(track, cursor, &transport);
     cursor %= transport.sequence_length;
-    if (transport.playing && !transport_seen && !(page == STEPS && seq_page) && page != STEP_EDIT && page != ACTIONS) step_follow = 1;
+    if (transport.playing && !transport_seen && !(page == STEPS && seq_page) && !(ON_OLD_PAGE(page, STEP_EDIT)) && page != ACTIONS) step_follow = 1;
     if (!transport.playing && transport_seen && step_follow && !writing)
         cursor = transport.play_step;
     transport_seen = transport.playing;

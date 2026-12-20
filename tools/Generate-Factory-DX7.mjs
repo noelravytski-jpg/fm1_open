@@ -35,7 +35,44 @@ const content='/* SPDX-License-Identifier: Apache-2.0\n'+
  ' * VMEM SHA-256: '+sha(raw)+'\n'+
  ' * Source and license: THIRD_PARTY.md (FM-1_015.fwsc). */\n'+
  'static const uint8_t factory_packed[] = {\n'+lines.join('\n')+'\n};\n';
-const target=new URL('../app/fm_factory.inc',import.meta.url);
-if(process.argv.includes('--check'))assert.equal(fs.readFileSync(target,'utf8'),content);
-else fs.writeFileSync(target,content);
-console.log(`V15 factory bank verified: 128 voices, ${raw.length} VMEM bytes, ${packed.length} encoded bytes.`);
+// Ukrainian build: the same bank, denser. Every bit goes through a binary range
+// coder (as in LZMA) with adaptive 11-bit probabilities. The context is the VMEM
+// field: 17 fields shared by the six operators and 26 voice fields.
+// app/fm_factory.c holds the matching decoder; tests/fm-factory.test.js compares.
+function rangeEncode(bytes){
+ const out=[],probability=new Uint16Array(43*128).fill(1024);
+ let low=0,range=0xffffffff,cache=0,pending=0,first=true;
+ const shiftLow=()=>{
+  if(low<0xff000000||low>0xffffffff){
+   const carry=low>0xffffffff?1:0;
+   if(!first)out.push((cache+carry)&255);
+   for(;pending;--pending)out.push((255+carry)&255);
+   first=false;cache=Math.floor(low/0x1000000)&255;
+  }else ++pending;
+  low=(low%0x1000000)*256;
+ };
+ bytes.forEach((value,i)=>{
+  const field=i%128,base=(field<102?field%17:field-85)*128;
+  for(let node=1,shift=6;shift>=0;--shift){
+   const bit=(value>>shift)&1,at=base+node,p=probability[at],bound=(range>>>11)*p;
+   if(bit){low+=bound;range-=bound;probability[at]=p-(p>>3);}
+   else{range=bound;probability[at]=p+((2048-p)>>3);}
+   while(range<0x1000000){range*=256;shiftLow();}
+   node=node*2+bit;
+  }
+ });
+ for(let i=0;i<5;++i)shiftLow();
+ return out;
+}
+const dense=rangeEncode(raw),denseLines=[];
+for(let i=0;i<dense.length;i+=24)denseLines.push('    '+dense.slice(i,i+24).join(',')+',');
+const denseContent=content.slice(0,content.indexOf(' * Regenerate:'))+
+ ' * Denser range-coded form for the Ukrainian build, 2026-12-20.\n'+
+ content.slice(content.indexOf(' * Regenerate:'),content.indexOf('static const'))+
+ 'static const uint8_t factory_packed[] = {\n'+denseLines.join('\n')+'\n};\n';
+for(const [name,text] of [['fm_factory.inc',content],['fm_factory_uk.inc',denseContent]]){
+ const target=new URL('../app/'+name,import.meta.url);
+ if(process.argv.includes('--check'))assert.equal(fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n'),text);
+ else if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==text)fs.writeFileSync(target,text);
+}
+console.log(`V15 factory bank verified: 128 voices, ${raw.length} VMEM bytes, ${packed.length} encoded bytes, ${dense.length} in the Ukrainian build.`);

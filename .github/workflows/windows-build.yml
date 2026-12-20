@@ -34,7 +34,7 @@ jobs:
       - name: Test translations
         run: |
           node tools/gen-screen-uk.js --check
-          node --test tests/i18n-uk.test.js tests/screen-uk.test.js tests/screen-paint.test.js tests/flash-budget.test.js
+          node --test tests/i18n-uk.test.js tests/screen-uk.test.js tests/screen-paint.test.js tests/flash-budget.test.js tests/fm-factory.test.js
 
       - name: Cache JieLi toolchain
         id: jieli-cache
