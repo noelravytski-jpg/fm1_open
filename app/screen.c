@@ -872,9 +872,10 @@ static __attribute__((noinline, cold, minsize)) void fm_draw(const uint8_t patch
     paint_fill(0, 180, 240, 12, BACK);
     text(8, 181, "ALG", 1, DIM, BACK);
     number(32, 181, patch[134] + 1, 2, 1, TEXT, BACK);
-    text(60, 181, "FB", 1, DIM, BACK);
-    number(78, 181, patch[135], 1, 1, TEXT, BACK);
-    text(104, 181, controls->mono ? "MONO" : "POLY 8", 1, DIM, BACK);
+    /* uk: the full word ЗВОРОТ needs the room between ALG and POLY (Noel, 20.12.2026). */
+    text(60 - 10 * (CELL_W - 6), 181, "FB", 1, DIM, BACK);
+    number(78 + 16 * (CELL_W - 6), 181, patch[135], 1, 1, TEXT, BACK);
+    text(104 + 4 * (CELL_W - 6), 181, controls->mono ? "MONO" : "POLY 8", 1, DIM, BACK);
     char patch_name[11];
     for (unsigned i = 0; i < 10; ++i)
         patch_name[i] = patch[145 + i] >= 32 && patch[145 + i] <= 126 ? (char)patch[145 + i] : '?';
@@ -2930,9 +2931,9 @@ const void *groove_screen_web_targets(void)
     } else if (page == FM_EDIT || ((page == FM_ENV || page == FM_LFO) && type == GROOVE_DX7)) {
         uint8_t patch[156]; struct groove_fm_controls controls;
         groove_fm_copy(track, patch, &controls);
-        web_target(6, 178, 47, 15, 3, 134, track, "ALGORITHM", patch[134] + 1, NULL);
-        web_target(58, 178, 37, 15, 3, 135, track, "FEEDBACK", patch[135], NULL);
-        web_target(101, 178, 56, 15, 4, 0, track, "VOICE MODE", controls.mono, controls.mono ? "MONO" : "POLY");
+        web_target(6, 178, 47 - 5 * (CELL_W - 6), 15, 3, 134, track, "ALGORITHM", patch[134] + 1, NULL);
+        web_target(58 - 10 * (CELL_W - 6), 178, 37 + 17 * (CELL_W - 6), 15, 3, 135, track, "FEEDBACK", patch[135], NULL);
+        web_target(101 + 4 * (CELL_W - 6), 178, 56 - 4 * (CELL_W - 6), 15, 4, 0, track, "VOICE MODE", controls.mono, controls.mono ? "MONO" : "POLY");
         if (page == FM_EDIT && op < 7)
             web_target(198, 31, 34, 17, 6, 0, track, "PARAMETER PAGE", operator_page[track][op] + 1, NULL);
         if (page == FM_ENV)

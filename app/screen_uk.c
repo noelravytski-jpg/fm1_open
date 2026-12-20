@@ -220,7 +220,7 @@ static const struct fm_page {
     uint8_t parameter[4], per_operator;
 } fm_pages[] = {
     /* Preserve the FM edit page and knob order. */
-    {"B\207C/PIBH", {"PO\206\211A\217", "\203P\213\202O", "TO\216H", "PIBEH\221"}, {20, 18, 19, 16}, 1},
+    {"B\207C/PIBH", {"PO\206CTPI\210", "\203P\213\202O", "TO\216H", "PIBEH\221"}, {20, 18, 19, 16}, 1},
     {"\217B\207\204KICT\221 OP", {"R1", "R2", "R3", "R4"}, {0, 1, 2, 3}, 1},
     {"PIBHI OP", {"L1", "L2", "L3", "L4"}, {4, 5, 6, 7}, 1},
     {"\216\213T\211/\203EH", {"AM \216\213T\211", "C\207\211A", "PE\205\207M", ""}, {14, 15, 17, 255}, 1},
@@ -873,9 +873,10 @@ static __attribute__((noinline, cold, minsize)) void fm_draw(const uint8_t patch
     paint_fill(0, 180, 240, 12, BACK);
     text(8, 181, "A\211\203", 1, DIM, BACK);
     number(32, 181, patch[134] + 1, 2, 1, TEXT, BACK);
-    text(60, 181, "\206B", 1, DIM, BACK);
-    number(78, 181, patch[135], 1, 1, TEXT, BACK);
-    text(104, 181, controls->mono ? "MOHO" : "\212O\211I 8", 1, DIM, BACK);
+    /* uk: the full word ЗВОРОТ needs the room between ALG and POLY (Noel, 20.12.2026). */
+    text(60 - 10 * (CELL_W - 6), 181, "\206BOPOT", 1, DIM, BACK);
+    number(78 + 16 * (CELL_W - 6), 181, patch[135], 1, 1, TEXT, BACK);
+    text(104 + 4 * (CELL_W - 6), 181, controls->mono ? "MOHO" : "\212O\211I 8", 1, DIM, BACK);
     char patch_name[11];
     for (unsigned i = 0; i < 10; ++i)
         patch_name[i] = patch[145 + i] >= 32 && patch[145 + i] <= 126 ? (char)patch[145 + i] : '?';
@@ -2931,9 +2932,9 @@ const void *groove_screen_web_targets(void)
     } else if (page == FM_EDIT || ((page == FM_ENV || page == FM_LFO) && type == GROOVE_DX7)) {
         uint8_t patch[156]; struct groove_fm_controls controls;
         groove_fm_copy(track, patch, &controls);
-        web_target(6, 178, 47, 15, 3, 134, track, "ALGO", patch[134] + 1, NULL);
-        web_target(58, 178, 37, 15, 3, 135, track, "\206BOPOT", patch[135], NULL);
-        web_target(101, 178, 56, 15, 4, 0, track, "\212O\211I\214OHI\223", controls.mono, controls.mono ? "MOHO" : "\212O\211I");
+        web_target(6, 178, 47 - 5 * (CELL_W - 6), 15, 3, 134, track, "ALGO", patch[134] + 1, NULL);
+        web_target(58 - 10 * (CELL_W - 6), 178, 37 + 17 * (CELL_W - 6), 15, 3, 135, track, "\206BOPOT", patch[135], NULL);
+        web_target(101 + 4 * (CELL_W - 6), 178, 56 - 4 * (CELL_W - 6), 15, 4, 0, track, "\212O\211I\214OHI\223", controls.mono, controls.mono ? "MOHO" : "\212O\211I");
         if (page == FM_EDIT && op < 7)
             web_target(198, 31, 34, 17, 6, 0, track, "CTP \212APAMETPIB", operator_page[track][op] + 1, NULL);
         if (page == FM_ENV)
