@@ -8,7 +8,11 @@
 #include "lcd.inc"
 
 static uint8_t controls_started;
-uint8_t fm1_io_trs_midi_enabled(void) { return 1U; }
+
+uint8_t fm1_io_trs_midi_enabled(void)
+{
+    return 1U;
+}
 
 void fm1_controls_init(void)
 {
@@ -27,7 +31,8 @@ void fm1_controls_init(void)
 
 void fm1_controls_read(struct fm1_controls *state)
 {
-    if (!state) return;
+    if (!state)
+        return;
     struct fm1_controls snapshot;
     uint32_t irq_state = fm1_device_irq_save();
     snapshot.keys = fm1_in.notes;

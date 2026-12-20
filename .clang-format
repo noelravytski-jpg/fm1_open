@@ -1,0 +1,19 @@
+# Format: clang-format -i app/*.c app/*.h app/board/*.c web/engine/*.[ch]  (app/screen_uk.c is generated)
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Linux
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortEnumsOnASingleLine: true
+IndentCaseLabels: false
+SortIncludes: Never
+SeparateDefinitionBlocks: Always
+ReflowComments: false
+MaxEmptyLinesToKeep: 1
+BreakBeforeTernaryOperators: true
+IndentPPDirectives: None
+AlignArrayOfStructures: None
+Cpp11BracedListStyle: true

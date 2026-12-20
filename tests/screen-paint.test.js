@@ -5,12 +5,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { needsCompiler, include, program } = require('./host-c.js');
 
 const root = path.join(__dirname, '..');
-const cc = process.env.CC || 'cc';
 
 function between(source, from, to) {
   const a = source.indexOf(from), b = source.indexOf(to, a);
@@ -20,28 +18,21 @@ function between(source, from, to) {
 
 function build(file, uk, change = s => s) {
   const source = change(fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n'));
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fm1-paint-'));
-  fs.writeFileSync(path.join(dir, 'paint_under_test.inc'),
-    between(source, '/* Compose the final pixels', '#if FM1_LANG_UK\n/* Most draw calls') +
-    between(source, 'static void paint_flush(void)', 'static int release_keys_except'));
-  const out = path.join(dir, 'paint' + (process.platform === 'win32' ? '.exe' : ''));
-  execFileSync(cc, ['-std=c11', '-O1', '-D_CRT_SECURE_NO_WARNINGS', ...(uk ? ['-DFM1_LANG_UK=1'] : []),
-    '-I', dir, '-I', path.join(root, 'sdk/include'), path.join(root, 'tests/screen_paint_test.c'), '-o', out],
-  { stdio: 'pipe' });
+  const code = between(source, '/* What differs', 'enum {\n    BACK') +
+    between(source, '/* Compose the final pixels', '#if FM1_LANG_UK\n/* Most calls draw small') +
+    between(source, 'static void paint_flush(void)', 'static int release_keys_except');
+  const run = program(path.join(root, 'tests/screen_paint_test.c'),
+    ['-O1', ...(uk ? ['-DFM1_LANG_UK=1'] : []), ...include(['sdk/include'])], { 'paint_under_test.inc': code });
   return (khz, drawUs) => {
-    const line = execFileSync(out, [String(khz), String(drawUs)], { encoding: 'utf8' });
-    return Object.fromEntries([...line.matchAll(/(\w+)=([\d.]+)/g)].map(m => [m[1], Number(m[2])]));
+    return Object.fromEntries([...run(khz, drawUs).matchAll(/(\w+)=([\d.]+)/g)].map(m => [m[1], Number(m[2])]));
   };
 }
 
-let haveCompiler = true;
-try { execFileSync(cc, ['--version'], { stdio: 'pipe' }); } catch { haveCompiler = false; }
-const options = { skip: haveCompiler ? false : `no C compiler (${cc})` };
 // 12 MHz is the LCD clock at 360 MHz, 10.67 MHz at the 320 MHz of the V16 boot
 // area. Drawing time on the device is not measured: try a wide range.
 const cases = [12000, 10667].flatMap(khz => [200, 1000, 2000, 3000].map(us => [khz, us]));
 
-test('the Ukrainian screen repaints in 10 passes, about 100 ms', options, () => {
+test('the Ukrainian screen repaints in 10 passes, about 100 ms', needsCompiler, () => {
   const run = build('app/screen_uk.c', true), factory = build('app/screen.c', false);
   for (const [khz, us] of cases) {
     const r = run(khz, us), old = factory(khz, us), seen = `${khz} kHz, ${us} us: ${JSON.stringify({ r, old })}`;
@@ -59,14 +50,14 @@ test('the Ukrainian screen repaints in 10 passes, about 100 ms', options, () => 
   }
 });
 
-test('the English screen keeps the factory 15 passes, about 150 ms', options, () => {
+test('the English screen keeps the factory 15 passes, about 150 ms', needsCompiler, () => {
   const r = build('app/screen.c', false)(12000, 1000);
   assert.equal(r.rows, 16);
   assert.equal(r.passes, 15);
   assert.ok(r.ms > 140, JSON.stringify(r));
 });
 
-test('without the short wait a late band loses a whole pass', options, () => {
+test('without the short wait a late band loses a whole pass', needsCompiler, () => {
   const run = build('app/screen_uk.c', true, s => {
     const cut = s.replace('!visited && fm1_millis() - started < 3U', '0');
     assert.notEqual(cut, s);

@@ -64,7 +64,7 @@ test('a counted noun takes the Ukrainian form for its number', () => {
   assert.equal(I.t('找到 0 / 14 章', 'uk'), 'Знайдено 0 з 14 розділів');
 });
 
-// Terms chosen by Noel, 15.12.2026: "send" is «посил», "Workbench" is Майстерня
+// Chosen terms: "send" is «посил», "Workbench" is Майстерня
 // without quotes, and the M-VAVE build name stays Latin "Official Open".
 test('glossary terms are spelled one way', () => {
   for (const en of english) {

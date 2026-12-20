@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Two firmwares: Ukrainian or English device screen (Noel, 14.12.2026).
+        # Two firmwares: Ukrainian or English device screen.
         lang: [uk, en]
     env:
       FM1_LANG: ${{ matrix.lang }}

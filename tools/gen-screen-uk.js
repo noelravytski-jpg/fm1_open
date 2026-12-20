@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
 // Writes app/screen_uk.c: app/screen.c with the texts of tools/screen_uk.json.
-// screen_uk.json: [{en, uk, max, plain?, keys?}]; max = characters the LCD has room for.
-// keys = panel controls named in a hint: stored in lower case, which screen.c draws bright.
-// Letters are one byte each (see app/text_uk.h), so the Ukrainian build is
-// no bigger than the English one and every byte buffer keeps its meaning.
+// Entries: {en, uk, max, plain?, keys?}. max = letters the LCD has room for; keys = panel
+// controls in a hint, stored in lower case, which screen.c draws bright; plain = panel
+// names used as ordinary words (for the tests).
+// Every letter is one byte (app/text_uk.h), so byte buffers keep their meaning.
 // Run: node tools/gen-screen-uk.js        (write)
 //      node tools/gen-screen-uk.js --check (fail if app/screen_uk.c is out of date)
 'use strict';
@@ -35,9 +35,8 @@ function encode(text, order = glyphOrder()) {
   return out + '"';
 }
 
-// Text with its panel controls marked: their letters become lower-case bytes.
-// An own glyph has no lower case; screen.c gives it the color of the letter before it,
-// so a control may not start with one.
+// Like encode(), with the panel controls in lower case. An own glyph has none and takes
+// the color of the letter before it, so a control may not start with one.
 function encodeHint(text, keys = [], order = glyphOrder()) {
   const found = new Set();
   const body = text.split(/([ :])/).map(word => {
@@ -62,7 +61,7 @@ function render(entries, screen = read('app/screen.c'), order = glyphOrder()) {
     const n = [...e.uk].length;
     if (!(n <= e.max)) throw new Error(`${n} > ${e.max}: ${e.uk}`);
   }
-  // One pass over every string literal, so a replaced text is never matched again.
+  // One pass, so a replaced text is never matched again.
   const table = new Map(entries.map(e => [e.en, encodeHint(e.uk, e.keys, order)]));
   const used = new Set();
   out = out.replace(/"((?:[^"\\\n]|\\.)*)"/g, (literal, body) => {

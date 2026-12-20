@@ -1,12 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception */
-/* Ukrainian LCD letters for the FM1_LANG_UK build.
- *
- * Flash is full, so the Ukrainian build does not add text beside the English:
- * app/screen_uk.c is app/screen.c with each translated literal replaced, one
- * byte per letter. Twelve capitals share a Latin shape (А В Е К М Н О Р С Т Х І)
- * and are stored as that Latin letter. The other 21 are bytes 0x80 + index
- * into the table below, in code point order; tools/gen-screen-uk.js encodes
- * them and sdk/Simulator.js decodes them for the browser labels. */
+/* Ukrainian LCD letters, one byte each. Twelve capitals look like Latin ones
+ * (А В Е І К М Н О Р С Т Х) and are stored as those; the other 21 are 0x80 + index
+ * into this table. tools/gen-screen-uk.js and sdk/Simulator.js use the same order. */
 #ifndef FM1_TEXT_UK_H
 #define FM1_TEXT_UK_H
 #include <stdint.h>
