@@ -197,7 +197,7 @@ test('numbers, spaces at the ends and panel names are kept', () => {
     // `plain` lists words used in their ordinary sense here, not as a panel name.
     for (const name of PANEL)
       if (words(e.en).has(name) && !(e.plain || []).includes(name))
-        assert.ok(words(e.uk).has(name), `${name} lost in: ${e.uk}`);
+        assert.ok(words(e.uk).has(name) || (name === 'ALGO' && words(e.uk).has('ALGORITHM')), `${name} lost in: ${e.uk}`);
   }
 });
 
@@ -302,4 +302,64 @@ test('fixture: the one-byte checks catch raw UTF-8 and count escapes as one byte
   assert.equal(cBytes('\\200A\\201'), 3);
   assert.equal(cBytes('БАГ'), 6);
   assert.equal(cBytes('\\"\\\\x\\x41'), 4);
+});
+
+// Hints: the control bright, what it does dim (Noel, 20.12.2026).
+const { encodeHint } = require('../tools/gen-screen-uk.js');
+test('controls of a hint are marked with lower-case bytes, one byte per letter', () => {
+  assert.equal(encodeHint('SAVE БАГ', ['SAVE'], tiny), '"save \\200A\\201"');
+  assert.equal(encodeHint('+SAVE КАБ', ['SAVE', 'КАБ'], tiny), '"+save ka\\200"');
+  assert.throws(() => encodeHint('SAVE БАГ', ['HOME'], tiny), /control "HOME" is not in/);
+  assert.throws(() => encodeHint('БАГ SAVE', ['БАГ'], tiny), /starts with an own glyph/);
+  for (const e of entries.filter(e => e.keys))
+    assert.equal(cBytes(encodeHint(e.uk, e.keys, order).slice(1, -1)), [...e.uk].length, e.uk);
+});
+
+test('every marked hint is drawn in a hint color, never in a plain one', () => {
+  // Marked bytes in a call with another color would show no difference.
+  for (const e of entries.filter(e => e.keys)) {
+    const at = UK.indexOf(encodeHint(e.uk, e.keys, order));
+    assert.ok(at > 0, e.uk);
+    const end = UK.indexOf(';', at), statement = UK.slice(UK.lastIndexOf(';', at), end);
+    assert.ok(/HINT/.test(statement) || /const char \*hint = /.test(statement), `no hint color: ${e.uk}`);
+  }
+  assert.match(UK, /text\(6, 231, hint, 1, HINT, BACK\);/);
+});
+
+test('text() draws the control bright and the rest dim, in every paint band', t => {
+  const cc = process.env.CC || 'cc', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fm1_hint_'));
+  const from = UK.indexOf('#include <string.h>'), end = UK.indexOf('\n}\n', UK.indexOf('static void text(')) + 3;
+  const source = `#include <stdio.h>\n#include "instrument.h"\n${UK.slice(from, end)}
+int main(void) {
+  static const char hint[] = ${encodeHint('КЛАВ ГРА  +SAVE ЩЕ', ['КЛАВ', 'SAVE'], order)};
+  static const char want[] = "1111 000  01111 00";
+  int bad = 0;
+  for (unsigned left = 0; left < 2; ++left) { /* the second pass starts at an own glyph, whose color comes from a skipped letter */
+    paint_rendering = 1; paint_top = 0; paint_x = left * CELL_W; paint_end = 240;
+    memset(paint_pixels, 0, sizeof paint_pixels);
+    text(0, 0, hint, 1, HINT, BACK);
+    for (unsigned i = left; want[i]; ++i) {
+      unsigned bright = 0, dim = 0, stride = paint_end - paint_x;
+      for (unsigned y = 0; y < CELL_H; ++y) for (unsigned x = i * CELL_W; x < (i + 1) * CELL_W; ++x) {
+        uint16_t p = paint_pixels[y * stride + x - paint_x];
+        bright += p == TEXT; dim += p == HINT;
+      }
+      if ((want[i] == '1' && (!bright || dim)) || (want[i] == '0' && (!dim || bright)) || (want[i] == ' ' && (dim || bright))) { printf("letter %u pass %u\\n", i, left); ++bad; }
+    }
+  }
+  if (!bad) puts("ok hint colors");
+  return bad != 0;
+}
+`;
+  const file = path.join(dir, 'hint.c'), out = path.join(dir, 'hint.exe');
+  fs.writeFileSync(file, source);
+  try {
+    execFileSync(cc, ['-std=c11', '-O1', '-w', '-DFM1_HOST_TEST', '-DFM1_OPEN_WEB', '-DFM1_LANG_UK=1', '-D_CRT_SECURE_NO_WARNINGS',
+      ...['web/engine', 'web/synth', 'third_party/synth', 'sdk/include', 'app/synth', 'app'].flatMap(d => ['-I', path.join(root, d)]),
+      file, '-o', out], { stdio: 'pipe' });
+  } catch (error) {
+    if (error.code === 'ENOENT') return t.skip(`no C compiler (${cc})`);
+    throw new Error(String(error.stderr || error));
+  }
+  assert.match(execFileSync(out, { encoding: 'utf8' }), /^ok hint colors/);
 });

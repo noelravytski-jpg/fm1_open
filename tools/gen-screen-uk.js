@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
 // Writes app/screen_uk.c: app/screen.c with the texts of tools/screen_uk.json.
-// screen_uk.json: [{en, uk, max, plain?}]; max = characters the LCD has room for.
+// screen_uk.json: [{en, uk, max, plain?, keys?}]; max = characters the LCD has room for.
+// keys = panel controls named in a hint: stored in lower case, which screen.c draws bright.
 // Letters are one byte each (see app/text_uk.h), so the Ukrainian build is
 // no bigger than the English one and every byte buffer keeps its meaning.
 // Run: node tools/gen-screen-uk.js        (write)
@@ -34,6 +35,23 @@ function encode(text, order = glyphOrder()) {
   return out + '"';
 }
 
+// Text with its panel controls marked: their letters become lower-case bytes.
+// An own glyph has no lower case; screen.c gives it the color of the letter before it,
+// so a control may not start with one.
+function encodeHint(text, keys = [], order = glyphOrder()) {
+  const found = new Set();
+  const body = text.split(/([ :])/).map(word => {
+    const code = encode(word, order).slice(1, -1);
+    const key = word.replace(/^\+/, '');
+    if (!keys.includes(key)) return code;
+    found.add(key);
+    if (!/^\+?[A-Z]/.test(code)) throw new Error(`control starts with an own glyph: ${key}`);
+    return code.toLowerCase();
+  }).join('');
+  for (const key of keys) if (!found.has(key)) throw new Error(`control "${key}" is not in: ${text}`);
+  return `"${body}"`;
+}
+
 function render(entries, screen = read('app/screen.c'), order = glyphOrder()) {
   const guard = '#if !FM1_LANG_UK\n';
   if (screen.split(guard).length !== 2) throw new Error('app/screen.c: guard line not found once');
@@ -45,7 +63,7 @@ function render(entries, screen = read('app/screen.c'), order = glyphOrder()) {
     if (!(n <= e.max)) throw new Error(`${n} > ${e.max}: ${e.uk}`);
   }
   // One pass over every string literal, so a replaced text is never matched again.
-  const table = new Map(entries.map(e => [e.en, encode(e.uk, order)]));
+  const table = new Map(entries.map(e => [e.en, encodeHint(e.uk, e.keys, order)]));
   const used = new Set();
   out = out.replace(/"((?:[^"\\\n]|\\.)*)"/g, (literal, body) => {
     if (!table.has(body)) return literal;
@@ -66,4 +84,4 @@ if (require.main === module) {
     }
   } else fs.writeFileSync(target, text);
 }
-module.exports = { render, encode, glyphOrder, LATIN_TWINS };
+module.exports = { render, encode, encodeHint, glyphOrder, LATIN_TWINS };

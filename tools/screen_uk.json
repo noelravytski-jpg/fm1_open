@@ -114,12 +114,20 @@
  {
   "en": "ALGO / K2 CHOOSE  SAVE APPLY",
   "uk": "ALGO / K2 ВИБІР  SAVE ОК",
-  "max": 28
+  "max": 28,
+  "keys": [
+   "ALGO",
+   "K2",
+   "SAVE"
+  ]
  },
  {
   "en": "ALGO PAGE",
   "uk": "ALGO ДАЛІ",
-  "max": 9
+  "max": 9,
+  "keys": [
+   "ALGO"
+  ]
  },
  {
   "en": "ALGORITHM",
@@ -164,7 +172,11 @@
  {
   "en": "ARP ON/OFF   HOME BACK",
   "uk": "ARP ON/OFF   HOME НАЗАД",
-  "max": 32
+  "max": 32,
+  "keys": [
+   "ARP",
+   "HOME"
+  ]
  },
  {
   "en": "ARP PAGE",
@@ -219,7 +231,11 @@
  {
   "en": "BLACK OP  SELECT PAGE  EDIT BACK",
   "uk": "ЧОРНІ OP  SELECT СТР  EDIT НАЗАД",
-  "max": 32
+  "max": 32,
+  "keys": [
+   "SELECT",
+   "EDIT"
+  ]
  },
  {
   "en": "BLUETOOTH / CLOCK",
@@ -472,7 +488,10 @@
  {
   "en": "EDIT BACK  HOLD EDIT MORE",
   "uk": "EDIT НАЗАД  ТРИМ EDIT ЩЕ",
-  "max": 25
+  "max": 25,
+  "keys": [
+   "EDIT"
+  ]
  },
  {
   "en": "EDITED",
@@ -487,12 +506,20 @@
  {
   "en": "ENV BACK  SELECT TRACK",
   "uk": "ENV НАЗАД  SELECT ТРЕК",
-  "max": 32
+  "max": 32,
+  "keys": [
+   "ENV",
+   "SELECT"
+  ]
  },
  {
   "en": "ENV ENVELOPE    LFO MODULATION",
   "uk": "ENV ОБВІДНА    LFO МОДУЛЯЦІЯ",
-  "max": 30
+  "max": 30,
+  "keys": [
+   "ENV",
+   "LFO"
+  ]
  },
  {
   "en": "ENV OVERLAY",
@@ -569,7 +596,7 @@
  },
  {
   "en": "FOLLOW",
-  "uk": "СЛІД",
+  "uk": "АВТО",
   "max": 4
  },
  {
@@ -598,27 +625,46 @@
  {
   "en": "HOLD EDIT MORE  SELECT TRACK",
   "uk": "ТРИМ EDIT ЩЕ  SELECT ТРЕК",
-  "max": 28
+  "max": 28,
+  "keys": [
+   "EDIT",
+   "SELECT"
+  ]
  },
  {
   "en": "HOLD EDIT OPERATOR PARAMETERS",
   "uk": "ТРИМ EDIT: ПАРАМ ОПЕРАТОРА",
-  "max": 29
+  "max": 29,
+  "keys": [
+   "EDIT"
+  ]
  },
  {
   "en": "HOME BACK   HOME+SAVE UNDO",
   "uk": "HOME НАЗАД  +SAVE ВІДКАТ",
-  "max": 26
+  "max": 26,
+  "keys": [
+   "HOME",
+   "SAVE"
+  ]
  },
  {
   "en": "HOME CANCEL  EDIT SOUND",
   "uk": "HOME СКАСУВ  EDIT ЗВУК",
-  "max": 23
+  "max": 23,
+  "keys": [
+   "HOME",
+   "EDIT"
+  ]
  },
  {
   "en": "HOME EXIT  EDIT SOUND",
   "uk": "HOME ВИХІД  EDIT ЗВУК",
-  "max": 21
+  "max": 21,
+  "keys": [
+   "HOME",
+   "EDIT"
+  ]
  },
  {
   "en": "IN CH",
@@ -633,17 +679,28 @@
  {
   "en": "K1 BANK: USER / FACTORY",
   "uk": "K1 БАНК: СВОЇ/ГОТОВІ",
-  "max": 23
+  "max": 23,
+  "keys": [
+   "K1"
+  ]
  },
  {
   "en": "K1 CURSOR  K2 LETTER",
   "uk": "K1 КУРСОР  K2 ЛІТЕРА",
-  "max": 20
+  "max": 20,
+  "keys": [
+   "K1",
+   "K2"
+  ]
  },
  {
   "en": "K1 RATE    K2 DEPTH",
   "uk": "K1 RATE  K2 ГЛИБИНА",
-  "max": 19
+  "max": 19,
+  "keys": [
+   "K1",
+   "K2"
+  ]
  },
  {
   "en": "K2 BT AUDIO",
@@ -658,7 +715,11 @@
  {
   "en": "K3 TARGET  K4 WAVE",
   "uk": "K3 ЦІЛЬ    K4 WAVE",
-  "max": 18
+  "max": 18,
+  "keys": [
+   "K3",
+   "K4"
+  ]
  },
  {
   "en": "K4 CLOCK",
@@ -687,13 +748,20 @@
  },
  {
   "en": "KEYS 1-8 MUTE  9-16 SOLO",
-  "uk": "КЛАВ 1-8 ТИША  9-16 СОЛО",
-  "max": 24
+  "uk": "КЛАВ 1-8 ВИМК  9-16 СОЛО",
+  "max": 24,
+  "keys": [
+   "КЛАВ"
+  ]
  },
  {
   "en": "KEYS MUTE/SOLO  GLO / HOME BACK",
-  "uk": "КЛАВ ТИША/СОЛО  GLO/HOME НАЗАД",
-  "max": 32
+  "uk": "КЛАВ ВИМК/СОЛО  GLO/HOME НАЗАД",
+  "max": 32,
+  "keys": [
+   "КЛАВ",
+   "GLO/HOME"
+  ]
  },
  {
   "en": "KEYS PLAY  KNOBS EDIT",
@@ -702,6 +770,10 @@
   "plain": [
    "EDIT",
    "PLAY"
+  ],
+  "keys": [
+   "КЛАВ",
+   "K1-K4"
   ]
  },
  {
@@ -710,6 +782,10 @@
   "max": 23,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "КЛАВ",
+   "PRESETS"
   ]
  },
  {
@@ -718,6 +794,10 @@
   "max": 23,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "КЛАВ",
+   "SELECT"
   ]
  },
  {
@@ -773,7 +853,11 @@
  {
   "en": "LFO BACK  HOME TRACKS",
   "uk": "LFO НАЗАД  HOME ТРЕКИ",
-  "max": 21
+  "max": 21,
+  "keys": [
+   "LFO",
+   "HOME"
+  ]
  },
  {
   "en": "LFO MOD",
@@ -806,6 +890,9 @@
   "max": 32,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "REC"
   ]
  },
  {
@@ -835,7 +922,7 @@
  },
  {
   "en": "MASTER MUTED",
-  "uk": "MASTER ТИША",
+  "uk": "MASTER ВИМК",
   "max": 12
  },
  {
@@ -880,7 +967,7 @@
  },
  {
   "en": "MUTE",
-  "uk": "ТИША",
+  "uk": "ВИМК",
   "max": 4
  },
  {
@@ -1085,7 +1172,11 @@
  {
   "en": "PLAY LOAD + RUN   SAVE PROJECT",
   "uk": "PLAY ВІДКРИТИ+ГРА  SAVE ПРОЄКТ",
-  "max": 30
+  "max": 30,
+  "keys": [
+   "PLAY",
+   "SAVE"
+  ]
  },
  {
   "en": "PLUCK STEPS",
@@ -1110,7 +1201,12 @@
  {
   "en": "PRESETS ACTION  SAVE OK  HOME EXIT",
   "uk": "PRESETS ДІЯ  SAVE ОК  HOME ВИХІД",
-  "max": 32
+  "max": 32,
+  "keys": [
+   "PRESETS",
+   "SAVE",
+   "HOME"
+  ]
  },
  {
   "en": "PRESETS DRUM  KEYS PLAY",
@@ -1118,6 +1214,10 @@
   "max": 23,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "PRESETS",
+   "КЛАВ"
   ]
  },
  {
@@ -1126,12 +1226,20 @@
   "max": 29,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "PRESETS",
+   "КЛ"
   ]
  },
  {
   "en": "PRESETS ENV ON/OFF  HOME TRACKS",
   "uk": "PRESETS ENV ON/OFF  HOME ТРЕКИ",
-  "max": 32
+  "max": 32,
+  "keys": [
+   "PRESETS",
+   "HOME"
+  ]
  },
  {
   "en": "PRESETS PART  KEYS PLAY",
@@ -1139,12 +1247,20 @@
   "max": 23,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "PRESETS",
+   "КЛАВ"
   ]
  },
  {
   "en": "PRESETS PRESET  ALGO ENGINE",
-  "uk": "PRESETS ПРЕСЕТ  ALGO РУШІЙ",
-  "max": 27
+  "uk": "PRESETS ПРОЄКТ  ALGORITHM РУШІЙ",
+  "max": 32,
+  "keys": [
+   "PRESETS",
+   "ALGORITHM"
+  ]
  },
  {
   "en": "PRESETS SELECT VOICE",
@@ -1152,22 +1268,39 @@
   "max": 20,
   "plain": [
    "SELECT"
+  ],
+  "keys": [
+   "PRESETS"
   ]
  },
  {
   "en": "PRESETS SOURCE  EDIT PARAMETERS",
   "uk": "PRESETS РУШІЙ  EDIT ПАРАМЕТРИ",
-  "max": 31
+  "max": 31,
+  "keys": [
+   "PRESETS",
+   "EDIT"
+  ]
  },
  {
   "en": "PRESETS STEP  OCT PAGE  HOLD SEQ MORE",
-  "uk": "PRESETS КРОК  OCT СТР  SEQ ЩЕ",
-  "max": 32
+  "uk": "PRESETS КРОК OCT СТОРІНКА SEQ ЩЕ",
+  "max": 32,
+  "keys": [
+   "PRESETS",
+   "OCT",
+   "SEQ"
+  ]
  },
  {
   "en": "PRESETS STEP  OCT PAGE  SAVE DO",
   "uk": "PRESETS КРОК  OCT СТР  SAVE ОК",
-  "max": 31
+  "max": 31,
+  "keys": [
+   "PRESETS",
+   "OCT",
+   "SAVE"
+  ]
  },
  {
   "en": "PRESETS: TRACK / SHARED / DELAY",
@@ -1350,17 +1483,29 @@
  {
   "en": "SAVE APPLY  HOME CANCEL",
   "uk": "SAVE ОК  HOME СКАСУВ",
-  "max": 23
+  "max": 23,
+  "keys": [
+   "SAVE",
+   "HOME"
+  ]
  },
  {
   "en": "SAVE CONFIRM   HOME CANCEL",
   "uk": "SAVE ТАК   HOME СКАСУВ",
-  "max": 26
+  "max": 26,
+  "keys": [
+   "SAVE",
+   "HOME"
+  ]
  },
  {
   "en": "SAVE CONFIRM  HOME CANCEL",
   "uk": "SAVE ТАК  HOME СКАСУВ",
-  "max": 25
+  "max": 25,
+  "keys": [
+   "SAVE",
+   "HOME"
+  ]
  },
  {
   "en": "SAVE PROJECT",
@@ -1373,7 +1518,10 @@
  {
   "en": "SAVE STORES WITH PROJECT",
   "uk": "SAVE ЗБЕРІГАЄ В ПРОЄКТІ",
-  "max": 24
+  "max": 24,
+  "keys": [
+   "SAVE"
+  ]
  },
  {
   "en": "SAVE WRITE PROJECT",
@@ -1403,7 +1551,11 @@
  {
   "en": "SEL PAGE  HOME TRACKS",
   "uk": "SELECT СТОРІНКА  HOME ТРЕКИ",
-  "max": 32
+  "max": 32,
+  "keys": [
+   "SELECT",
+   "HOME"
+  ]
  },
  {
   "en": "SEL SCALING     KEYS PLAY",
@@ -1411,27 +1563,46 @@
   "max": 25,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "SELECT",
+   "КЛАВ"
   ]
  },
  {
   "en": "SELECT / PRESETS CHOOSE SLOT",
   "uk": "SELECT / PRESETS: СЛОТ",
-  "max": 28
+  "max": 28,
+  "keys": [
+   "SELECT",
+   "PRESETS"
+  ]
  },
  {
   "en": "SELECT / PRESETS LOAD",
   "uk": "SELECT/PRESETS ВІДКР",
-  "max": 21
+  "max": 21,
+  "keys": [
+   "SELECT/PRESETS"
+  ]
  },
  {
   "en": "SELECT ACTION  SAVE EXECUTE",
   "uk": "SELECT ДІЯ  SAVE ОК",
-  "max": 27
+  "max": 27,
+  "keys": [
+   "SELECT",
+   "SAVE"
+  ]
  },
  {
   "en": "SELECT CURSOR  K1 LETTER",
   "uk": "SELECT КУРСОР  K1 ЛІТЕРА",
-  "max": 24
+  "max": 24,
+  "keys": [
+   "SELECT",
+   "K1"
+  ]
  },
  {
   "en": "SELECT SOUND SOURCE",
@@ -1444,12 +1615,20 @@
  {
   "en": "SELECT TRACK  K1-K4 ADJUST",
   "uk": "SELECT ТРЕК  K1-K4 НАЛАШТ",
-  "max": 26
+  "max": 26,
+  "keys": [
+   "SELECT",
+   "K1-K4"
+  ]
  },
  {
   "en": "SELECT TRACK  PRESETS PAGE",
   "uk": "SELECT ТРЕК  PRESETS СТР",
-  "max": 26
+  "max": 26,
+  "keys": [
+   "SELECT",
+   "PRESETS"
+  ]
  },
  {
   "en": "SENS/OSC",
@@ -1547,6 +1726,9 @@
   "max": 32,
   "plain": [
    "PLAY"
+  ],
+  "keys": [
+   "REC"
   ]
  },
  {
@@ -1591,7 +1773,7 @@
  },
  {
   "en": "T1 MUTE",
-  "uk": "T1 ТИША",
+  "uk": "T1 ВИМК",
   "max": 7
  },
  {
@@ -1732,7 +1914,10 @@
  {
   "en": "UNDO IN HOLD SEQ MENU",
   "uk": "ВІДКАТ: ТРИМ SEQ",
-  "max": 21
+  "max": 21,
+  "keys": [
+   "SEQ"
+  ]
  },
  {
   "en": "UNKNOWN",

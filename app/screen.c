@@ -104,6 +104,15 @@ static const uint8_t punctuation[][6] = {
     {95,0x40,0x40,0x40,0x40,0x40}, {96,0,1,2,4,0}, {123,0,8,0x36,0x41,0},
     {124,0,0,0x7f,0,0}, {125,0,0x41,0x36,8,0}, {126,8,4,8,0x10,8}
 };
+#if FM1_LANG_UK
+/* Hints name a panel control and what it does. The Ukrainian screen draws the
+ * control in TEXT and the rest in DIM (Noel, 20.12.2026). The table marks a
+ * control with lower-case bytes; own glyphs have no lower case and follow the
+ * letter before them. HINT is DIM with one blue bit changed, as a tag. */
+enum { HINT = DIM ^ 1, HINT_TEXT = HINT };
+#else
+enum { HINT = DIM, HINT_TEXT = TEXT };
+#endif
 static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t color,
                  uint16_t background)
 {
@@ -121,8 +130,17 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
         if (n) paint_mark(x, y, n * w, h);
         return;
     }
+#if FM1_LANG_UK
+    unsigned hint = color == HINT;
+#endif
     for (; *s && x + w <= FM1_SCREEN_WIDTH; ++s, x += w) {
         if (x >= paint_end) break;
+#if FM1_LANG_UK
+        if (hint) {
+            if (*s >= 'a' && *s <= 'z') color = TEXT;
+            else if (*s == ' ' || (*s >= 'A' && *s <= 'Z')) color = HINT;
+        }
+#endif
         if (x + w <= paint_x) continue;
         char letter = *s >= 'a' && *s <= 'z' ? (char)(*s - 'a' + 'A') : *s;
         static const uint8_t blank[5] = {0};
@@ -857,9 +875,9 @@ static __attribute__((noinline)) void track_lfo_draw(void)
     text(32, 62, source_names[frame_views[track].type], 1, TEXT, BACK);
     text(8, 80, v[1] ? "MODULATION ON" : "DEPTH 0 = OFF", 1, v[1] ? GREEN : DIM, BACK);
     text(8, 100, v[2] ? "STEREO PAN" : "VOLUME TREMOLO", 2, TEXT, BACK);
-    text(8, 140, "K1 RATE    K2 DEPTH", 1, DIM, BACK);
-    text(8, 159, "K3 TARGET  K4 WAVE", 1, DIM, BACK);
-    text(8, 181, "KEYS PLAY  SELECT TRACK", 1, DIM, BACK);
+    text(8, 140, "K1 RATE    K2 DEPTH", 1, HINT, BACK);
+    text(8, 159, "K3 TARGET  K4 WAVE", 1, HINT, BACK);
+    text(8, 181, "KEYS PLAY  SELECT TRACK", 1, HINT, BACK);
     static const char *const labels[] = {"RATE Hz", "DEPTH", "TARGET", "WAVE"};
     static const char *const waves[] = {"TRI", "SQUARE", "SAW UP", "SAW DOWN"};
     for (unsigned i = 0; i < 4; ++i) {
@@ -872,7 +890,7 @@ static __attribute__((noinline)) void track_lfo_draw(void)
         else strcpy(value, i == 2 ? (v[i] ? "PAN" : "VOLUME") : waves[v[i]]);
         knob(i, labels[i], value, colors[i]);
     }
-    text(8, 231, "LFO BACK  HOME TRACKS", 1, DIM, BACK);
+    text(8, 231, "LFO BACK  HOME TRACKS", 1, HINT, BACK);
 }
 static void tone_label(unsigned parameter, unsigned value, const fm1_param_t *p, char out[12])
 {
@@ -927,7 +945,7 @@ static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE
                  ? (view.mono ? "MONO SLIDE  MONO/POLY KEYS" : "POLY 4      MONO/POLY KEYS")
              : type == GROOVE_SAMPLE ? "8 WHITE KEYS PLAY / SELECT"
                                      : page == FM_ENV ? "PRESETS DRUM  KEYS PLAY" : "PRESETS DRUM / KIT  KEYS PLAY",
-             1, DIM, BACK);
+             1, HINT, BACK);
         memset(cache->tile_cache, 0xff, sizeof cache->tile_cache);
     }
     if (!groove_pad_count(track)) {
@@ -971,7 +989,7 @@ static __attribute__((noinline)) void mix_draw(const struct groove_view v[8])
         cache->title_cache = bank;
         paint_fill(0, 32, 240, 33, BACK);
         text(8, 35, "MIX  8 TRACKS", 1, TEXT, BACK);
-        text(8, 51, "KEYS 1-8 MUTE  9-16 SOLO", 1, DIM, BACK);
+        text(8, 51, "KEYS 1-8 MUTE  9-16 SOLO", 1, HINT, BACK);
     }
     for (unsigned i = 0; i < 16; ++i) {
         unsigned t = i & 7U, on = i < 8 ? v[t].muted : v[t].solo;
@@ -1077,7 +1095,7 @@ static __attribute__((noinline)) void draw_ble(const struct fm1_ble_status *stat
         : ble_result ? "COMMAND UNAVAILABLE"
         : status->error <= FM1_BLE_LINK_LOST ? errors[status->error] : "";
     radio_line(3, 213, error, AMBER);
-    radio_line(4, 229, "PRESETS ACTION  SAVE OK  HOME EXIT", DIM);
+    radio_line(4, 229, "PRESETS ACTION  SAVE OK  HOME EXIT", HINT);
 }
 static __attribute__((noinline)) void project_draw(void)
 {
@@ -1107,13 +1125,13 @@ static __attribute__((noinline)) void project_draw(void)
         cache->row_cache[0] = sig;
         paint_fill(8, 126, 224, 26, BACK);
         text(8, 126, project_reload ? "OVERWRITE SELECTED SLOT?" : "SAVE WRITE PROJECT", 1, TEXT, BACK);
-        text(8, 145, project_reload ? "SAVE CONFIRM  HOME CANCEL" : "K1 CURSOR  K2 LETTER", 1, DIM, BACK);
+        text(8, 145, project_reload ? "SAVE CONFIRM  HOME CANCEL" : "K1 CURSOR  K2 LETTER", 1, HINT, BACK);
     }
     if (cache->hint_cache != 1U) {
         cache->hint_cache = 1U;
         text(8, 59, "WORKING NAME", 1, DIM, BACK);
-        text(8, 105, "SELECT / PRESETS CHOOSE SLOT", 1, DIM, BACK);
-        text(8, 224, "HOME CANCEL  EDIT SOUND", 1, DIM, BACK);
+        text(8, 105, "SELECT / PRESETS CHOOSE SLOT", 1, HINT, BACK);
+        text(8, 224, "HOME CANCEL  EDIT SOUND", 1, HINT, BACK);
     }
     sig = (unsigned)(project_result + 16) | (project_operation << 16);
     if (cache->row_cache[1] == sig) return;
@@ -1143,13 +1161,13 @@ static __attribute__((noinline)) void preset_draw(void)
     number(8, 65, preset_slot + 1, 2, 2, ACCENT, BACK);
     text(38, 65, "/16", 2, DIM, BACK);
     text(8, 97, project_stored_result < 0 ? "READ ERROR" : project_stored, 2, TEXT, BACK);
-    text(8, 127, "SELECT / PRESETS LOAD", 1, TEXT, BACK);
-    text(8, 148, "PLAY LOAD + RUN   SAVE PROJECT", 1, TEXT, BACK);
+    text(8, 127, "SELECT / PRESETS LOAD", 1, HINT_TEXT, BACK);
+    text(8, 148, "PLAY LOAD + RUN   SAVE PROJECT", 1, HINT_TEXT, BACK);
     text(8, 170, "WHITE KEYS 1-16 LOAD DIRECTLY", 1, DIM, BACK);
-    text(8, 191, "K1 BANK: USER / FACTORY", 1, DIM, BACK);
+    text(8, 191, "K1 BANK: USER / FACTORY", 1, HINT, BACK);
     text(8, 213, project_result == GROOVE_PROJECT_EMPTY ? "EMPTY SLOT - CHOOSE ANOTHER" :
          project_result ? "LOAD FAILED - CURRENT KEPT" : "HOME BACK   HOME+SAVE UNDO", 1,
-         project_result ? AMBER : DIM, BACK);
+         project_result ? AMBER : HINT, BACK);
 }
 static __attribute__((noinline)) void name_draw(void)
 {
@@ -1161,10 +1179,10 @@ static __attribute__((noinline)) void name_draw(void)
     if (cache->title_cache != 1U) {
         cache->title_cache = 1U;
         text(8, 40, "DX7 PATCH NAME", 1, TEXT, BACK);
-        text(8, 120, "SELECT CURSOR  K1 LETTER", 1, TEXT, BACK);
-        text(8, 145, "SAVE STORES WITH PROJECT", 1, DIM, BACK);
+        text(8, 120, "SELECT CURSOR  K1 LETTER", 1, HINT_TEXT, BACK);
+        text(8, 145, "SAVE STORES WITH PROJECT", 1, HINT, BACK);
         text(8, 171, "WEB IMPORT / EXPORT .SYX", 1, DIM, BACK);
-        text(8, 225, "HOME EXIT  EDIT SOUND", 1, DIM, BACK);
+        text(8, 225, "HOME EXIT  EDIT SOUND", 1, HINT, BACK);
     }
     paint_fill(8, 76, 120, 19, BACK);
     char name[11];
@@ -1310,11 +1328,11 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
     if (visible == SOURCE) {
         text(8, 42, "SELECT SOUND SOURCE", 1, TEXT, BACK);
         text(8, 78, source_names[source_preview], 2, ACCENT, BACK);
-        text(8, 120, "SAVE APPLY  HOME CANCEL", 1, TEXT, BACK);
+        text(8, 120, "SAVE APPLY  HOME CANCEL", 1, HINT_TEXT, BACK);
         text(8, 148, "NEW SOURCE RESETS ITS TIMBRE", 1, DIM, BACK);
         text(8, 165, "DRUM / PITCH CHANGE CLEARS STEPS", 1, AMBER, BACK);
-        text(8, 196, source_result ? "NOT ENOUGH MEMORY - RETRY" : "UNDO IN HOLD SEQ MENU", 1, source_result ? AMBER : DIM, BACK);
-        text(8, 231, "ALGO / K2 CHOOSE  SAVE APPLY", 1, DIM, BACK);
+        text(8, 196, source_result ? "NOT ENOUGH MEMORY - RETRY" : "UNDO IN HOLD SEQ MENU", 1, source_result ? AMBER : HINT, BACK);
+        text(8, 231, "ALGO / K2 CHOOSE  SAVE APPLY", 1, HINT, BACK);
     } else if (visible == ACTIONS) {
         if (action_confirm) text(8, 38, "REPLACE PATTERN DATA?", 1, AMBER, BACK);
         else {
@@ -1331,14 +1349,14 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
             paint_fill(6, y, 228, 17, bg);
             text(10, y + 5, actions[at], 1, at == action ? ACCENT : DIM, bg);
         }
-        text(8, 213, notice ? notice : "SELECT ACTION  SAVE EXECUTE", 1, TEXT, BACK);
-        text(8, 231, action_confirm ? "SAVE CONFIRM   HOME CANCEL" : "PRESETS STEP  OCT PAGE  SAVE DO", 1, DIM, BACK);
+        text(8, 213, notice ? notice : "SELECT ACTION  SAVE EXECUTE", 1, notice ? TEXT : HINT_TEXT, BACK);
+        text(8, 231, action_confirm ? "SAVE CONFIRM   HOME CANCEL" : "PRESETS STEP  OCT PAGE  SAVE DO", 1, HINT, BACK);
     } else if (visible == ARP_EDIT) {
         text(8, 40, "ARPEGGIATOR", 2, ACCENT, BACK);
         text(184, 40, "T", 2, colors[track], BACK);
         number(198, 40, track + 1, 1, 2, colors[track], BACK);
         text(8, 72, !groove_arp_enabled(track) ? "OFF - TAP ARP TO ENABLE" : groove_arp_setting(track, 5) ? "ON - HOLD LATCHES YOUR CHORD" : "ON - HOLD KEYS TO PLAY", 1, TEXT, BACK);
-        text(8, 96, "SELECT TRACK  K1-K4 ADJUST", 1, DIM, BACK);
+        text(8, 96, "SELECT TRACK  K1-K4 ADJUST", 1, HINT, BACK);
         text(8, 118, "RATE FOLLOWS BPM / MIDI CLOCK", 1, DIM, BACK);
         text(8, 140, arp_page ? "RELEASE ALL KEYS FOR A NEW CHORD" : groove_pad_count(track) ? "DRUMS: RANGE / GATE UNAVAILABLE" : "UP / DOWN / UP-DOWN / RANDOM", 1, DIM, BACK);
         text(8, 162, "SETTINGS SAVED WITH PROJECT", 1, DIM, BACK);
@@ -1359,7 +1377,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
             knob(1, "HOLD", groove_arp_setting(track, 5) ? "ON" : "OFF", colors[1]);
             knob(2, "-", "--", colors[2]); knob(3, "-", "--", colors[3]);
         }
-        text(8, 231, notice ? notice : "ARP ON/OFF   HOME BACK", 1, DIM, BACK);
+        text(8, 231, notice ? notice : "ARP ON/OFF   HOME BACK", 1, HINT, BACK);
     } else {
         text(8, 40, "DX7 QUICK EDIT", 2, ACCENT, BACK);
         char name[11]; memcpy(name, frame_patch + 145, 10); name[10] = 0;
@@ -1367,14 +1385,14 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         text(26 + 3 * (CELL_W - 6), 76, "/128", 1, DIM, BACK);
         text(56 + 7 * (CELL_W - 6), 76, frame_views[track].modified ? "*" : " ", 1, AMBER, BACK);
         text(70, 72, name, 2, TEXT, BACK);
-        text(8, 102, "PRESETS SELECT VOICE", 1, TEXT, BACK);
-        text(8, 126, "HOLD EDIT OPERATOR PARAMETERS", 1, DIM, BACK);
-        text(8, 148, "ENV ENVELOPE    LFO MODULATION", 1, DIM, BACK);
-        text(8, 170, "SEL SCALING     KEYS PLAY", 1, DIM, BACK);
+        text(8, 102, "PRESETS SELECT VOICE", 1, HINT_TEXT, BACK);
+        text(8, 126, "HOLD EDIT OPERATOR PARAMETERS", 1, HINT, BACK);
+        text(8, 148, "ENV ENVELOPE    LFO MODULATION", 1, HINT, BACK);
+        text(8, 170, "SEL SCALING     KEYS PLAY", 1, HINT, BACK);
         static const char *const labels[] = {"ALGORITHM", "FEEDBACK", "TRANSPOSE", "LEVEL"};
         int values[] = {frame_patch[134] + 1, frame_patch[135], (int)frame_patch[144] - 24, frame_views[track].volume};
         for (unsigned i = 0; i < 4; ++i) { char value[12]; decimal(value, values[i], 1); knob(i, labels[i], value, colors[i]); }
-        text(8, 231, "EDIT BACK  HOLD EDIT MORE", 1, DIM, BACK);
+        text(8, 231, "EDIT BACK  HOLD EDIT MORE", 1, HINT, BACK);
     }
 }
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
@@ -1438,7 +1456,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         effects_draw();
         if (cache->hint_cache != 1U) {
             cache->hint_cache = 1U;
-            text(8, 231, "SELECT TRACK  PRESETS PAGE", 1, DIM, BACK);
+            text(8, 231, "SELECT TRACK  PRESETS PAGE", 1, HINT, BACK);
         }
         return;
     }
@@ -1469,7 +1487,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             cache->seq_cache = strip;
             paint_fill(0, 184, 240, 11, BACK);
             text(8, 186, parameter ? groove_lock_parameter_name(track, parameter - 1) : seq_pages[seq_page], 1, ACCENT, BACK);
-            if (!parameter) text(174, 186, "ALGO PAGE", 1, DIM, BACK);
+            if (!parameter) text(174, 186, "ALGO PAGE", 1, HINT, BACK);
         }
     }
     for (unsigned col = 0; col < 4; ++col) {
@@ -1612,7 +1630,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
     if (hint_sig != cache->hint_cache) {
         cache->hint_cache = hint_sig;
         paint_fill(6, 231, LINE_W + 2, CELL_H, BACK);
-        text(6, 231, hint, 1, DIM, BACK);
+        text(6, 231, hint, 1, HINT, BACK);
     }
 }
 static void draw_page(const struct fm1_ble_status *ble)
