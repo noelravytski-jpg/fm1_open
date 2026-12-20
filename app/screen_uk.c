@@ -1585,13 +1585,13 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             else { static const char *const sources[] = {"ABTO", "USB", "BLE", "DIN"}; strcpy(value, sources[groove_midi_setting(track,6)]); }
         } else if (visible == STEPS && seq_page == 7) {
             static const char *const roles[] = {"\206B\207\216A\210H", "PLAY", "B\207MK"};
-            label = col == 0 ? "PO\211\221" : col == 1 ? "KAH BX" : "";
+            label = col == 0 ? "PO\211\221" : col == 1 ? "KAH\211 BX" : "";
             if (!col) strcpy(value,roles[groove_track_role(track)]);
             else if (col == 1) decimal(value,groove_midi_input_channel(track)+1,1);
             else value[0] = 0;
         } else if (visible == STEPS && seq_page >= 5) {
             static const uint8_t parameters[2][4] = {{0,1,2,4},{3,5,7,8}};
-            static const char *const labels[2][4] = {{"SEQ/ARP", "KAH B\207X", "\212OPT B\207X", "K\211AB B\207X"}, {"\211OKA\211", "C\207HX B\207X", "THRU BX", "THRU B\207X"}};
+            static const char *const labels[2][4] = {{"SEQ/ARP", "KAH\211 B\207X", "\212OPT B\207X", "K\211AB B\207X"}, {"\211OKA\211", "C\207HX B\207X", "THRU BX", "THRU B\207X"}};
             static const char *const modes[] = {"\211OKA\211", "O\202\207\204BA", "MIDI"};
             static const char *const ports[] = {"B\207MK", "DIN", "USB", "DIN+USB", "BLE", "DIN+BLE", "USB+BLE", "BCI"};
             static const char *const sources[] = {"DIN", "USB", "BLE"};
