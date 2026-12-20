@@ -1583,7 +1583,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             else
                 tone_label(parameter, patch[parameter], p, value);
         } else if (visible == FM_ENV) {
-            static const char *const labels[] = {"ATAKA", "C\212A\204", "C\213CTE\210H", "\206AT\213X"};
+            static const char *const labels[] = {"ATAKA", "C\212A\204", "PIBEH\221", "\206AT\213X"};
             label = labels[col];
             decimal(value, controls.envelope[col], 1);
             strcat(value, "%");
