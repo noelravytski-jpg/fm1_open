@@ -813,7 +813,7 @@
   // names are kept verbatim; no blanket replacement of user data is performed.
   const patterns=[
     [/^已保存到仿真独立音色库的音色 (\d+)。$/,m=>`Saved to simulator voice library position ${m[1]}.`],
-    [/^已载入 (.+)。$/,m=>`Loaded ${m[1]}.`],
+    [/^已载入 ([^。]+)。$/,m=>`Loaded ${m[1]}.`],
     [/^当前槽最多可放 ([\d.]+) 秒；写入会自动导入当前选段。$/,m=>`This slot can hold up to ${m[1]} seconds. Writing automatically imports the current selection.`],
     [/^已替换网页采样库中的槽 (\d+)。尚未写入设备。$/,m=>`Browser sample slot ${m[1]} replaced. The device has not changed.`],
     [/^设备固件不同；如需迁移，请开启强制烧录并确认风险：(.+)$/,m=>`Different firmware detected. Enable Force flash and confirm the risks to migrate: ${m[1]}`],

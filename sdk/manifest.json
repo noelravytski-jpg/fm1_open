@@ -5,7 +5,7 @@
     "library_format":  "Native archives: ELF32 PI32v2, no LLVM bitcode or DWARF.",
     "files":  {
                   "sdk/Build.ps1":  "1594d495874c7d6a57506db82ebfb9ebc580f794ce446bc20e2ca5f8a0ed5ab6",
-                  "sdk/I18n.js":  "cbf3142e46c372b05ffef969a96c71904f7769d3cc2381c19d9e0e91e4a8f2f4",
+                  "sdk/I18n.js":  "cf7653388e9ea0412a53f3ad97dcc601ae38af157c6d7e38c4ea681ec3d2a452",
                   "sdk/Package.cs":  "1073026536b64f0d90a60f1a4229703a7fd8d2eaefee2310d8161a4dabdbe2dd",
                   "sdk/Samples.js":  "2bc3e5b6cbb7d5ddc01f22389ce034a1abed4f78e2ea5a1c6cd2fc925a68fc2b",
                   "sdk/Simulator.js":  "d09a4e91f438585077c94ebeb56bf4dd930e4abcd6a6a47e558abac8b19ef412",

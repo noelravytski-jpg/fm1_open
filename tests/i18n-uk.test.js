@@ -55,9 +55,9 @@ test('every number pattern has a Ukrainian formatter', () => {
 
 // One sample per number pattern, with the Ukrainian text written out by hand, so a
 // formatter that says the opposite («зменшити» for increase) or loses a number fails.
-// Pattern 22 («已载入 X。播放状态保留…») is never reached: pattern 1 (^已载入 (.+)。$) matches
-// the same text first, in English too. Its formatter is checked directly below.
-const SHADOWED = [22];
+// Pattern 1 stops at the first «。», so the longer «已载入 X。播放状态保留…» reaches pattern 22
+// instead of showing «Loaded X。播放状态保留…» with a Chinese tail. Empty: every pattern is reachable.
+const SHADOWED = [];
 const SAMPLES = [
   ['已保存到仿真独立音色库的音色 5。', 'Звук збережено в бібліотеку симулятора, позиція 5.'],
   ['已载入 BASS 1。', 'Завантажено: BASS 1.'],
@@ -81,7 +81,7 @@ const SAMPLES = [
   ['REC（Shift 点击或右击可锁定按住）', 'REC (Shift + клік або правий клік — утримувати)'],
   ['音符／步 12', 'Нота / крок 12'],
   ['已打开已取消；用面板旋钮调整，HOME 返回。', 'Відкрито: Скасовано. Змінюйте ручками панелі, HOME — назад.'],
-  null,
+  ['已载入 PIANO。播放状态保留；EDIT 调当前轨音色，保存项目保留修改。', 'Завантажено: PIANO. Відтворення не зупинилося. EDIT змінює звук доріжки; щоб зміни лишилися, збережіть проєкт.'],
   ['将替换仿真工作区项目，继续吗？', 'Замінити проєкт у робочій області браузера і продовжити?'],
   ['采样槽 9 无效', 'Комірка семпла 9 недійсна'],
   ['2 · KICK · 0.75 秒', '2 · KICK · 0,75 с'],
@@ -106,12 +106,10 @@ test('every number pattern turns its sample into the Ukrainian text written here
   });
 });
 
-test('the unreachable pattern 22 still has the right Ukrainian text', () => {
-  const zh = '已载入 PIANO。播放状态保留；EDIT 调当前轨音色，保存项目保留修改。';
-  assert.equal(I.patterns.findIndex(([p]) => p.test(zh)), 1, 'pattern 22 is reachable now: move it into SAMPLES');
-  const m = zh.match(I.patterns[22][0]);
-  assert.equal(I.patternsUk[22](m, s => I.t(s, 'uk')),
-    'Завантажено: PIANO. Відтворення не зупинилося. EDIT змінює звук доріжки; щоб зміни лишилися, збережіть проєкт.');
+test('a loaded sound with the playback note shows no Chinese tail', () => {
+  const zh = '已载入 PIANO 1。播放状态保留；EDIT 调当前轨音色，保存项目保留修改。';
+  assert.equal(I.t(zh, 'en'), 'Loaded PIANO 1. Playback state preserved. EDIT changes the track sound; save the project to keep edits.');
+  assert.doesNotMatch(I.t(zh, 'uk'), /[\u3000-\u9fff]/);
 });
 
 // Boundaries of the Ukrainian plural rule (card «Аналіз граничних значень», 06 Brookshear, p. 421).
