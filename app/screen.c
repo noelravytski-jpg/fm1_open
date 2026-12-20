@@ -20,8 +20,10 @@ enum { HEAD_STATE = 78, HEAD_STEP = 113, HEAD_SLASH = 127, HEAD_LENGTH = 134, HE
 #define HEAD_EDIT "EDIT"
 /* The track name has room for 7 wider letters before the step cells at x = 80. */
 #define PSG_NOISE "PSG NOI"
-/* HOME title: only the version after a 12-letter project name, one letter apart (Noel, 17.12.2026). */
-#define HOME_RELEASE FM1_RELEASE_VERSION
+/* HOME title: only our own number after a 12-letter project name, one letter
+ * apart; there is no room for V14 too. The start screen shows both (Noel, 20.12.2026). */
+#define HOME_RELEASE "UKR-" FM1_UK_BUILD
+#define BOOT_RELEASE FM1_RELEASE_VERSION " " HOME_RELEASE
 enum { HOME_RELEASE_X = 99 };
 #else
 enum { CELL_W = 6, CELL_H = 7, LINE_W = 224 };
@@ -29,6 +31,7 @@ enum { HEAD_STATE = 80, HEAD_STEP = 110, HEAD_SLASH = 122, HEAD_LENGTH = 128, HE
 #define HEAD_EDIT "EDIT  "
 #define PSG_NOISE "PSG NOIS"
 #define HOME_RELEASE "OPEN " FM1_RELEASE_VERSION
+#define BOOT_RELEASE FM1_RELEASE_VERSION
 enum { HOME_RELEASE_X = 86 };
 #endif
 enum {
@@ -1466,8 +1469,8 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
         cache->title_cache = 0;
         text(86, 48, "FM1", 4, TEXT, BACK);
         text(81, 98, "OFFICIAL OPEN", 1, ACCENT, BACK);
-        text((240 - 12 * (sizeof FM1_RELEASE_VERSION - 1)) / 2, 120,
-             FM1_RELEASE_VERSION, 2, TEXT, BACK);
+        text((240 - 12 * (sizeof BOOT_RELEASE - 1)) / 2, 120,
+             BOOT_RELEASE, 2, TEXT, BACK);
         text(102, 208, "M-VAVE", 1, DIM, BACK);
     }
     if (cache->middle_cache == boot_phase) return;

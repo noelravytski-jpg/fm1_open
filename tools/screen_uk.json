@@ -2191,6 +2191,11 @@
   "max": 8
  },
  {
+  "en": "UKR-",
+  "uk": "УКР-",
+  "max": 4
+ },
+ {
   "en": "UNAVAILABLE / CHORD OR LOCK FULL",
   "uk": "НЕДОСТУПНО АБО НЕМАЄ МІСЦЯ",
   "max": 32
