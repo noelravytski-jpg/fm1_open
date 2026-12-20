@@ -285,6 +285,17 @@ static uint32_t seq_ms;
 static unsigned arp_down, arp_long;
 static uint32_t arp_ms;
 static char project_stored[13];
+#if FM1_LANG_UK
+/* A project nobody has named is stored as UNTITLED, also for Workshop and the
+ * English firmware. Only its display is translated; the name editor shows the
+ * stored letters, because it changes them one by one. (Noel, 20.12.2026) */
+static const char *shown_name(const char *name)
+{
+    return memcmp(name, "UNTITLED    ", 12) ? name : "UNTITLED";
+}
+#else
+#define shown_name(name) (name)
+#endif
 static int project_stored_result;
 static uint32_t project_drawn_revision;
 static void project_refresh(void)
@@ -595,7 +606,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
     if (title != cache->title_cache) {
         cache->title_cache = title;
         paint_fill(0, 32, 240, 13, BACK);
-        text(8, 35, project_name, 1, ACCENT, BACK);
+        text(8, 35, shown_name(project_name), 1, ACCENT, BACK);
         text(HOME_RELEASE_X, 35, HOME_RELEASE, 1, DIM, BACK);
         text(146 + 2 * (CELL_W - 6), 35, step_follow ? "PAGE" : "STEP", 1, DIM, BACK);
         number(178, 35, step_follow ? first + 1 : cursor + 1, 2, 1, TEXT, BACK);
@@ -1141,7 +1152,7 @@ static __attribute__((noinline)) void project_draw(void)
         text(8, 40, "USER", 1, DIM, BACK);
         number(38, 40, project_slot + 1, 2, 1, ACCENT, BACK);
         text(52, 40, "/16", 1, DIM, BACK);
-        text(78, 40, project_stored_result < 0 ? "READ ERROR" : project_stored, 1, TEXT, BACK);
+        text(78, 40, project_stored_result < 0 ? "READ ERROR" : shown_name(project_stored), 1, TEXT, BACK);
     }
     sig = signature(name_cursor, name, 12);
     if (cache->middle_cache != sig) {
@@ -1190,7 +1201,7 @@ static __attribute__((noinline)) void preset_draw(void)
     text(8, 42, preset_bank ? "FACTORY PRESETS" : "USER PROJECTS", 1, DIM, BACK);
     number(8, 65, preset_slot + 1, 2, 2, ACCENT, BACK);
     text(38, 65, "/16", 2, DIM, BACK);
-    text(8, 97, project_stored_result < 0 ? "READ ERROR" : project_stored, 2, TEXT, BACK);
+    text(8, 97, project_stored_result < 0 ? "READ ERROR" : shown_name(project_stored), 2, TEXT, BACK);
     text(8, 127, "SELECT / PRESETS LOAD", 1, HINT_TEXT, BACK);
     text(8, 148, "PLAY LOAD + RUN   SAVE PROJECT", 1, HINT_TEXT, BACK);
     text(8, 170, "WHITE KEYS 1-16 LOAD DIRECTLY", 1, DIM, BACK);

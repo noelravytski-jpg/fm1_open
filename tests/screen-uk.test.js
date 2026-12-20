@@ -407,3 +407,30 @@ int main(void) {
   }
   assert.match(execFileSync(out, { encoding: 'utf8' }), /^ok draw entries/);
 });
+
+// An unnamed project reads «БЕЗ НАЗВИ»; a name somebody gave stays as it is (Noel, 20.12.2026).
+test('only the untouched default project name is translated', t => {
+  const cc = process.env.CC || 'cc', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fm1_name_'));
+  const from = UK.indexOf('static const char *shown_name('), end = UK.indexOf('\n}\n', from) + 3;
+  assert.ok(from > 0, 'shown_name missing');
+  const file = path.join(dir, 'name.c'), out = path.join(dir, 'name.exe');
+  fs.writeFileSync(file, `#include <stdio.h>\n#include <string.h>\n${UK.slice(from, end)}
+int main(void) {
+  const char *const own[] = {"SNTITLED    ", "UNTITLED 2  ", "TEST FLASH C", "            "};
+  for (unsigned i = 0; i < 4; ++i) if (shown_name(own[i]) != own[i]) return 1;
+  for (const char *s = shown_name("UNTITLED    "); *s; ++s) printf("%02x", (unsigned char)*s);
+  return 0;
+}
+`);
+  try {
+    execFileSync(cc, ['-std=c11', '-w', file, '-o', out], { stdio: 'pipe' });
+  } catch (error) {
+    if (error.code === 'ENOENT') return t.skip(`no C compiler (${cc})`);
+    throw new Error(String(error.stderr || error));
+  }
+  const shown = Buffer.from(execFileSync(out, { encoding: 'utf8' }), 'hex').toString('latin1');
+  assert.notEqual(shown, 'UNTITLED');
+  assert.equal(shown.length, 'БЕЗ НАЗВИ'.length);
+  for (const call of ['shown_name(project_name), 1', 'shown_name(project_stored), 1', 'shown_name(project_stored), 2'])
+    assert.ok(UK.includes(call), `${call} is not drawn through shown_name`);
+});
