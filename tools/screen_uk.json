@@ -11,8 +11,8 @@
  },
  {
   "en": "2/2 SWING / HOLD  ALGO PAGE",
-  "uk": "2/2 СВІНГ/HOLD  ALGO НАЗАД",
-  "max": 27
+  "uk": "2/2 СВІНГ/ТРИМАТИ  ALGO НАЗАД",
+  "max": 32
  },
  {
   "en": "2/8 STEP DETAILS",
@@ -112,6 +112,31 @@
   "max": 10
  },
  {
+  "en": "ACCDEC",
+  "uk": "СП АКЦ",
+  "max": 7
+ },
+ {
+  "en": "ACCENT",
+  "uk": "АКЦЕНТ",
+  "max": 7
+ },
+ {
+  "en": "ADSR OFF",
+  "uk": "ADSR ВИМК",
+  "max": 16
+ },
+ {
+  "en": "ADSR ON",
+  "uk": "ADSR УВІМК",
+  "max": 16
+ },
+ {
+  "en": "ALG",
+  "uk": "АЛГ",
+  "max": 3
+ },
+ {
   "en": "ALGO / K2 CHOOSE  SAVE APPLY",
   "uk": "ALGO / K2 ВИБІР  SAVE ОК",
   "max": 28,
@@ -145,6 +170,11 @@
   "max": 7
  },
  {
+  "en": "AMD",
+  "uk": "ГЛ ГУЧН",
+  "max": 7
+ },
+ {
   "en": "AMP ENV",
   "uk": "ENV ГУЧ",
   "max": 7
@@ -161,17 +191,17 @@
  },
  {
   "en": "ARP OFF / LIVE KEYS",
-  "uk": "ARP OFF / ЖИВІ КЛАВІШІ",
+  "uk": "ARP ВИМК / ЖИВІ КЛАВІШІ",
   "max": 32
  },
  {
   "en": "ARP ON / HOLD ARP FOR SETTINGS",
-  "uk": "ARP ON / ЗАТИСНИ ARP: НАЛАШТ",
+  "uk": "ARP УВІМК / ЗАТИСНИ ARP: НАЛАШТ",
   "max": 32
  },
  {
   "en": "ARP ON/OFF   HOME BACK",
-  "uk": "ARP ON/OFF   HOME НАЗАД",
+  "uk": "ARP УВІМК/ВИМК   HOME НАЗАД",
   "max": 32,
   "keys": [
    "ARP",
@@ -200,8 +230,8 @@
  },
  {
   "en": "AUDIO OFF",
-  "uk": "АУДІО OFF",
-  "max": 9
+  "uk": "АУДІО ВИМК",
+  "max": 32
  },
  {
   "en": "AUDIO OVERLOAD - REDUCE VOICES",
@@ -240,8 +270,18 @@
  },
  {
   "en": "BLUETOOTH / CLOCK",
-  "uk": "BLUETOOTH / CLOCK",
-  "max": 17
+  "uk": "BLUETOOTH / СИНХР",
+  "max": 30
+ },
+ {
+  "en": "BLUETOOTH OFF",
+  "uk": "BLUETOOTH ВИМК",
+  "max": 32
+ },
+ {
+  "en": "BOTH",
+  "uk": "ОБИДВА",
+  "max": 8
  },
  {
   "en": "BREAKPT",
@@ -249,9 +289,19 @@
   "max": 7
  },
  {
+  "en": "BRIGHT",
+  "uk": "ЯСКР",
+  "max": 7
+ },
+ {
   "en": "BUSY - RETRY",
   "uk": "ЗАЙНЯТО",
   "max": 12
+ },
+ {
+  "en": "CHOKE",
+  "uk": "ЗАГЛУШ",
+  "max": 7
  },
  {
   "en": "CHORD",
@@ -309,9 +359,19 @@
   "max": 10
  },
  {
+  "en": "CLK IN",
+  "uk": "СИНХ ВХ",
+  "max": 8
+ },
+ {
+  "en": "CLK OUT",
+  "uk": "СИНХ ВИХ",
+  "max": 8
+ },
+ {
   "en": "CLOCK",
-  "uk": "CLOCK",
-  "max": 5
+  "uk": "СИНХР",
+  "max": 7
  },
  {
   "en": "COARSE",
@@ -384,6 +444,11 @@
   "max": 6
  },
  {
+  "en": "CUTOFF",
+  "uk": "ЗРІЗ",
+  "max": 7
+ },
+ {
   "en": "DECAY",
   "uk": "СПАД",
   "max": 5
@@ -405,8 +470,8 @@
  },
  {
   "en": "DEPTH 0 = OFF",
-  "uk": "ГЛИБ 0 = OFF",
-  "max": 13
+  "uk": "ГЛИБ 0 = ВИМК",
+  "max": 32
  },
  {
   "en": "DETUNE",
@@ -429,9 +494,19 @@
   "max": 13
  },
  {
+  "en": "DIST",
+  "uk": "СПОТВ",
+  "max": 7
+ },
+ {
   "en": "DIVISION",
   "uk": "ЧАСТКА",
   "max": 8
+ },
+ {
+  "en": "DLY",
+  "uk": "ЛУНА",
+  "max": 7
  },
  {
   "en": "DLY SEND",
@@ -454,9 +529,19 @@
   "max": 4
  },
  {
+  "en": "DRIVE",
+  "uk": "ДРАЙВ",
+  "max": 7
+ },
+ {
   "en": "DRIVE / SLIDE",
   "uk": "ДРАЙВ / СЛАЙД",
   "max": 13
+ },
+ {
+  "en": "DRUM",
+  "uk": "ЗВУК",
+  "max": 7
  },
  {
   "en": "DRUM / PITCH CHANGE CLEARS STEPS",
@@ -467,6 +552,11 @@
   "en": "DRUMS: RANGE / GATE UNAVAILABLE",
   "uk": "УДАРНІ: ДІАПАЗОН/ДОВЖ НЕМАЄ",
   "max": 32
+ },
+ {
+  "en": "DRVTYP",
+  "uk": "ТИП ДР",
+  "max": 7
  },
  {
   "en": "DX7 PATCH NAME",
@@ -528,6 +618,11 @@
   "max": 11
  },
  {
+  "en": "ENVMOD",
+  "uk": "ГЛ ENV",
+  "max": 7
+ },
+ {
   "en": "ERROR",
   "uk": "ЗБІЙ",
   "max": 5
@@ -551,13 +646,18 @@
   ]
  },
  {
+  "en": "FB",
+  "uk": "ЗВ",
+  "max": 2
+ },
+ {
   "en": "FDBACK",
-  "uk": "FDBACK",
-  "max": 6
+  "uk": "ЗВОРОТ",
+  "max": 7
  },
  {
   "en": "FEEDBACK",
-  "uk": "FEEDBACK",
+  "uk": "ЗВОРОТ",
   "max": 8
  },
  {
@@ -625,8 +725,18 @@
  },
  {
   "en": "HIGH RATE = FAST   L3 HOLDS",
-  "uk": "RATE ВИЩЕ=ШВИДШЕ  L3 ТРИМАЄ",
-  "max": 27
+  "uk": "R БІЛЬШЕ=ШВИДШЕ  L3 ТРИМАЄ",
+  "max": 32
+ },
+ {
+  "en": "HIT",
+  "uk": "УДАР",
+  "max": 4
+ },
+ {
+  "en": "HOLD",
+  "uk": "ТРИМАТИ",
+  "max": 7
  },
  {
   "en": "HOLD EDIT MORE  SELECT TRACK",
@@ -673,9 +783,14 @@
   ]
  },
  {
+  "en": "IDLE",
+  "uk": "НЕАКТИВНО",
+  "max": 32
+ },
+ {
   "en": "IN CH",
-  "uk": "IN CH",
-  "max": 5
+  "uk": "КАН ВХ",
+  "max": 7
  },
  {
   "en": "INVALID PROJECT",
@@ -701,8 +816,8 @@
  },
  {
   "en": "K1 RATE    K2 DEPTH",
-  "uk": "K1 RATE  K2 ГЛИБИНА",
-  "max": 19,
+  "uk": "K1 ШВИДКІСТЬ  K2 ГЛИБИНА",
+  "max": 32,
   "keys": [
    "K1",
    "K2"
@@ -720,8 +835,8 @@
  },
  {
   "en": "K3 TARGET  K4 WAVE",
-  "uk": "K3 ЦІЛЬ    K4 WAVE",
-  "max": 18,
+  "uk": "K3 ЦІЛЬ  K4 ХВИЛЯ",
+  "max": 32,
   "keys": [
    "K3",
    "K4"
@@ -729,28 +844,28 @@
  },
  {
   "en": "K4 CLOCK",
-  "uk": "K4 CLOCK",
-  "max": 8
+  "uk": "K4 СИНХР",
+  "max": 16
  },
  {
   "en": "KEY OUT",
-  "uk": "KEY OUT",
-  "max": 7
- },
- {
-  "en": "KEY SYNC",
-  "uk": "KEY SYNC",
+  "uk": "КЛАВ ВИХ",
   "max": 8
  },
  {
+  "en": "KEY SYNC",
+  "uk": "СИНХ КЛАВ",
+  "max": 15
+ },
+ {
   "en": "KEY SYNC OFF",
-  "uk": "KEY SYNC OFF",
-  "max": 12
+  "uk": "СИНХ КЛАВ ВИМК",
+  "max": 16
  },
  {
   "en": "KEY SYNC ON",
-  "uk": "KEY SYNC ON",
-  "max": 11
+  "uk": "СИНХ КЛАВ УВІМК",
+  "max": 16
  },
  {
   "en": "KEYS 1-8 MUTE  9-16 SOLO",
@@ -872,13 +987,13 @@
  },
  {
   "en": "LFO SYNC",
-  "uk": "LFO SYNC",
+  "uk": "СИНХ LFO",
   "max": 8
  },
  {
   "en": "LFO WAVE",
-  "uk": "LFO WAVE",
-  "max": 8
+  "uk": "ХВИЛЯ LFO",
+  "max": 16
  },
  {
   "en": "LINK LOST",
@@ -942,6 +1057,11 @@
   "max": 32
  },
  {
+  "en": "MIDI OFF",
+  "uk": "MIDI ВИМК",
+  "max": 32
+ },
+ {
   "en": "MIDI OUT FULL - NOTES RESET",
   "uk": "MIDI OUT ПОВНИЙ - НОТИ СКИНУТО",
   "max": 32
@@ -968,13 +1088,23 @@
  },
  {
   "en": "MODULATION ON",
-  "uk": "МОДУЛЯЦІЯ ON",
-  "max": 13
+  "uk": "МОДУЛЯЦІЯ УВІМК",
+  "max": 32
+ },
+ {
+  "en": "MONO",
+  "uk": "МОНО",
+  "max": 6
  },
  {
   "en": "MONO SLIDE  MONO/POLY KEYS",
-  "uk": "MONO SLIDE  MONO/POLY КЛАВ",
-  "max": 26
+  "uk": "МОНО СЛАЙД  МОНО/ПОЛІ КЛАВ",
+  "max": 32
+ },
+ {
+  "en": "MS",
+  "uk": "МС",
+  "max": 2
  },
  {
   "en": "MUTE",
@@ -1008,6 +1138,16 @@
   ]
  },
  {
+  "en": "NOISE",
+  "uk": "ШУМ",
+  "max": 7
+ },
+ {
+  "en": "NORMAL",
+  "uk": "ЗВИЧАЙН",
+  "max": 8
+ },
+ {
   "en": "NOT BLE MIDI",
   "uk": "НЕ BLE MIDI",
   "max": 12
@@ -1038,9 +1178,19 @@
   "max": 32
  },
  {
+  "en": "OFF",
+  "uk": "ВИМК",
+  "max": 4
+ },
+ {
   "en": "OFF - TAP ARP TO ENABLE",
   "uk": "ВИМКНЕНО: НАТИСНИ ARP",
   "max": 32
+ },
+ {
+  "en": "ON",
+  "uk": "УВІМ",
+  "max": 4
  },
  {
   "en": "ON - HOLD KEYS TO PLAY",
@@ -1062,42 +1212,42 @@
  },
  {
   "en": "OP LEVELS",
-  "uk": "OP LEVELS",
-  "max": 9
+  "uk": "РІВНІ OP",
+  "max": 16
  },
  {
   "en": "OP RATES",
-  "uk": "OP RATES",
-  "max": 8
+  "uk": "ШВИДКІСТЬ OP",
+  "max": 16
  },
  {
   "en": "OSC SYNC",
-  "uk": "OSC SYNC",
+  "uk": "СИНХ ГЕН",
   "max": 8
  },
  {
   "en": "OSCILLATOR / LEVEL",
-  "uk": "OSC / LEVEL",
+  "uk": "ГЕНЕРАТОР / ГУЧН",
   "max": 18
  },
  {
   "en": "OUT",
-  "uk": "OUT",
+  "uk": "ВИХ",
   "max": 3
  },
  {
   "en": "OUT CH",
-  "uk": "OUT CH",
-  "max": 6
+  "uk": "КАН ВИХ",
+  "max": 7
  },
  {
   "en": "OUT LVL",
-  "uk": "OUT LVL",
+  "uk": "РІВЕНЬ",
   "max": 7
  },
  {
   "en": "OUT PORT",
-  "uk": "OUT PORT",
+  "uk": "ПОРТ ВИХ",
   "max": 8
  },
  {
@@ -1141,6 +1291,11 @@
   "max": 32
  },
  {
+  "en": "PAN",
+  "uk": "ПАНОР",
+  "max": 7
+ },
+ {
   "en": "PARAMETER PAGE",
   "uk": "СТР ПАРАМЕТРІВ",
   "max": 14
@@ -1172,13 +1327,13 @@
  },
  {
   "en": "PITCH LEVELS",
-  "uk": "PITCH LEVELS",
-  "max": 12
+  "uk": "РІВНІ ТОНУ",
+  "max": 16
  },
  {
   "en": "PITCH RATES",
-  "uk": "PITCH RATES",
-  "max": 11
+  "uk": "ШВИДКІСТЬ ТОНУ",
+  "max": 16
  },
  {
   "en": "PLAY LOAD + RUN   SAVE PROJECT",
@@ -1195,9 +1350,29 @@
   "max": 11
  },
  {
+  "en": "PM SENS",
+  "uk": "ЧУТ ТОН",
+  "max": 7
+ },
+ {
+  "en": "PMD",
+  "uk": "ГЛ ТОНУ",
+  "max": 7
+ },
+ {
+  "en": "POLY",
+  "uk": "ПОЛІ",
+  "max": 6
+ },
+ {
   "en": "POLY 4      MONO/POLY KEYS",
-  "uk": "POLY 4      MONO/POLY КЛАВ",
-  "max": 26
+  "uk": "ПОЛІ 4      МОНО/ПОЛІ КЛАВ",
+  "max": 32
+ },
+ {
+  "en": "POLY 8",
+  "uk": "ПОЛІ 8",
+  "max": 6
  },
  {
   "en": "PRESET LOADED - PLAY TO START",
@@ -1245,7 +1420,7 @@
  },
  {
   "en": "PRESETS ENV ON/OFF  HOME TRACKS",
-  "uk": "PRESETS ENV ON/OFF  HOME ТРЕКИ",
+  "uk": "PRESETS ENV УВІМ/ВИМК HOME ТРЕКИ",
   "max": 32,
   "keys": [
    "PRESETS",
@@ -1340,6 +1515,11 @@
   "max": 32
  },
  {
+  "en": "PSG NOI",
+  "uk": "PSG ШУМ",
+  "max": 7
+ },
+ {
   "en": "PSG STEPS",
   "uk": "PSG КРОКИ",
   "max": 9
@@ -1381,8 +1561,8 @@
  },
  {
   "en": "RATE / LEVEL PREVIEW",
-  "uk": "ПЕРЕГЛЯД RATE/LEVEL",
-  "max": 20
+  "uk": "ПЕРЕГЛЯД ШВИДКОСТІ Й РІВНЯ",
+  "max": 32
  },
  {
   "en": "RATE 1",
@@ -1411,12 +1591,12 @@
  },
  {
   "en": "RATE Hz",
-  "uk": "RATE HZ",
+  "uk": "ШВИД ГЦ",
   "max": 7
  },
  {
   "en": "RATE SC",
-  "uk": "RATE SC",
+  "uk": "ШВ/НОТА",
   "max": 7
  },
  {
@@ -1470,9 +1650,19 @@
   "max": 21
  },
  {
+  "en": "RESO",
+  "uk": "РЕЗОН",
+  "max": 7
+ },
+ {
   "en": "RETURN",
   "uk": "FX ГУЧ",
   "max": 6
+ },
+ {
+  "en": "REV",
+  "uk": "РЕВЕРБ",
+  "max": 7
  },
  {
   "en": "REV SEND",
@@ -1493,6 +1683,16 @@
   "en": "ROLE",
   "uk": "РОЛЬ",
   "max": 4
+ },
+ {
+  "en": "S/H",
+  "uk": "ВИПАДК",
+  "max": 7
+ },
+ {
+  "en": "S/HOLD",
+  "uk": "ВИПАДК",
+  "max": 8
  },
  {
   "en": "SAVE APPLY  HOME CANCEL",
@@ -1551,6 +1751,26 @@
   "en": "SAVING",
   "uk": "ЗБЕРІГАЮ...",
   "max": 11
+ },
+ {
+  "en": "SAW DOWN",
+  "uk": "ПИЛКА ВН",
+  "max": 8
+ },
+ {
+  "en": "SAW UP",
+  "uk": "ПИЛКА ВГ",
+  "max": 8
+ },
+ {
+  "en": "SAWDN",
+  "uk": "ПИЛ ВН",
+  "max": 7
+ },
+ {
+  "en": "SAWUP",
+  "uk": "ПИЛ ВГ",
+  "max": 7
  },
  {
   "en": "SCALING",
@@ -1646,7 +1866,7 @@
  },
  {
   "en": "SENS/OSC",
-  "uk": "ЧУТЛ/OSC",
+  "uk": "ЧУТЛ/ГЕН",
   "max": 8
  },
  {
@@ -1675,14 +1895,34 @@
   "max": 22
  },
  {
+  "en": "SINE",
+  "uk": "СИНУС",
+  "max": 8
+ },
+ {
+  "en": "SLIDE",
+  "uk": "СЛАЙД",
+  "max": 7
+ },
+ {
   "en": "SLOT",
   "uk": "СЛОТ",
   "max": 4
  },
  {
+  "en": "SNAPPY",
+  "uk": "ПРУЖИНА",
+  "max": 7
+ },
+ {
   "en": "SOLO",
   "uk": "СОЛО",
   "max": 4
+ },
+ {
+  "en": "SOUND",
+  "uk": "ЗВУК",
+  "max": 7
  },
  {
   "en": "SOURCE",
@@ -1703,6 +1943,16 @@
   "en": "SPEED",
   "uk": "ШВИДК",
   "max": 7
+ },
+ {
+  "en": "SQR",
+  "uk": "КВАД",
+  "max": 7
+ },
+ {
+  "en": "SQUARE",
+  "uk": "КВАДРАТ",
+  "max": 8
  },
  {
   "en": "STACK BUSY",
@@ -1772,8 +2022,8 @@
  },
  {
   "en": "SWING / HOLD",
-  "uk": "СВІНГ / HOLD",
-  "max": 12
+  "uk": "СВІНГ / ТРИМАТИ",
+  "max": 15
  },
  {
   "en": "SYNC",
@@ -1811,14 +2061,34 @@
   "max": 6
  },
  {
+  "en": "THRU IN",
+  "uk": "THRU ВХ",
+  "max": 8
+ },
+ {
+  "en": "THRU OUT",
+  "uk": "THRU ВИХ",
+  "max": 8
+ },
+ {
+  "en": "TIE",
+  "uk": "ЛІГА",
+  "max": 7
+ },
+ {
   "en": "TIME MS",
-  "uk": "ЧАС MS",
+  "uk": "ЧАС МС",
   "max": 7
  },
  {
   "en": "TIMED OUT",
   "uk": "ЧАС МИНУВ",
   "max": 9
+ },
+ {
+  "en": "TONE",
+  "uk": "ТЕМБР",
+  "max": 7
  },
  {
   "en": "TRACK",
@@ -1896,8 +2166,23 @@
   "max": 9
  },
  {
+  "en": "TRI",
+  "uk": "ТРИК",
+  "max": 7
+ },
+ {
+  "en": "TRIANGLE",
+  "uk": "ТРИКУТНА",
+  "max": 8
+ },
+ {
   "en": "TRK VOL",
   "uk": "ГУЧН",
+  "max": 7
+ },
+ {
+  "en": "TUNE",
+  "uk": "СТРІЙ",
   "max": 7
  },
  {
@@ -1969,6 +2254,16 @@
   "max": 5
  },
  {
+  "en": "VARIATI",
+  "uk": "ВАРІАНТ",
+  "max": 7
+ },
+ {
+  "en": "VEL LPF",
+  "uk": "ФІЛЬТР",
+  "max": 7
+ },
+ {
   "en": "VELOC",
   "uk": "СИЛА",
   "max": 5
@@ -2007,6 +2302,11 @@
   "en": "WAITING FOR DEVICE",
   "uk": "ЧЕКАЮ НА ПРИСТРІЙ",
   "max": 18
+ },
+ {
+  "en": "WAVE",
+  "uk": "ХВИЛЯ",
+  "max": 7
  },
  {
   "en": "WEB IMPORT / EXPORT .SYX",

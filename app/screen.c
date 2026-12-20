@@ -933,6 +933,30 @@ static __attribute__((noinline)) void track_lfo_draw(void)
     }
     text(8, 231, "LFO BACK  HOME TRACKS", 1, HINT, BACK);
 }
+#if FM1_LANG_UK
+/* Knob names of the prebuilt sound engines stay English there, because
+ * tone_parameter() looks them up; only the screen shows a translation. Seven
+ * letters tell them apart, in either case: the drums say Decay, the pluck DECAY.
+ * An unknown name is shown as it is. (Noel, 20.12.2026) */
+static const char *shown_parameter(const char *name)
+{
+    static const char names[][2][8] = {
+        {"Cutoff", "CUTOFF"}, {"Reso", "RESO"}, {"EnvMod", "ENVMOD"}, {"Decay", "DECAY"},
+        {"Accent", "ACCENT"}, {"Wave", "WAVE"}, {"Tune", "TUNE"}, {"Volume", "VOLUME"},
+        {"Drive", "DRIVE"}, {"DrvTyp", "DRVTYP"}, {"Slide", "SLIDE"}, {"AccDec", "ACCDEC"},
+        {"Level", "LEVEL"}, {"Sound", "SOUND"}, {"Dist", "DIST"}, {"Attack", "ATTACK"},
+        {"Tone", "TONE"}, {"Snappy", "SNAPPY"}, {"Choke", "CHOKE"}, {"Length", "LENGTH"},
+        {"Variati", "VARIATI"}, {"Vel LPF", "VEL LPF"}, {"Bright", "BRIGHT"},
+        {"Release", "RELEASE"}, {"Mode", "MODE"}, {"Noise", "NOISE"}, {"Rev", "REV"},
+        {"Dly", "DLY"}, {"Pan", "PAN"}};
+    for (unsigned i = 0; i < sizeof names / sizeof names[0]; ++i)
+        for (unsigned k = 0; !((name[k] ^ names[i][0][k]) & 0xdf); ++k)
+            if (k == 6 || !name[k]) return names[i][1];
+    return name;
+}
+#else
+#define shown_parameter(name) (name)
+#endif
 static void tone_label(unsigned parameter, unsigned value, const fm1_param_t *p, char out[12])
 {
     unsigned type = groove_source_type(track);
@@ -1000,7 +1024,7 @@ static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE
             unsigned y = 78 + i * 24;
             char label[12];
             tone_label(parameter, value, p, label);
-            text(8, y, p->name, 1, DIM, BACK);
+            text(8, y, shown_parameter(p->name), 1, DIM, BACK);
             paint_fill(56, y, 36 + 6 * (CELL_W - 6), CELL_H, BACK);
             text(56, y, label, 1, TEXT, BACK);
             paint_fill(100, y, 132, 8, PANEL);
@@ -1587,7 +1611,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         } else if (visible == TONE_EDIT || (visible == FM_ENV && v->type != GROOVE_DX7)) {
             unsigned parameter = tone_parameter(col);
             const fm1_param_t *p = groove_tone_parameter(track, tone_part(), parameter);
-            label = p ? p->name : "";
+            label = p ? shown_parameter(p->name) : "";
             if (!p)
                 value[0] = 0;
             else

@@ -446,3 +446,44 @@ test('the clock word in the header fits the area that is cleared for it', () => 
     assert.ok([...uk].length * cell <= 32 + 3 * (cell - 6), `${uk} is wider than the cleared area`);
   }
 });
+
+// Names of the prebuilt engines, as their open sources spell them (Noel, 20.12.2026).
+test('every engine knob name has a Ukrainian label that fits under the knob', t => {
+  const cc = process.env.CC || 'cc', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fm1_knob_'));
+  const sources = ['third_party/synth/bass303.c', 'third_party/synth/drum808.c', 'third_party/synth/pluck.c', 'web/synth/psg.c', 'web/synth/sampledrum.c']
+    .map(read).join('\n');
+  const melodic = ['third_party/synth/bass303.c', 'third_party/synth/pluck.c', 'web/synth/psg.c'].map(read).join('\n');
+  const names = [...new Set([...sources.matchAll(/(?:\{|\bP\()"([A-Za-z ]+)",\s*\d/g)].map(m => m[1]))];
+  for (const name of ['Cutoff', 'Variation', 'Vel LPF', 'Snappy', 'DECAY', 'Decay', 'NOISE', 'Pan', 'Choke'])
+    assert.ok(names.includes(name), `${name} not found in the engine sources`);
+  const from = UK.indexOf('static const char *shown_parameter('), end = UK.indexOf('\n}\n', from) + 3;
+  assert.ok(from > 0, 'shown_parameter missing');
+  const file = path.join(dir, 'knob.c'), out = path.join(dir, 'knob.exe');
+  fs.writeFileSync(file, `#include <stdio.h>\n${UK.slice(from, end)}
+int main(void) {
+  static const char *const names[] = {${names.map(n => JSON.stringify(n)).join(', ')}, "Xyz", "Dec", ""};
+  for (unsigned i = 0; i < sizeof names / sizeof names[0]; ++i) {
+    const char *s = shown_parameter(names[i]);
+    printf("%d ", s != names[i]);
+    for (; *s; ++s) printf("%02x", (unsigned char)*s);
+    puts("");
+  }
+  return 0;
+}
+`);
+  try {
+    execFileSync(cc, ['-std=c11', '-w', file, '-o', out], { stdio: 'pipe' });
+  } catch (error) {
+    if (error.code === 'ENOENT') return t.skip(`no C compiler (${cc})`);
+    throw new Error(String(error.stderr || error));
+  }
+  const lines = execFileSync(out, { encoding: 'utf8' }).split(/\r?\n/);
+  names.forEach((name, i) => {
+    const [translated, hex] = lines[i].split(' ');
+    assert.equal(translated, '1', `${name} stays English`);
+    // The 303, PSG and Pluck pages also print the name at x = 8 and its value at x = 56.
+    const room = melodic.includes(`"${name}"`) ? 6 : 7;
+    assert.ok(hex.length >= 4 && hex.length <= 2 * room, `${name}: ${hex.length / 2} letters`);
+  });
+  for (let i = names.length; i < names.length + 3; ++i) assert.ok(lines[i].startsWith('0 '), 'an unknown name was changed');
+});
