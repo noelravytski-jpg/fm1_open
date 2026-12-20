@@ -1205,7 +1205,7 @@ static __attribute__((noinline)) void effects_draw(void)
             number(44, 40, track + 1U, 1, 1, ACCENT, BACK);
             text(60, 40, source_names[frame_views[track].type], 1, TEXT, BACK);
         }
-        text(8, 64, "PRESETS: TRACK / SHARED / DELAY", 1, DIM, BACK);
+        text(8, 64, "PRESETS: TRACK / SHARED / DELAY", 1, HINT, BACK);
     }
     static const char *const shared[4] = {"REV TIME", "DLY TIME", "FEEDBACK", "RETURN"};
     static const char *const local[4] = {"REV SEND", "DLY SEND", "TRK VOL", "ALL RET"};

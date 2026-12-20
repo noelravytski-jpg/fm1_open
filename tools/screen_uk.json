@@ -6,8 +6,8 @@
  },
  {
   "en": "1/8 BASIC",
-  "uk": "1/8 БАЗА",
-  "max": 9
+  "uk": "1/8 ОСНОВНЕ",
+  "max": 11
  },
  {
   "en": "2/2 SWING / HOLD  ALGO PAGE",
@@ -34,8 +34,8 @@
  },
  {
   "en": "4/8 LOCKS",
-  "uk": "4/8 ФІКСИ",
-  "max": 9
+  "uk": "4/8 ПАРАМЕТР КРОКУ",
+  "max": 18
  },
  {
   "en": "5/8 SYNC / LOOP",
@@ -123,7 +123,7 @@
  },
  {
   "en": "ALGO PAGE",
-  "uk": "ALGO ДАЛІ",
+  "uk": "ALGO СТР",
   "max": 9,
   "keys": [
    "ALGO"
@@ -230,9 +230,10 @@
  },
  {
   "en": "BLACK OP  SELECT PAGE  EDIT BACK",
-  "uk": "ЧОРНІ OP  SELECT СТР  EDIT НАЗАД",
+  "uk": "КЛАВ OP  SELECT СТР  EDIT НАЗАД",
   "max": 32,
   "keys": [
+   "КЛАВ",
    "SELECT",
    "EDIT"
   ]
@@ -259,7 +260,7 @@
  },
  {
   "en": "CHORD / LOCK TABLE FULL",
-  "uk": "АКОРДИ/ФІКСИ ПЕРЕПОВНЕНІ",
+  "uk": "НЕМАЄ МІСЦЯ: АКОРДИ/ПАРАМЕТРИ",
   "max": 32
  },
  {
@@ -495,8 +496,8 @@
  },
  {
   "en": "EDITED",
-  "uk": "ЗМІНА",
-  "max": 6
+  "uk": "ЗМІНЕНО",
+  "max": 7
  },
  {
   "en": "EMPTY SLOT - CHOOSE ANOTHER",
@@ -591,8 +592,8 @@
  },
  {
   "en": "FLASH NOT READY",
-  "uk": "ПАМ НЕ ГОТОВА",
-  "max": 15
+  "uk": "ПАМ'ЯТЬ НЕ ГОТОВА",
+  "max": 17
  },
  {
   "en": "FOLLOW",
@@ -641,11 +642,11 @@
  },
  {
   "en": "HOME BACK   HOME+SAVE UNDO",
-  "uk": "HOME НАЗАД  +SAVE ВІДКАТ",
-  "max": 26,
+  "uk": "HOME НАЗАД  HOME+SAVE ВІДКАТ",
+  "max": 28,
   "keys": [
    "HOME",
-   "SAVE"
+   "HOME+SAVE"
   ]
  },
  {
@@ -907,8 +908,8 @@
  },
  {
   "en": "LOCK",
-  "uk": "ФІКС",
-  "max": 4
+  "uk": "ПАРАМ",
+  "max": 5
  },
  {
   "en": "LOOKING FOR MIDI DEVICES...",
@@ -977,7 +978,7 @@
  },
  {
   "en": "NEXT",
-  "uk": "ДАЛІ",
+  "uk": "БУДЕ",
   "max": 4
  },
  {
@@ -1096,8 +1097,8 @@
  },
  {
   "en": "P MUT",
-  "uk": "P MUT",
-  "max": 5
+  "uk": "P ВИМК",
+  "max": 6
  },
  {
   "en": "P SENS",
@@ -1106,7 +1107,7 @@
  },
  {
   "en": "P SOLO",
-  "uk": "P SOLO",
+  "uk": "P СОЛО",
   "max": 6
  },
  {
@@ -1190,12 +1191,12 @@
  },
  {
   "en": "PRESET LOADED - PLAY TO START",
-  "uk": "ПРЕСЕТ ВІДКРИТО - PLAY: СТАРТ",
+  "uk": "ПРОЄКТ ВІДКРИТО - PLAY: СТАРТ",
   "max": 32
  },
  {
   "en": "PRESET LOADED - PLAYING",
-  "uk": "ПРЕСЕТ ВІДКРИТО - ГРАЄ",
+  "uk": "ПРОЄКТ ВІДКРИТО - ГРАЄ",
   "max": 32
  },
  {
@@ -1243,7 +1244,7 @@
  },
  {
   "en": "PRESETS PART  KEYS PLAY",
-  "uk": "PRESETS ПАРТІЯ КЛАВ ГРА",
+  "uk": "PRESETS ЗВУК  КЛАВ ГРА",
   "max": 23,
   "plain": [
    "PLAY"
@@ -1284,7 +1285,7 @@
  },
  {
   "en": "PRESETS STEP  OCT PAGE  HOLD SEQ MORE",
-  "uk": "PRESETS КРОК OCT СТОРІНКА SEQ ЩЕ",
+  "uk": "PRESETS КРОК OCT СТР ТРИМ SEQ ЩЕ",
   "max": 32,
   "keys": [
    "PRESETS",
@@ -1304,9 +1305,12 @@
  },
  {
   "en": "PRESETS: TRACK / SHARED / DELAY",
-  "uk": "ПРЕСЕТИ: ТРЕК/СПІЛЬНІ/ЛУНА",
+  "uk": "PRESETS: ТРЕК/СПІЛЬНІ/ЛУНА",
   "max": 31,
   "plain": [
+   "PRESETS"
+  ],
+  "keys": [
    "PRESETS"
   ]
  },
@@ -1412,8 +1416,8 @@
  },
  {
   "en": "READ ERROR",
-  "uk": "ЗІПСОВАНИЙ",
-  "max": 10
+  "uk": "НЕ ЧИТАЄТЬСЯ",
+  "max": 12
  },
  {
   "en": "RECORD STOPPED - MIDI QUEUE FULL",
@@ -1530,13 +1534,13 @@
  },
  {
   "en": "SAVED",
-  "uk": "ЗБЕР",
-  "max": 5
+  "uk": "ЗБЕРЕЖЕНО",
+  "max": 9
  },
  {
   "en": "SAVING",
-  "uk": "ПИШУ",
-  "max": 6
+  "uk": "ЗБЕРІГАЮ...",
+  "max": 11
  },
  {
   "en": "SCALING",
@@ -1588,7 +1592,7 @@
  },
  {
   "en": "SELECT ACTION  SAVE EXECUTE",
-  "uk": "SELECT ДІЯ  SAVE ОК",
+  "uk": "SELECT ДІЯ  SAVE ВИКОНАТИ",
   "max": 27,
   "keys": [
    "SELECT",
@@ -1893,7 +1897,7 @@
  },
  {
   "en": "UNAVAILABLE / CHORD OR LOCK FULL",
-  "uk": "НЕДОСТУПНО / АКОРД ЧИ ФІКС ПОВНІ",
+  "uk": "НЕДОСТУПНО АБО НЕМАЄ МІСЦЯ",
   "max": 32
  },
  {
@@ -1903,8 +1907,8 @@
  },
  {
   "en": "UNDO / REDO",
-  "uk": "ВІДКАТ/ПОВТ",
-  "max": 11
+  "uk": "ВІДКАТ / ПОВЕРНУТИ",
+  "max": 18
  },
  {
   "en": "UNDO / REDO APPLIED",
@@ -1998,5 +2002,70 @@
   "en": "WORKING NAME",
   "uk": "РОБОЧА НАЗВА",
   "max": 12
+ },
+ {
+  "en": "ALL RET",
+  "uk": "FX ГУЧ",
+  "max": 6
+ },
+ {
+  "en": "EDIT",
+  "uk": "РУЧН",
+  "max": 4,
+  "plain": [
+   "EDIT"
+  ]
+ },
+ {
+  "en": "UP",
+  "uk": "ВГОРУ",
+  "max": 5
+ },
+ {
+  "en": "UP-DN",
+  "uk": "ВГ-ВН",
+  "max": 5
+ },
+ {
+  "en": "303 EDIT",
+  "uk": "303 ПРАВКА",
+  "max": 10,
+  "plain": [
+   "EDIT"
+  ]
+ },
+ {
+  "en": "PSG EDIT",
+  "uk": "PSG ПРАВКА",
+  "max": 10,
+  "plain": [
+   "EDIT"
+  ]
+ },
+ {
+  "en": "808 EDIT",
+  "uk": "808 ПРАВКА",
+  "max": 10,
+  "plain": [
+   "EDIT"
+  ]
+ },
+ {
+  "en": "PRESETS",
+  "uk": "ПРОЄКТИ",
+  "max": 7,
+  "plain": [
+   "PRESETS"
+  ]
+ },
+ {
+  "en": "READY",
+  "uk": "МОЖНА ЗБЕРІГАТИ",
+  "max": 15
+ },
+ {
+  "en": "1 BAR",
+  "uk": "1 ТАКТ",
+  "max": 6
  }
 ]

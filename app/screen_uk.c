@@ -18,7 +18,7 @@
 enum { CELL_W = 7, CELL_H = 8, LINE_W = 232 };
 /* Header fields shift so that wider letters do not overlap. */
 enum { HEAD_STATE = 78, HEAD_STEP = 113, HEAD_SLASH = 127, HEAD_LENGTH = 134, HEAD_FOLLOW = 149 };
-#define HEAD_EDIT "EDIT"
+#define HEAD_EDIT "P\213\216H"
 /* The track name has room for 7 wider letters before the step cells at x = 80. */
 #define PSG_NOISE "PSG NOI"
 /* HOME title: only the version after a 12-letter project name, one letter apart (Noel, 17.12.2026). */
@@ -210,7 +210,7 @@ static const struct fm_page {
 static const char *const source_names[] = {"DX7 FM", "BASS 303", "DRUM 808", "PSG", "PLUCK", "SAMPLER"};
 static const char *const actions[] = {"\204ETA\211I KPOK\213", "P\207TM / REC", "CKO\212 KPOK", "CKO\212 CTP", "CKO\212 TPEK",
     "BCTAB KPOK", "BCTAB CTP", "BCTAB TPEK", "\206ITP\207 KPOK", "\206ITP\207 CTP", "\206ITP\207 TPEK",
-    "\212OBTOP \204O 32", "\212OBTOP \204O 48", "\212OBTOP \204O 64", "BI\204KAT/\212OBT", "KO\212I\223 \206B\213K\213", "BCTAB \206B\213K",
+    "\212OBTOP \204O 32", "\212OBTOP \204O 48", "\212OBTOP \204O 64", "BI\204KAT / \212OBEPH\213T\207", "KO\212I\223 \206B\213K\213", "BCTAB \206B\213K",
     "IM'\223 \206B\213K\213 DX7", "BLUETOOTH / CLOCK", "CTO\212 BCE/\212O\216ATOK"};
 enum { ACTION_COUNT = sizeof actions / sizeof actions[0] };
 static unsigned source_preview, action, action_confirm, tone_clip_ready;
@@ -222,7 +222,7 @@ static unsigned music_page, subpage_return, project_return, rec_before_press, ef
 static unsigned seq_page, arp_page;
 static unsigned boot_active, boot_phase;
 static uint32_t boot_started;
-static const char *const seq_pages[] = {"1/8 \202A\206A", "2/8 \204ETA\211I KPOK\213", "3/8 P\207TM / REC", "4/8 \214IKC\207", "5/8 C\207HX/\212ET\211\223", "6/8 MIDI TPEK\213", "7/8 MIDI MAP\217P\213T", "8/8 PO\211\221 TPEK\213"};
+static const char *const seq_pages[] = {"1/8 OCHOBHE", "2/8 \204ETA\211I KPOK\213", "3/8 P\207TM / REC", "4/8 \212APAMETP KPOK\213", "5/8 C\207HX/\212ET\211\223", "6/8 MIDI TPEK\213", "7/8 MIDI MAP\217P\213T", "8/8 PO\211\221 TPEK\213"};
 static unsigned rec_down, rec_used;
 static uint32_t rec_ms;
 static int octave;
@@ -602,10 +602,10 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
                  1, colors[t], BACK);
             text(29, y + 2 + CELL_H,
                  groove_track_role(t) == GROOVE_TRACK_OFF ? "OFF"
-                 : groove_track_role(t) == GROOVE_TRACK_PLAY ? (v[t].muted ? "P MUT" : v[t].solo ? "P SOLO" : "PLAY")
+                 : groove_track_role(t) == GROOVE_TRACK_PLAY ? (v[t].muted ? "P B\207MK" : v[t].solo ? "P CO\211O" : "PLAY")
                  : v[t].muted      ? "B\207MK"
                  : v[t].solo     ? "CO\211O"
-                 : v[t].modified ? "\206MIHA"
+                 : v[t].modified ? "\206MIHEHO"
                                  : "",
                  1, DIM, BACK);
             number(214, y + 1, v[t].volume, 3, 1, t == track ? TEXT : DIM, BACK);
@@ -638,7 +638,7 @@ static __attribute__((noinline)) void overview(const struct groove_view v[8])
 }
 static void step_knob(unsigned col, unsigned bank)
 {
-    static const char *const labels[] = {"C\207\211A", "GATE", "\217AHC", "AKOP\204", "TIE", "\214IKC", "\206HA\216", "HOTA"};
+    static const char *const labels[] = {"C\207\211A", "GATE", "\217AHC", "AKOP\204", "TIE", "\212APAM", "\206HA\216", "HOTA"};
     unsigned setting = bank * 4 + col, v = groove_step_setting(track, cursor, setting);
     char value[12];
     if (setting == 1) { decimal(value, v ? v == 15 ? 100 : (v * 100 + 8) / 16 : 50, 1); strcat(value, "%"); }
@@ -657,7 +657,7 @@ static void step_adjust(unsigned bank, const int16_t *encoders, uint32_t now)
         unsigned setting = bank * 4 + i;
         if (setting < 7) {
             if (groove_step_setting_edit(track, cursor, setting, encoders[2 + i])) {
-                notice = "HE\204OCT\213\212HO / AKOP\204 \216\207 \214IKC \212OBHI"; notice_until = now + 2000U;
+                notice = "HE\204OCT\213\212HO A\202O HEMA\200 MIC\215\223"; notice_until = now + 2000U;
             }
         } else if (!groove_pad_count(track)) {
             struct groove_view v = {0}; groove_get_view(track, cursor, &v);
@@ -692,7 +692,7 @@ static __attribute__((noinline)) void steps(const struct groove_view *v)
                                                          : "DX7 KPOK\207",
              1, TEXT, BACK);
         unsigned pending = v->sequence_length != v->next_length;
-        text(174, 35, pending ? "\204A\211I" : "\204OB\205", 1, pending ? AMBER : DIM, BACK);
+        text(174, 35, pending ? "\202\213\204E" : "\204OB\205", 1, pending ? AMBER : DIM, BACK);
         number(204, 35, v->next_length, 2, 1, pending ? AMBER : colors[track], BACK);
         for (unsigned p = 0; p < 4; ++p) {
             uint16_t bg = p == first / 16 ? colors[track] : p * 16 < v->sequence_length ? PANEL : BACK;
@@ -918,11 +918,11 @@ static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE
         paint_fill(0, 32, 240, 163, BACK);
         text(8, 35,
              page == FM_ENV ? "ENV P\213\217I\223" :
-             type == GROOVE_303      ? "303 EDIT"
-             : type == GROOVE_PSG    ? "PSG EDIT"
+             type == GROOVE_303      ? "303 \212PABKA"
+             : type == GROOVE_PSG    ? "PSG \212PABKA"
              : type == GROOVE_PLUCK  ? "PLUCK"
              : type == GROOVE_SAMPLE ? "SAMPLER"
-                                     : "808 EDIT",
+                                     : "808 \212PABKA",
              2, colors[track], BACK);
         text(150, 38, "T", 1, colors[track], BACK);
         number(156, 38, track + 1, 1, 1, colors[track], BACK);
@@ -939,7 +939,7 @@ static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE
                                                           : groove_pad_name(track, part),
              1, TEXT, BACK);
         text(8, 181,
-             page == FM_ENV ? (groove_pad_count(track) ? "presets \212APTI\223 k\211ab \203PA" : "k\211ab \203PA  select TPEK")
+             page == FM_ENV ? (groove_pad_count(track) ? "presets \206B\213K  k\211ab \203PA" : "k\211ab \203PA  select TPEK")
              : type == GROOVE_PSG     ? "k\211ab \203PA  presets PE\205\207M"
              : type == GROOVE_PLUCK ? "k\211ab \203PA  k1-k4 \206B\213K"
              : type == GROOVE_303
@@ -1112,7 +1112,7 @@ static __attribute__((noinline)) void project_draw(void)
         text(8, 40, "CBO\201", 1, DIM, BACK);
         number(38, 40, project_slot + 1, 2, 1, ACCENT, BACK);
         text(52, 40, "/16", 1, DIM, BACK);
-        text(78, 40, project_stored_result < 0 ? "\206I\212COBAH\207\210" : project_stored, 1, TEXT, BACK);
+        text(78, 40, project_stored_result < 0 ? "HE \216\207TA\200T\221C\223" : project_stored, 1, TEXT, BACK);
     }
     sig = signature(name_cursor, name, 12);
     if (cache->middle_cache != sig) {
@@ -1142,11 +1142,11 @@ static __attribute__((noinline)) void project_draw(void)
                          : project_result == GROOVE_PROJECT_MEMORY  ? "\202PAK\213\200 \212AM'\223TI"
                          : project_result == GROOVE_PROJECT_INVALID ? "X\207\202H\207\210 \212PO\200KT"
                          : project_result == FM1_FLASH_BUSY         ? "\212AM'\223T\221 \206A\210H\223TA"
-                         : project_result == FM1_FLASH_UNAVAILABLE  ? "\212AM HE \203OTOBA"
+                         : project_result == FM1_FLASH_UNAVAILABLE  ? "\212AM'\223T\221 HE \203OTOBA"
                          : project_result                           ? "\206\202I\210 \212AM'\223TI-\220E PA\206"
-                         : project_operation == 1                   ? "\206\202EP"
-                         : project_operation == 3                   ? "\212\207\217\213"
-                                                                    : "READY";
+                         : project_operation == 1                   ? "\206\202EPE\205EHO"
+                         : project_operation == 3                   ? "\206\202EPI\203A\222..."
+                                                                    : "MO\205HA \206\202EPI\203AT\207";
     paint_fill(8, 180, LINE_W, CELL_H, BACK);
     text(8, 180, status, 1, project_result ? AMBER : GREEN, BACK);
 }
@@ -1161,13 +1161,13 @@ static __attribute__((noinline)) void preset_draw(void)
     text(8, 42, preset_bank ? "\203OTOBI \212PO\200KT\207" : "CBO\201 \212PO\200KT\207", 1, DIM, BACK);
     number(8, 65, preset_slot + 1, 2, 2, ACCENT, BACK);
     text(38, 65, "/16", 2, DIM, BACK);
-    text(8, 97, project_stored_result < 0 ? "\206I\212COBAH\207\210" : project_stored, 2, TEXT, BACK);
+    text(8, 97, project_stored_result < 0 ? "HE \216\207TA\200T\221C\223" : project_stored, 2, TEXT, BACK);
     text(8, 127, "select/presets BI\204KP", 1, HINT_TEXT, BACK);
     text(8, 148, "play BI\204KP\207T\207+\203PA  save \212PO\200KT", 1, HINT_TEXT, BACK);
     text(8, 170, "\202I\211I K\211ABI\217I 1-16: BI\204KP\207T\207", 1, DIM, BACK);
     text(8, 191, "k1 \202AHK: CBO\201/\203OTOBI", 1, HINT, BACK);
     text(8, 213, project_result == GROOVE_PROJECT_EMPTY ? "C\211OT \212OPO\205HI\210-O\202EPIT\221 IH\217\207\210" :
-         project_result ? "HE BI\204KP\207TO - \202E\206 \206MIH" : "home HA\206A\204  +save BI\204KAT", 1,
+         project_result ? "HE BI\204KP\207TO - \202E\206 \206MIH" : "home HA\206A\204  home+save BI\204KAT", 1,
          project_result ? AMBER : HINT, BACK);
 }
 static __attribute__((noinline)) void name_draw(void)
@@ -1206,10 +1206,10 @@ static __attribute__((noinline)) void effects_draw(void)
             number(44, 40, track + 1U, 1, 1, ACCENT, BACK);
             text(60, 40, source_names[frame_views[track].type], 1, TEXT, BACK);
         }
-        text(8, 64, "\212PECET\207: TPEK/C\212I\211\221HI/\211\213HA", 1, DIM, BACK);
+        text(8, 64, "presets: TPEK/C\212I\211\221HI/\211\213HA", 1, HINT, BACK);
     }
     static const char *const shared[4] = {"PEB \216AC", "\211\213HA \216AC", "FEEDBACK", "FX \203\213\216"};
-    static const char *const local[4] = {"PEB \212OC", "\211\213HA \212OC", "\203\213\216H", "ALL RET"};
+    static const char *const local[4] = {"PEB \212OC", "\211\213HA \212OC", "\203\213\216H", "FX \203\213\216"};
     static const char *const delay[4] = {"C\207HX", "\216AC MS", "BPM", "FEEDBACK"};
     static const char *const division[] = {"1/32T", "1/32", "1/16T", "1/16", "1/8T", "1/16D", "1/8", "1/8D", "1/4"};
     const char *const *labels = effects_page == 2 ? delay : effects_page ? shared : local;
@@ -1350,7 +1350,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
             paint_fill(6, y, 228, 17, bg);
             text(10, y + 5, actions[at], 1, at == action ? ACCENT : DIM, bg);
         }
-        text(8, 213, notice ? notice : "select \204I\223  save OK", 1, notice ? TEXT : HINT_TEXT, BACK);
+        text(8, 213, notice ? notice : "select \204I\223  save B\207KOHAT\207", 1, notice ? TEXT : HINT_TEXT, BACK);
         text(8, 231, action_confirm ? "save TAK   home CKAC\213B" : "presets KPOK  oct CTP  save OK", 1, HINT, BACK);
     } else if (visible == ARP_EDIT) {
         text(8, 40, "AP\212E\204\205IATOP", 2, ACCENT, BACK);
@@ -1363,7 +1363,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         text(8, 162, "HA\211A\217T\213BAHH\223 B \212PO\200KTI", 1, DIM, BACK);
         text(8, 180, arp_page ? "2/2 CBIH\203/HOLD  ALGO HA\206A\204" : "1/2 HOT\207  ALGO \204A\211I", 1, ACCENT, BACK);
         static const char *const rates[] = {"1/4", "1/8", "1/16", "1/32"};
-        static const char *const modes[] = {"UP", "BH\207\206", "UP-DN", "B\207\212A\204K"};
+        static const char *const modes[] = {"B\203OP\213", "BH\207\206", "B\203-BH", "B\207\212A\204K"};
         char range[12], gate[12];
         decimal(range, groove_arp_setting(track, 2) + 1, 1); strcat(range, " OCT");
         decimal(gate, (groove_arp_setting(track, 3) + 1) * 25, 1); strcat(gate, "%");
@@ -1427,7 +1427,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         memset(cache->tile_cache, 0xff, sizeof cache->tile_cache);
         memset(cache->meter_cache, 0xff, sizeof cache->meter_cache);
         if (visible == PROJECT || visible == PRESET_BROWSER)
-            text(8, 8, visible == PROJECT ? "\206\202EPE\205EHH\223" : "PRESETS", 2, ACCENT, BACK);
+            text(8, 8, visible == PROJECT ? "\206\202EPE\205EHH\223" : "\212PO\200KT\207", 2, ACCENT, BACK);
     }
     if (visible == STARTUP) { boot_draw(); return; }
     const struct groove_view *views = frame_views, *v = &views[track];
@@ -1488,7 +1488,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             cache->seq_cache = strip;
             paint_fill(0, 184, 240, 11, BACK);
             text(8, 186, parameter ? groove_lock_parameter_name(track, parameter - 1) : seq_pages[seq_page], 1, ACCENT, BACK);
-            if (!parameter) text(174, 186, "algo \204A\211I", 1, HINT, BACK);
+            if (!parameter) text(174, 186, "algo CTP", 1, HINT, BACK);
         }
     }
     for (unsigned col = 0; col < 4; ++col) {
@@ -1503,7 +1503,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
             label = labels[col];
             if (!col) { decimal(value, groove_sequence_setting(0), 1); strcat(value, "%"); }
             else if (col == 1) strcpy(value, clicks[groove_sequence_setting(1)]);
-            else if (col == 2) strcpy(value, groove_sequence_setting(2) ? "1 BAR" : "OFF");
+            else if (col == 2) strcpy(value, groove_sequence_setting(2) ? "1 TAKT" : "OFF");
             else decimal(value, v->next_length, 1);
         } else if (visible == STEPS && seq_page == 4) {
             static const char *const labels[] = {"CLOCK", "BPM", "\204OB\205", "CLK IN"};
@@ -1619,9 +1619,9 @@ static void draw_page_body(const struct fm1_ble_status *ble)
                        : visible == OVERVIEW && (previous_buttons & BUTTON(HOME))
                            ? "presets P\213\217I\210  edit \212APAMETP\207"
                        : visible == OVERVIEW ? "presets \212PO\200KT  algorithm P\213\217I\210"
-                       : visible == STEPS    ? "presets KPOK oct CTOPIHKA seq \220E"
+                       : visible == STEPS    ? "presets KPOK oct CTP TP\207M seq \220E"
                        : visible == MIX      ? "k\211ab B\207MK/CO\211O  glo/home HA\206A\204"
-                       : visible == FM_EDIT  ? "\216OPHI OP  select CTP  edit HA\206A\204"
+                       : visible == FM_EDIT  ? "k\211ab OP  select CTP  edit HA\206A\204"
                        : visible == FM_ENV && v->type != GROOVE_DX7 ? "env HA\206A\204  select TPEK"
                        : visible == FM_ENV   ? "presets ENV ON/OFF  home TPEK\207"
                        : visible == TONE_EDIT && !advanced_edit
@@ -1790,7 +1790,7 @@ static int preset_load(unsigned start, uint32_t now)
     memset(drum_parts, 0, sizeof drum_parts);
     selected_note = groove_pad_count(track) ? groove_pad_note(track, 0) : 60;
     page = music_page = OVERVIEW;
-    notice = start ? "\212PECET BI\204KP\207TO - \203PA\200" : "\212PECET BI\204KP\207TO - PLAY: CTAPT";
+    notice = start ? "\212PO\200KT BI\204KP\207TO - \203PA\200" : "\212PO\200KT BI\204KP\207TO - PLAY: CTAPT";
     notice_until = now + 2000U;
     if (start) {
         struct groove_view view = {0}; groove_get_view(track, cursor, &view);
@@ -2208,7 +2208,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
                 memset(key_note, 0xff, sizeof key_note); project_keys = 0; writing = 0; page = OVERVIEW;
             }
             notice = r == -3 ? "C\212EP\217\213 CKO\212I\222\210TE KPOK/CTP/TPEK"
-                : r == -2 ? "AKOP\204\207/\214IKC\207 \212EPE\212OBHEHI" : r ? "HE\204OCT\213\212HO / HEC\213MICHO"
+                : r == -2 ? "HEMA\200 MIC\215\223: AKOP\204\207/\212APAMETP\207" : r ? "HE\204OCT\213\212HO / HEC\213MICHO"
                 : operation == 2 ? "KPOK CKO\212I\210OBAHO - O\202EPIT\221 K\213\204\207"
                 : operation == 3 ? "CTP CKO\212I\210OBAHO - O\202EPIT\221 K\213\204\207"
                 : operation == 4 ? "TPEK CKO\212I\210OBAHO - O\202EPIT\221 K\213\204\207"
