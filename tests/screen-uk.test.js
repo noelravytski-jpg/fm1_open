@@ -363,3 +363,47 @@ int main(void) {
   }
   assert.match(execFileSync(out, { encoding: 'utf8' }), /^ok hint colors/);
 });
+
+// Short shared draw entries of the Ukrainian build (Noel, 20.12.2026): same pixels, less flash.
+test('the short draw entries paint exactly what the full functions paint', t => {
+  const cc = process.env.CC || 'cc', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fm1_draw_'));
+  const from = UK.indexOf('#include <string.h>');
+  const numberMacro = UK.indexOf('#define number('), end = UK.indexOf('#endif', numberMacro) + 7;
+  assert.ok(numberMacro > 0, 'number macro missing');
+  const source = `#include <stdio.h>\n#include "instrument.h"\n${UK.slice(from, end)}
+static uint16_t first[sizeof paint_pixels / sizeof paint_pixels[0]];
+static int failures;
+static void start(void) {
+  paint_rendering = 1; paint_top = 0; paint_x = 0; paint_end = 240;
+  for (unsigned i = 0; i < sizeof first / sizeof first[0]; ++i) paint_pixels[i] = 0x1234;
+}
+#define SAME(name, by_macro, full) do { \\
+    start(); by_macro; memcpy(first, paint_pixels, sizeof first); start(); \\
+    if (!memcmp(first, paint_pixels, sizeof first)) { puts(name " painted nothing"); ++failures; } \\
+    full; if (memcmp(first, paint_pixels, sizeof first)) { puts(name " differs"); ++failures; } \\
+  } while (0)
+int main(void) {
+  volatile uint16_t other = PANEL, back = BACK; volatile unsigned two = 2, one = 1;
+  SAME("small text", text(13, 1, "save 7", 1, HINT, BACK), (text)(13, 1, "save 7", one, HINT, back));
+  SAME("large text", text(13, 1, "A7", 2, TEXT, BACK), (text)(13, 1, "A7", two, TEXT, back));
+  SAME("text on a panel", text(13, 1, "A7", 1, TEXT, PANEL), (text)(13, 1, "A7", one, TEXT, other));
+  SAME("small number", number(9, 2, 42, 3, 1, GREEN, BACK), (number)(9, 2, 42, 3, one, GREEN, back));
+  SAME("large number", number(9, 2, 42, 3, 2, GREEN, BACK), (number)(9, 2, 42, 3, two, GREEN, back));
+  SAME("clear", paint_fill(5, 1, 31, 4, BACK), (paint_fill)(5, 1, 31, 4, back));
+  SAME("fill", paint_fill(5, 1, 31, 4, PANEL), (paint_fill)(5, 1, 31, 4, other));
+  if (!failures) puts("ok draw entries");
+  return failures != 0;
+}
+`;
+  const file = path.join(dir, 'draw.c'), out = path.join(dir, 'draw.exe');
+  fs.writeFileSync(file, source);
+  try {
+    execFileSync(cc, ['-std=c11', '-O1', '-w', '-DFM1_HOST_TEST', '-DFM1_OPEN_WEB', '-DFM1_LANG_UK=1', '-D_CRT_SECURE_NO_WARNINGS',
+      ...['web/engine', 'web/synth', 'third_party/synth', 'sdk/include', 'app/synth', 'app'].flatMap(d => ['-I', path.join(root, d)]),
+      file, '-o', out], { stdio: 'pipe' });
+  } catch (error) {
+    if (error.code === 'ENOENT') return t.skip(`no C compiler (${cc})`);
+    throw new Error(String(error.stderr || error));
+  }
+  assert.match(execFileSync(out, { encoding: 'utf8' }), /^ok draw entries/);
+});

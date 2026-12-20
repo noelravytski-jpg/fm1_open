@@ -91,6 +91,18 @@ static __attribute__((noinline)) void paint_fill(unsigned x, unsigned y, unsigne
         for (unsigned col = x; col < right; ++col)
             paint_pixels[(row - paint_top) * (paint_end - paint_x) + col - paint_x] = color;
 }
+#if FM1_LANG_UK
+/* Most draw calls use the same scale and background. Short shared entries keep
+ * those constants out of every call and free flash for the Ukrainian texts;
+ * the macros leave the calls below as they are. (Noel, 20.12.2026) */
+static __attribute__((noinline)) void clear_area(unsigned x, unsigned y, unsigned w, unsigned h)
+{
+    (paint_fill)(x, y, w, h, BACK);
+}
+#define IS_CONST(value, wanted) (__builtin_constant_p(value) && (value) == (wanted))
+#define paint_fill(x, y, w, h, color) \
+    (IS_CONST(color, BACK) ? clear_area(x, y, w, h) : (paint_fill)(x, y, w, h, color))
+#endif
 static const uint8_t punctuation[][6] = {
     {45,8,8,8,8,8}, {47,0x60,0x18,6,1,0}, {43,8,8,0x3e,8,8},
     {35,0x14,0x7f,0x14,0x7f,0x14}, {37,0x63,0x13,8,0x64,0x63},
@@ -182,6 +194,15 @@ static void text(unsigned x, unsigned y, const char *s, unsigned scale, uint16_t
         }
     }
 }
+#if FM1_LANG_UK
+static __attribute__((noinline)) void small_text(unsigned x, unsigned y, const char *s, uint16_t color)
+{
+    (text)(x, y, s, 1, color, BACK);
+}
+#define text(x, y, s, scale, color, background) \
+    (IS_CONST(scale, 1) && IS_CONST(background, BACK) ? small_text(x, y, s, color) \
+                                                      : (text)(x, y, s, scale, color, background))
+#endif
 /* Eight tracks stay visible on HOME. SEQ maps the sixteen white keys to one
  * quarter of the 64-step pattern. All drawing and edits run on app_control. */
 enum { OVERVIEW, STEPS, FM_EDIT, FM_ENV, FM_LFO, TONE_EDIT, MIX, BLE, PROJECT, NAME, EFFECTS, SOURCE, ACTIONS, STEP_EDIT, RHYTHM, FM_QUICK, PRESET_BROWSER, ARP_EDIT, STARTUP };
@@ -414,6 +435,15 @@ static __attribute__((noinline)) void number(unsigned x, unsigned y, int value, 
     decimal(out, value, digits);
     text(x, y, out, scale, foreground, background);
 }
+#if FM1_LANG_UK
+static __attribute__((noinline)) void small_number(unsigned x, unsigned y, int value, unsigned digits, uint16_t color)
+{
+    (number)(x, y, value, digits, 1, color, BACK);
+}
+#define number(x, y, value, digits, scale, color, background) \
+    (IS_CONST(scale, 1) && IS_CONST(background, BACK) ? small_number(x, y, value, digits, color) \
+                                                      : (number)(x, y, value, digits, scale, color, background))
+#endif
 static void note_name(unsigned note, char out[12])
 {
     static const char names[] = "CCDDEFFGGAAB";
