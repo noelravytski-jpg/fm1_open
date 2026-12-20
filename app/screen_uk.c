@@ -220,7 +220,7 @@ static const struct fm_page {
     uint8_t parameter[4], per_operator;
 } fm_pages[] = {
     /* Preserve the FM edit page and knob order. */
-    {"B\207C/PIBH", {"PO\206CTPI\210", "\203P\213\202O", "TO\216H", "PIBEH\221"}, {20, 18, 19, 16}, 1},
+    {"B\207COTA/PIBEH\221", {"PO\206CTPI\210", "\203P\213\202O", "TO\216H", "PIBEH\221"}, {20, 18, 19, 16}, 1},
     {"\217B\207\204KICT\221 OP", {"R1", "R2", "R3", "R4"}, {0, 1, 2, 3}, 1},
     {"PIBHI OP", {"L1", "L2", "L3", "L4"}, {4, 5, 6, 7}, 1},
     {"\216\213T\211/\203EH", {"AM \216\213T\211", "C\207\211A", "PE\205\207M", ""}, {14, 15, 17, 255}, 1},
