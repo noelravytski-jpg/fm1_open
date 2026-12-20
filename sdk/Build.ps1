@@ -361,7 +361,9 @@ $flags = @('-target','pi32v2','-integrated-as','-mcpu=r3','-mfprev1','-Wuninitia
     '-fno-unwind-tables','-ffunction-sections','-fdata-sections','-fmessage-length=0',
     '-cl-single-precision-constant','-mllvm','-pi32v2-large-program=true','-D__GCC_PI32V2__','-O2')
 foreach ($dir in $include) { $flags += '-I' + (Join-Path $root $dir) }
-# Screen language: FM1_LANG=uk builds the Ukrainian LCD texts.
+# Screen language: FM1_LANG=uk builds the Ukrainian LCD texts, en or nothing the English ones.
+# Anything else stops: FM1_LANG=UK once built English without a word.
+if ($env:FM1_LANG -and $env:FM1_LANG -cnotin @('uk','en')) { throw "FM1_LANG must be uk or en, not '$($env:FM1_LANG)'." }
 $language = if ($env:FM1_LANG -ceq 'uk') { 'uk' } else { 'en' }
 if ($language -ceq 'uk') { $flags += '-DFM1_LANG_UK=1' }
 $objects = @()

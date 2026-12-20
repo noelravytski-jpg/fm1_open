@@ -95,6 +95,14 @@ test('command line: fails when firmware-report.json disagrees with the map', () 
   assert.match(r.stderr, /453768 bytes, firmware-report.json 453736/);
 });
 
+test('command line: an empty, negative or missing --min-free is refused, not taken as 0', () => {
+  for (const extra of [['--min-free', ''], ['--min-free', '-5'], ['--min-free', '6x'], ['--min-free']]) {
+    const r = run(extra);
+    assert.equal(r.status, 1, extra.join(' '));
+    assert.match(r.stderr, /Usage/, extra.join(' '));
+  }
+});
+
 test('command line: a missing map file fails', () => {
   const r = spawnSync(process.execPath,
     [path.join(root, 'tools/flash-budget.js'), path.join(os.tmpdir(), 'no-such.map'), packagePath],

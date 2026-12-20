@@ -34,7 +34,8 @@ function Build-Simulator {
         @(Get-ChildItem -LiteralPath (Join-Path $root 'sdk/include') -Filter '*.h' | ForEach-Object { 'sdk/include/' + $_.Name })) {
         $inputs[$name] = Hash (Join-Path $root $name)
     }
-    # Screen language: FM1_LANG=uk builds the Ukrainian LCD texts.
+    # Screen language: FM1_LANG=uk builds the Ukrainian LCD texts, en or nothing the English ones.
+    if ($env:FM1_LANG -and $env:FM1_LANG -cnotin @('uk','en')) { throw "FM1_LANG must be uk or en, not '$($env:FM1_LANG)'." }
     $inputs['lang'] = $(if ($env:FM1_LANG -ceq 'uk') { 'uk' } else { 'en' })
     [string[]]$names = @($inputs.Keys)
     [Array]::Sort($names, [StringComparer]::Ordinal)

@@ -31,10 +31,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # One command per step: in a multi-line run only the last exit code counts.
+      - name: Check generated screen
+        run: node tools/gen-screen-uk.js --check
+
       - name: Test translations
-        run: |
-          node tools/gen-screen-uk.js --check
-          node --test tests/i18n-uk.test.js tests/screen-uk.test.js tests/screen-paint.test.js tests/flash-budget.test.js tests/fm-factory.test.js
+        run: node --test tests/i18n-uk.test.js tests/screen-uk.test.js tests/screen-paint.test.js tests/flash-budget.test.js tests/fm-factory.test.js tests/build-config.test.js
 
       - name: Cache JieLi toolchain
         id: jieli-cache

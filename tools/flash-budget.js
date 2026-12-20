@@ -84,7 +84,8 @@ function main(argv) {
   const files = [];
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--lang') args.lang = argv[++i];
-    else if (argv[i] === '--min-free') args.minFree = Number(argv[++i]);
+    // Digits only: Number('') is 0, so an empty value would let any image pass.
+    else if (argv[i] === '--min-free') args.minFree = /^\d+$/.test(argv[++i] ?? '') ? Number(argv[i]) : NaN;
     else if (argv[i] === '--report') args.report = argv[++i];
     else files.push(argv[i]);
   }
